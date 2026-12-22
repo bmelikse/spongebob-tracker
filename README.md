@@ -2,7 +2,7 @@
 
 A free episode tracker for SpongeBob SquarePants, The Patrick Star Show, Kamp Koral, the movies, specials and shorts. Tick off what you've watched, see your stats, and get new episodes automatically as the wiki adds them.
 
-It's one HTML file with no build step, no framework and no server.
+It's one HTML file (plus an app manifest, icons and a small offline helper) with no build step, no framework and no server.
 
 ## Why I made it
 
@@ -16,7 +16,7 @@ I originally built this just for myself. I like tracking things, and I'd been lo
 - Play shorts right on their card
 - Stats: progress per show and season, watching over time, episodes per month, and how long each season took
 - Light and dark theme
-- Works on phone and computer, and can be added to the home screen
+- Works on phone and computer, and installs as an app on Android, iPhone and desktop
 - Backup file export and import, plus a CSV download
 - Optional sync between devices through a secret GitHub gist
 

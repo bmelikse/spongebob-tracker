@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b4f86">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Episode log">
 <meta name="referrer" content="no-referrer"><!-- the wiki's image server swaps in a placeholder when another site is named as referrer -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Episode Log">
@@ -1153,6 +1156,7 @@ if (cache){ checkNew(); if (ui.season == null) ui.season = defaultSeason() }
 render();
 updatedNote();
 if (!cache || Date.now() - cache.t > 6 * 3600e3) refresh(false);
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 pull();
 if (!savedShows && !Object.keys(state.e).length){ $('pickW').innerHTML = pickHtml(PICKABLE); $('welcome').showModal() }
 const gp = location.hostname.match(/^([\w-]+)\.github\.io$/), rp = location.pathname.split('/').filter(Boolean)[0];
