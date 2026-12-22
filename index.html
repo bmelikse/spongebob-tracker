@@ -435,8 +435,11 @@ const codeSort = c => { const m = String(c).match(/(\d+)\s*([a-z]?)/i); return m
 function parseSpin(html, s){
  const doc = new DOMParser().parseFromString(html, 'text/html');
  const out = [];
- doc.querySelectorAll('.wds-tab__content').forEach((pn, i) => {
-  const lab = doc.querySelectorAll('.wds-tabs__tab-label')[i]?.textContent || '';
+ // The wiki sends computers ".wds-tab__content" season tabs and phones ".tabbertab" ones; read either
+ const desk = doc.querySelectorAll('.wds-tab__content');
+ const panels = desk.length ? desk : doc.querySelectorAll('.tabbertab');
+ panels.forEach((pn, i) => {
+  const lab = pn.getAttribute('title') || doc.querySelectorAll('.wds-tabs__tab-label')[i]?.textContent || '';
   const se = parseInt(lab.replace(/\D+/g,'')) || i+1;
   pn.querySelectorAll('tr.general-header').forEach(tr => {
    if (tr.querySelector('th')) return;
