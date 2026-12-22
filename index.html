@@ -488,12 +488,14 @@ function build(){
  ALL.mov = MOVIES.map(([t,d],i) => ({s:'mov', c:'Movie', n:i+1, se:0, t, p:t, d, k:keyOf('mov',t), min:90}));
  BYKEY = {}; for (const e of Object.values(ALL).flat()) BYKEY[e.k] = e;
 }
-const aired = e => e.d ? e.d <= TODAY : !SERIES.includes(e.s);   // undated shorts and specials are old ones
+const airedUS = e => e.d ? e.d <= TODAY : !SERIES.includes(e.s);   // undated shorts and specials are old ones
+// An episode counts as aired once it has premiered anywhere: the US is sometimes months behind other countries
+const aired = e => airedUS(e) || (e.rel || []).some(r => r.d && r.d <= TODAY);
 const mins = e => e.min || (e.s === 'sh' || e.c === 'Patchy segment' ? 2 : e.s === 'spc' ? 22 : /-/.test(e.c) ? 44 : /^\d+$/.test(e.c) ? 22 : 11);
 const imgOf = e => e.img || (e.file ? thumbs['File:' + e.file] : thumbs[e.p]) || '';
 const linkOf = e => wikiUrl(thumbs['?' + e.p] === 0 && e.lp ? e.lp : e.p);   // shorts without a page of their own link to the list
 const glab = (s, se) => GROUPS[s]?.[se] ?? (se ? 'Season ' + se : '');
-const outAbroad = e => !aired(e) && (e.rel || []).find(r => r.d && r.d <= TODAY);
+const outAbroad = e => !airedUS(e) && (e.rel || []).find(r => r.d && r.d <= TODAY);
 function showStats(list){
  const counted = list.filter(e => aired(e) || isW(e.k));
  const w = counted.filter(e => isW(e.k)).length;
@@ -636,7 +638,7 @@ function card(e){
  return `<div class="card ${w ? 'w' : ''} ${a ? '' : 'u'} ${e.s === 'mov' ? 'pos' : ''}">
   <div class="tw"><button class="thumb" data-act="open" data-k="${esc(e.k)}" aria-label="Details for ${esc(e.t)}">
    <img referrerpolicy="no-referrer" loading="lazy" alt="" data-p="${esc(e.file ? 'File:' + e.file : e.p)}" ${im ? `src="${esc(im)}"` : 'hidden'}>
-   <span class="code">${esc(SERIES.includes(e.s) ? '#' + e.n + ' · ' + e.c : e.c)}</span>${a ? '' : outAbroad(e) ? `<span class="soon out">Out in ${esc(outAbroad(e).where || 'other countries')}</span>` : `<span class="soon">${e.d ? fmtDate(e.d) : 'TBA'}</span>`}
+   <span class="code">${esc(SERIES.includes(e.s) ? '#' + e.n + ' · ' + e.c : e.c)}</span>${outAbroad(e) ? `<span class="soon out">Out in ${esc(outAbroad(e).where || 'other countries')}</span>` : a ? '' : `<span class="soon">${e.d ? fmtDate(e.d) : 'TBA'}</span>`}
   </button>${e.s === 'sh' && a ? `<button class="play" data-act="play" data-k="${esc(e.k)}" title="Play this short" aria-label="Play ${esc(e.t)}">${PLAY}</button>` : ''}</div>
   <div class="meta"><div class="t"><b data-act="open" data-k="${esc(e.k)}">${esc(e.t)}${isF(e.k) ? '<span class="fav">★</span>' : ''}</b><span>${SERIES.includes(e.s) ? 'S' + e.se + ' · ' : ''}${e.d || !e.dl ? fmtDate(e.d) : esc(e.dl)} · <a class="wl" href="${esc(linkOf(e))}" target="_blank" rel="noopener" title="Open on the wiki" aria-label="Open ${esc(e.t)} on the wiki"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></div>
   <button class="chk" data-act="toggle" data-k="${esc(e.k)}" aria-pressed="${w}" aria-label="${w ? 'Watched' : 'Not watched'}: ${esc(e.t)}">✓</button></div></div>`;
@@ -897,7 +899,7 @@ async function openEp(k){
   const w = isW(k), f = isF(k), dc = detailCache[e.p] || {}, im = imgOf(e);
   d.innerHTML = `<div class="dh${e.s === 'mov' ? ' pos' : ''}">${im ? `<img referrerpolicy="no-referrer" src="${esc(im.replace(/scale-to-width-down\/\d+/,'scale-to-width-down/800'))}" alt="${esc(e.t)} title card">` : '<img referrerpolicy="no-referrer" alt="">'}<button class="x" data-act="close" aria-label="Close">×</button></div>
   <div class="db"><h3>${esc(e.t)}</h3>
-   <div class="info">${esc(SHOWS.find(x => x.id === e.s).long)}${e.se ? ' · ' + esc(glab(e.s, e.se)) : ''} · ${esc(e.c)}${SERIES.includes(e.s) ? ' · #' + e.n : ''} · ${!e.d && e.dl ? 'Released ' + esc(e.dl) : (aired(e) ? 'Aired ' : SERIES.includes(e.s) ? 'US premiere ' : 'Airs ') + fmtDate(e.d)}${!w ? '' : rec(k).dr ? (rec(k).dr[0] === rec(k).dr[1] ? ' · Watched ' + fmtDate(rec(k).dr[1]) : rec(k).dr[0] ? ' · Watched between ' + fmtDate(rec(k).dr[0]) + ' and ' + fmtDate(rec(k).dr[1]) : ' · Watched before ' + fmtDate(rec(k).dr[1])) : rec(k).d ? ' · Watched ' + fmtDate(rec(k).d) : ''}</div>
+   <div class="info">${esc(SHOWS.find(x => x.id === e.s).long)}${e.se ? ' · ' + esc(glab(e.s, e.se)) : ''} · ${esc(e.c)}${SERIES.includes(e.s) ? ' · #' + e.n : ''} · ${!e.d && e.dl ? 'Released ' + esc(e.dl) : (airedUS(e) ? 'Aired ' : SERIES.includes(e.s) ? 'US premiere ' : 'Airs ') + fmtDate(e.d)}${!w ? '' : rec(k).dr ? (rec(k).dr[0] === rec(k).dr[1] ? ' · Watched ' + fmtDate(rec(k).dr[1]) : rec(k).dr[0] ? ' · Watched between ' + fmtDate(rec(k).dr[0]) + ' and ' + fmtDate(rec(k).dr[1]) : ' · Watched before ' + fmtDate(rec(k).dr[1])) : rec(k).d ? ' · Watched ' + fmtDate(rec(k).d) : ''}</div>
    <div class="acts"><button class="pill ${w ? 'on' : ''}" data-act="toggle" data-k="${esc(k)}">${w ? '✓ Watched' : 'Mark watched'}</button>
     <button class="pill alt" data-act="fav" data-k="${esc(k)}">${f ? '★ Favourite' : '☆ Add to favourites'}</button>
     ${e.s === 'sh' && aired(e) ? `<button class="pill alt" data-act="play" data-k="${esc(k)}">▶ Play short</button>` : ''}
