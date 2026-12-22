@@ -165,6 +165,38 @@ dialog::backdrop{background:rgba(4,16,28,.65)}
 .chart .rr{fill:var(--mute);font-size:13px}
 .tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:8px;max-width:240px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
 footer{padding:20px 16px 40px;color:var(--mute);font-size:13px;text-align:center}
+.ic,.mob{display:none}
+/* Phones: keep the header short so the title cards show up sooner */
+@media(max-width:520px){
+ header{padding:10px 12px 0;padding-top:max(10px,env(safe-area-inset-top))}
+ .top{flex-wrap:nowrap;gap:6px}
+ h1{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+ h1 span{font-size:.72em}
+ .top{gap:4px}
+ .icon{min-width:38px;height:38px;padding:0 9px;font-size:17px}
+ .lbl,.solo{display:none}
+ .ic{display:inline}
+ .mob{display:inline-block}
+ .hero{gap:10px;padding:10px 0 12px}
+ .big{font-size:38px}
+ .sub{margin:2px 0 6px;font-size:13px}
+ .bar{height:9px}
+ .next{padding:8px;gap:10px;border-radius:12px}
+ .next img,.next .ph{width:92px}
+ .next b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .next .lab{font-size:12px}
+ .next .btns{margin-top:6px;flex-wrap:nowrap;gap:6px}
+ .next .pill{min-height:34px;padding:5px 11px;font-size:13px}
+ nav.tabs button{padding:9px 12px;min-height:40px;font-size:15px}
+ .bar2{padding:8px 12px}
+ .chip{min-height:32px;padding:4px 10px;font-size:13px}
+ .row2{flex-wrap:nowrap;gap:6px;margin-top:6px}
+ .seg button{padding:6px 9px;min-height:36px;font-size:13px}
+ #order{font-size:16px;padding:6px 11px}
+ #q{min-width:0;min-height:38px;padding:6px 10px}
+ main{padding:12px}
+ h2{font-size:22px;margin:14px 0 8px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>try{const t=localStorage.getItem('sbt-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
@@ -175,8 +207,8 @@ footer{padding:20px 16px 40px;color:var(--mute);font-size:13px;text-align:center
   <div class="top">
    <h1>Bikini Bottom <span>episode log</span></h1>
    <button class="icon" id="theme" title="Switch between light and dark" aria-label="Switch between light and dark">☾</button>
-   <button class="icon" id="refresh" title="Check the wiki for new episodes">↻ Update</button>
-   <button class="icon" id="openSettings" title="Sync, backup and export">Settings</button>
+   <button class="icon" id="refresh" title="Check the wiki for new episodes" aria-label="Check the wiki for new episodes">↻<span class="lbl"> Update</span></button>
+   <button class="icon" id="openSettings" title="Sync, backup and export" aria-label="Settings"><span class="ic">⚙</span><span class="lbl">Settings</span></button>
   </div>
   <div class="hero" id="hero"><div class="sub">Loading episodes from the wiki…</div></div>
   <nav class="tabs" id="tabs" role="tablist"></nav>
@@ -193,7 +225,7 @@ footer{padding:20px 16px 40px;color:var(--mute);font-size:13px;text-align:center
     <button data-f="fav">★</button>
    </div>
    <div class="seg"><button id="order" data-act="order" title="Change the order"></button></div>
-   <input id="q" type="search" placeholder="Search titles" autocomplete="off">
+   <input id="q" type="search" placeholder="Search" autocomplete="off">
   </div>
  </div>
 </div>
@@ -574,9 +606,9 @@ function renderHero(){
   <div class="sub">${st.w} of ${st.total} aired watched · ${st.left} to go${st.soon ? ` · ${st.soon} announced` : ''}</div>
   <div class="bar"><i style="width:${st.pct}%"></i></div></div>
   <div>${nx ? `<div class="next">${im ? `<img referrerpolicy="no-referrer" src="${esc(im)}" alt="">` : '<div class="ph"></div>'}<div><span class="lab">Up next · ${esc(nx.c)}</span><b>${esc(nx.t)}</b>
-   <div class="btns"><button class="pill" data-act="watch" data-k="${esc(nx.k)}">Mark watched</button><button class="pill ghost" data-act="open" data-k="${esc(nx.k)}">Details</button></div></div></div>`
+   <div class="btns"><button class="pill" data-act="watch" data-k="${esc(nx.k)}">Mark watched</button><button class="pill ghost" data-act="open" data-k="${esc(nx.k)}">Details</button><button class="pill ghost mob" data-act="random" title="Random unwatched" aria-label="Random unwatched">🎲</button></div></div></div>`
    : `<div class="next"><div><b>All caught up!</b><span class="lab">Nothing aired is left in this list.</span></div></div>`}
-   <div class="btns"><button class="pill ghost" data-act="random">Random unwatched</button></div></div>`;
+   <div class="btns solo"><button class="pill ghost" data-act="random">Random unwatched</button></div></div>`;
 }
 function seasonsOf(list){ return [...new Set(list.map(e => e.se))].sort((a,b) => a-b) }
 function renderSeasons(){
@@ -589,7 +621,7 @@ function renderSeasons(){
  const up = list.filter(e => !aired(e));
  const soonChip = up.length ? chip('soon', `Coming soon (${up.length})`) : '';
  $('seasons').innerHTML = chip('all','All') + (ui.desc ? soonChip : '') + (ss.length > 1 ? ss.map(s => chip(s, glab(ui.show, s), list.filter(e => e.se === s))).join('') : '') + (ui.desc ? '' : soonChip);
- $('order').textContent = ui.desc ? '↓ Newest first' : '↑ Oldest first';
+ $('order').innerHTML = ui.desc ? '↓<span class="lbl"> Newest first</span>' : '↑<span class="lbl"> Oldest first</span>';
  $('order').setAttribute('aria-label', (ui.desc ? 'Showing newest first' : 'Showing oldest first') + '. Tap to switch.');
  document.querySelectorAll('#filter button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === ui.f));
 }
@@ -968,7 +1000,7 @@ function checkNew(){
 
 async function refresh(manual){
  const btn = $('refresh');
- btn.textContent = '↻ Checking…'; btn.disabled = true;
+ btn.innerHTML = '↻<span class="lbl"> Checking…</span>'; btn.disabled = true;
  try{
   await loadFromWiki();
   build(); checkNew();
@@ -978,7 +1010,7 @@ async function refresh(manual){
   console.warn(err);
   if (!cache) $('main').innerHTML = `<p class="empty">Couldn't reach the wiki (${esc(err.message)}). Check your connection and press Update.</p>`;
  }
- btn.textContent = '↻ Update'; btn.disabled = false;
+ btn.innerHTML = '↻<span class="lbl"> Update</span>'; btn.disabled = false;
  updatedNote();
 }
 function updatedNote(){ $('updated').textContent = cache ? 'Episode list last updated from the wiki ' + new Date(cache.t).toLocaleString() + '.' : '' }
