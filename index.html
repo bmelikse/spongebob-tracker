@@ -192,6 +192,7 @@ footer{padding:20px 16px 40px;color:var(--mute);font-size:13px;text-align:center
     <button data-f="done">Watched</button>
     <button data-f="fav">★</button>
    </div>
+   <div class="seg"><button id="order" data-act="order" title="Change the order"></button></div>
    <input id="q" type="search" placeholder="Search titles" autocomplete="off">
   </div>
  </div>
@@ -307,7 +308,7 @@ const badImg = u => /Flag_of|\.svg/i.test(u || '');
 for (const k in thumbs) if (typeof thumbs[k] === 'string' && badImg(thumbs[k])) delete thumbs[k];
 let ui = Object.assign({show:'sb', season:null, f:'all', q:''}, ls.get('sbt-ui', {}));
 ui.q = '';
-const saveUi = () => ls.set('sbt-ui', {show:ui.show, season:ui.season, f:ui.f, sview:ui.sview});
+const saveUi = () => ls.set('sbt-ui', {show:ui.show, season:ui.season, f:ui.f, sview:ui.sview, desc:ui.desc});
 
 // ---------- wiki fetching ----------
 async function api(params){
@@ -583,10 +584,13 @@ function renderSeasons(){
  if (ui.show === 'stats'){ c.hidden = true; return }
  c.hidden = false;
  const list = ALL[ui.show] || [];
- const ss = seasonsOf(list);
+ const ss = ui.desc ? seasonsOf(list).reverse() : seasonsOf(list);
  const chip = (v, lab, l) => { const st = l ? showStats(l) : null; return `<button class="chip" data-se="${v}" aria-pressed="${String(ui.season)===String(v)}">${esc(lab)}${st && st.total ? `<span class="m"><i style="width:${st.pct}%"></i></span>` : ''}</button>` };
  const up = list.filter(e => !aired(e));
- $('seasons').innerHTML = chip('all','All') + (ss.length > 1 ? ss.map(s => chip(s, glab(ui.show, s), list.filter(e => e.se === s))).join('') : '') + (up.length ? chip('soon', `Coming soon (${up.length})`) : '');
+ const soonChip = up.length ? chip('soon', `Coming soon (${up.length})`) : '';
+ $('seasons').innerHTML = chip('all','All') + (ui.desc ? soonChip : '') + (ss.length > 1 ? ss.map(s => chip(s, glab(ui.show, s), list.filter(e => e.se === s))).join('') : '') + (ui.desc ? '' : soonChip);
+ $('order').textContent = ui.desc ? '↓ Newest first' : '↑ Oldest first';
+ $('order').setAttribute('aria-label', (ui.desc ? 'Showing newest first' : 'Showing oldest first') + '. Tap to switch.');
  document.querySelectorAll('#filter button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === ui.f));
 }
 function card(e){
@@ -601,14 +605,13 @@ function card(e){
 }
 function filtered(){
  let list = ALL[ui.show] || [];
- if (ui.q) { const q = norm(ui.q); return list.filter(e => norm(e.t).includes(q)) }   // search covers every season
+ if (ui.q) { const q = norm(ui.q); list = list.filter(e => norm(e.t).includes(q)); return ui.desc ? [...list].reverse() : list }   // search covers every season
  if (ui.season === 'soon') list = list.filter(e => !aired(e));
  else if (ui.season !== 'all' && ui.season != null) list = list.filter(e => String(e.se) === String(ui.season));
  if (ui.f === 'todo') list = list.filter(e => !isW(e.k));
  if (ui.f === 'done') list = list.filter(e => isW(e.k));
  if (ui.f === 'fav') list = list.filter(e => isF(e.k));
- if (ui.q) { const q = norm(ui.q); list = list.filter(e => norm(e.t).includes(q)) }
- return list;
+ return ui.desc ? [...list].reverse() : list;
 }
 let newBanner = '';
 function renderMain(){
@@ -619,6 +622,7 @@ function renderMain(){
  if (!cache) html += '<p class="status">Loading the episode list from the wiki…</p>';
  if (!list.length && cache) html += '<p class="empty">No episodes match.</p>';
  const groups = ui.q || ui.season === 'all' || ui.season === 'soon' ? seasonsOf(list) : [null];
+ if (ui.desc) groups.reverse();
  for (const g of groups){
   const l = g == null ? list : list.filter(e => e.se === g);
   if (!l.length) continue;
@@ -920,6 +924,7 @@ document.addEventListener('click', ev => {
  else if (a === 'play'){ if ($('ep').open) $('ep').close(); playShort(k) }
  else if (a === 'vclose') closeVid();
  else if (a === 'vwatch'){ if (!isW(k)) toggle(k); drawVid(k) }
+ else if (a === 'order'){ ui.desc = !ui.desc; saveUi(); renderSeasons(); renderMain() }
  else if (a === 'sview'){ ui.sview = t.dataset.v; saveUi(); renderStats() }
  else if (a === 'random'){ const l = (ALL[ui.show]||[]).filter(e => aired(e) && !isW(e.k)); if (l.length) openEp(l[Math.floor(Math.random()*l.length)].k) }
  else if (a === 'season'){
@@ -1040,7 +1045,11 @@ function queuePush(){
  clearTimeout(pushT);
  pushT = setTimeout(() => push().then(() => $('syncMsg').textContent = 'Synced ' + new Date().toLocaleTimeString() + '.').catch(err => $('syncMsg').textContent = 'Sync failed: ' + err.message), 1500);
 }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull() });
+document.addEventListener('visibilitychange', () => {
+ if (document.visibilityState !== 'visible') return;
+ pull();
+ if (cache && Date.now() - cache.t > 6 * 3600e3 && !$('refresh').disabled) refresh(false);
+});
 
 // ---------- settings ----------
 $('openSettings').addEventListener('click', () => { updatedNote(); $('pickS').innerHTML = pickHtml(KINDS); $('tok').value = sync?.token || ''; $('settings').showModal() });
