@@ -76,6 +76,8 @@ h2 button{font:700 13px Nunito,sans-serif;border:1px solid var(--line);backgroun
 .card.u .thumb{opacity:.75}
 .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#0e64a8,#0b4f86);display:block;width:100%;border:0;padding:0;position:relative}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card.pos .thumb{aspect-ratio:2/3}
+.dh.pos img{aspect-ratio:auto;max-height:65vh;object-fit:contain;background:#000}
 .thumb .code{position:absolute;left:6px;top:6px;background:rgba(6,25,43,.8);color:#fff;font-size:12px;font-weight:800;padding:2px 7px;border-radius:8px}
 .thumb .soon{position:absolute;right:6px;top:6px;background:var(--coral);color:#fff;font-size:12px;font-weight:800;padding:2px 7px;border-radius:8px}
 .meta{padding:8px 10px 10px;display:flex;gap:8px;align-items:flex-start;flex:1}
@@ -300,6 +302,9 @@ function setRec(k, patch){
 
 let cache = ls.get('sbt-cache', null);   // {t, eps:{sb:[],pss:[],kk:[]}}
 let thumbs = ls.get('sbt-thumbs', {});   // page -> url
+// The wiki sometimes picks a flag or icon as a page's main image; never use those as a title card
+const badImg = u => /Flag_of|\.svg/i.test(u || '');
+for (const k in thumbs) if (typeof thumbs[k] === 'string' && badImg(thumbs[k])) delete thumbs[k];
 let ui = Object.assign({show:'sb', season:null, f:'all', q:''}, ls.get('sbt-ui', {}));
 ui.q = '';
 const saveUi = () => ls.set('sbt-ui', {show:ui.show, season:ui.season, f:ui.f, sview:ui.sview});
@@ -471,20 +476,31 @@ function showImg(key, url){ document.querySelectorAll('img[data-p]').forEach(im 
 async function fetchThumbs(){
  const pages = [...thumbQ]; thumbQ.clear();
  const files = [...fileQ]; fileQ.clear();
+ const fixQ = [];
  for (let i = 0; i < pages.length; i += 50){
   const chunk = pages.slice(i, i+50);
   try{
-   const j = await api({action:'query', prop:'pageimages', piprop:'thumbnail', pithumbsize:'480', redirects:'1', titles:chunk.join('|')});
+   const j = await api({action:'query', prop:'pageimages', piprop:'thumbnail|name', pithumbsize:'480', redirects:'1', titles:chunk.join('|')});
    const back = {};
    for (const x of j.query.normalized || []) back[x.to] = x.from;
    for (const x of j.query.redirects || []) back[x.to] = back[x.from] || x.from;
    for (const pg of j.query.pages || []){
     const orig = back[pg.title] || pg.title;
     thumbs['?' + orig] = pg.missing ? 0 : 1;
+    if (badImg(pg.pageimage)) { thumbs[orig] = ''; if (!pg.missing) fixQ.push(orig); continue }
     if (!(orig in thumbs) || !thumbs[orig]) thumbs[orig] = pg.thumbnail?.source || '';
     showImg(orig, thumbs[orig]);
    }
    chunk.forEach(p => { if (!(p in thumbs)) thumbs[p] = '' });
+  }catch(err){ console.warn(err) }
+ }
+ // Pages whose main image was a flag: take the picture from the infobox instead
+ for (const pg of fixQ){
+  try{
+   const j = await api({action:'parse', page:pg, prop:'text', section:'0', redirects:'1'});
+   const doc = new DOMParser().parseFromString(j.parse.text, 'text/html');
+   const im = [...doc.querySelectorAll('aside img')].map(x => x.getAttribute('data-src') || x.getAttribute('src')).find(u => u && !u.startsWith('data:') && !badImg(u));
+   if (im){ const u = im.replace(/scale-to-width-down\/\d+/, 'scale-to-width-down/480'); thumbs[pg] = u; showImg(pg, u) }
   }catch(err){ console.warn(err) }
  }
  for (let i = 0; i < files.length; i += 50){
@@ -575,7 +591,7 @@ function renderSeasons(){
 }
 function card(e){
  const w = isW(e.k), a = aired(e), im = imgOf(e);
- return `<div class="card ${w ? 'w' : ''} ${a ? '' : 'u'}">
+ return `<div class="card ${w ? 'w' : ''} ${a ? '' : 'u'} ${e.s === 'mov' ? 'pos' : ''}">
   <div class="tw"><button class="thumb" data-act="open" data-k="${esc(e.k)}" aria-label="Details for ${esc(e.t)}">
    <img referrerpolicy="no-referrer" loading="lazy" alt="" data-p="${esc(e.file ? 'File:' + e.file : e.p)}" ${im ? `src="${esc(im)}"` : 'hidden'}>
    <span class="code">${esc(SERIES.includes(e.s) ? '#' + e.n + ' · ' + e.c : e.c)}</span>${a ? '' : outAbroad(e) ? `<span class="soon out">Out in ${esc(outAbroad(e).where || 'other countries')}</span>` : `<span class="soon">${e.d ? fmtDate(e.d) : 'TBA'}</span>`}
@@ -832,7 +848,7 @@ async function openEp(k){
  const d = $('ep');
  const draw = () => {
   const w = isW(k), f = isF(k), dc = detailCache[e.p] || {}, im = imgOf(e);
-  d.innerHTML = `<div class="dh">${im ? `<img referrerpolicy="no-referrer" src="${esc(im.replace(/scale-to-width-down\/\d+/,'scale-to-width-down/800'))}" alt="${esc(e.t)} title card">` : '<img referrerpolicy="no-referrer" alt="">'}<button class="x" data-act="close" aria-label="Close">×</button></div>
+  d.innerHTML = `<div class="dh${e.s === 'mov' ? ' pos' : ''}">${im ? `<img referrerpolicy="no-referrer" src="${esc(im.replace(/scale-to-width-down\/\d+/,'scale-to-width-down/800'))}" alt="${esc(e.t)} title card">` : '<img referrerpolicy="no-referrer" alt="">'}<button class="x" data-act="close" aria-label="Close">×</button></div>
   <div class="db"><h3>${esc(e.t)}</h3>
    <div class="info">${esc(SHOWS.find(x => x.id === e.s).long)}${e.se ? ' · ' + esc(glab(e.s, e.se)) : ''} · ${esc(e.c)}${SERIES.includes(e.s) ? ' · #' + e.n : ''} · ${!e.d && e.dl ? 'Released ' + esc(e.dl) : (aired(e) ? 'Aired ' : SERIES.includes(e.s) ? 'US premiere ' : 'Airs ') + fmtDate(e.d)}${!w ? '' : rec(k).dr ? (rec(k).dr[0] === rec(k).dr[1] ? ' · Watched ' + fmtDate(rec(k).dr[1]) : rec(k).dr[0] ? ' · Watched between ' + fmtDate(rec(k).dr[0]) + ' and ' + fmtDate(rec(k).dr[1]) : ' · Watched before ' + fmtDate(rec(k).dr[1])) : rec(k).d ? ' · Watched ' + fmtDate(rec(k).d) : ''}</div>
    <div class="acts"><button class="pill ${w ? 'on' : ''}" data-act="toggle" data-k="${esc(k)}">${w ? '✓ Watched' : 'Mark watched'}</button>
@@ -874,9 +890,8 @@ async function loadDetail(e){
   }
   if (!e.img && !thumbs[e.p] && intro){
    const doc = new DOMParser().parseFromString(intro.parse.text, 'text/html');
-   const im = doc.querySelector('aside img');
-   const src = im && (im.getAttribute('data-src') || im.getAttribute('src'));
-   if (src && !src.startsWith('data:')) { thumbs[e.p] = src; ls.set('sbt-thumbs', thumbs) }
+   const src = [...doc.querySelectorAll('aside img')].map(x => x.getAttribute('data-src') || x.getAttribute('src')).find(u => u && !u.startsWith('data:') && !badImg(u));
+   if (src) { thumbs[e.p] = src; ls.set('sbt-thumbs', thumbs) }
   }
  }catch(err){ console.warn(err) }
  dc.loading = false;
