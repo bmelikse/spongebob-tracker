@@ -6,16 +6,15 @@
 <meta name="theme-color" content="#0b4f86">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Episode log">
+<meta name="apple-mobile-web-app-title" content="SpongeBob tracker">
 <meta name="referrer" content="no-referrer"><!-- the wiki's image server swaps in a placeholder when another site is named as referrer -->
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Episode Log">
-<title>Bikini Bottom episode log</title>
+<title>SpongeBob tracker</title>
 <meta name="description" content="Free SpongeBob episode tracker. Tick off every SpongeBob SquarePants episode, The Patrick Star Show, Kamp Koral, the movies, specials and shorts. Title cards, stats and new episodes straight from the wiki. No account needed.">
-<meta property="og:title" content="Bikini Bottom episode log: a SpongeBob episode tracker">
+<meta property="og:title" content="SpongeBob tracker: a free SpongeBob episode tracker">
 <meta property="og:description" content="Tick off every SpongeBob episode, spin-off, movie, special and short. Free, no account, works on phone and computer.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b4f86'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%23ffd43b' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
 <style>
@@ -208,7 +207,7 @@ footer{padding:20px 16px 40px;color:var(--mute);font-size:13px;text-align:center
 <header>
  <div class="wrap">
   <div class="top">
-   <h1>Bikini Bottom <span>episode log</span></h1>
+   <h1>SpongeBob <span>tracker</span></h1>
    <button class="icon" id="theme" title="Switch between light and dark" aria-label="Switch between light and dark">☾</button>
    <button class="icon" id="refresh" title="Check the wiki for new episodes" aria-label="Check the wiki for new episodes">↻<span class="lbl"> Update</span></button>
    <button class="icon" id="openSettings" title="Sync, backup and export" aria-label="Settings"><span class="ic">⚙</span><span class="lbl">Settings</span></button>
@@ -233,7 +232,7 @@ footer{padding:20px 16px 40px;color:var(--mute);font-size:13px;text-align:center
  </div>
 </div>
 <main><div class="wrap" id="main"></div></main>
-<noscript><p style="text-align:center;padding:20px">Bikini Bottom episode log is a free SpongeBob episode tracker. It needs JavaScript to load the episode lists.</p></noscript>
+<noscript><p style="text-align:center;padding:20px">SpongeBob tracker is a free SpongeBob episode tracker. It needs JavaScript to load the episode lists.</p></noscript>
 <footer>Episode lists, title cards and screenshots load live from the <a href="https://spongebob.fandom.com/">Encyclopedia SpongeBobia</a> wiki (CC BY-SA). Watch progress is stored on this device<span id="syncNote"></span>.<br>An unofficial fan project, not affiliated with Nickelodeon, Paramount or Fandom. SpongeBob SquarePants is a trademark of Viacom International Inc.<span id="srcLink"></span></footer>
 
 <dialog id="welcome"><div class="db">
@@ -278,7 +277,7 @@ footer{padding:20px 16px 40px;color:var(--mute);font-size:13px;text-align:center
 </dialog>
 
 <script>
-// Bikini Bottom episode log: an episode tracker that runs entirely in the browser. Progress lives in localStorage on each device.
+// SpongeBob tracker: an episode tracker that runs entirely in the browser. Progress lives in localStorage on each device.
 {
 const API = 'https://spongebob.fandom.com/api.php';
 const WIKI = 'https://spongebob.fandom.com/wiki/';
@@ -655,7 +654,11 @@ function renderMain(){
  const list = filtered();
  let html = newBanner;
  if (!cache) html += '<p class="status">Loading the episode list from the wiki…</p>';
- if (!list.length && cache) html += '<p class="empty">No episodes match.</p>';
+ if (!list.length && cache){
+  const why = ui.q ? `match “${esc(ui.q)}”` : ui.f === 'fav' ? 'are in your favourites (★) here' : ui.f === 'done' ? "are marked watched here yet" : ui.f === 'todo' ? 'are left to watch here' : 'match';
+  const narrowed = ui.q || ui.f !== 'all';
+  html += `<p class="empty">No episodes ${why}.${narrowed ? ' <button class="pill" data-act="showall">Show all episodes</button>' : ''}</p>`;
+ }
  const groups = ui.q || ui.season === 'all' || ui.season === 'soon' ? seasonsOf(list) : [null];
  if (ui.desc) groups.reverse();
  for (const g of groups){
@@ -945,7 +948,7 @@ function afterChange(k){
 document.addEventListener('click', ev => {
  const t = ev.target.closest('[data-act],[data-s],[data-se],[data-f]');
  if (!t) return;
- if (t.dataset.s && t.closest('#tabs')){ ui.show = t.dataset.s; ui.season = defaultSeason(); saveUi(); render(); return }
+ if (t.dataset.s && t.closest('#tabs')){ ui.show = t.dataset.s; ui.q = ''; $('q').value = ''; ui.season = defaultSeason(); saveUi(); render(); return }
  if (t.dataset.se && t.closest('#seasons')){ ui.season = t.dataset.se; saveUi(); renderSeasons(); renderMain(); return }
  if (t.dataset.f && t.closest('#filter')){ ui.f = t.dataset.f; saveUi(); renderSeasons(); renderMain(); return }
  const a = t.dataset.act, k = t.dataset.k;
@@ -959,6 +962,7 @@ document.addEventListener('click', ev => {
  else if (a === 'play'){ if ($('ep').open) $('ep').close(); playShort(k) }
  else if (a === 'vclose') closeVid();
  else if (a === 'vwatch'){ if (!isW(k)) toggle(k); drawVid(k) }
+ else if (a === 'showall'){ ui.f = 'all'; ui.q = ''; $('q').value = ''; saveUi(); renderSeasons(); renderMain() }
  else if (a === 'order'){ ui.desc = !ui.desc; saveUi(); renderSeasons(); renderMain() }
  else if (a === 'sview'){ ui.sview = t.dataset.v; saveUi(); renderStats() }
  else if (a === 'random'){ const l = (ALL[ui.show]||[]).filter(e => aired(e) && !isW(e.k)); if (l.length) openEp(l[Math.floor(Math.random()*l.length)].k) }
@@ -1071,7 +1075,7 @@ async function pull(){
 }
 async function push(){
  if (!sync?.token) return;
- const body = {description:'Bikini Bottom episode log progress', files:{[GFILE]:{content:JSON.stringify(state)}}};
+ const body = {description:'SpongeBob tracker progress', files:{[GFILE]:{content:JSON.stringify(state)}}};
  if (sync.gist) await gh('/gists/' + sync.gist, {method:'PATCH', body:JSON.stringify(body)});
  else { const g = await gh('/gists', {method:'POST', body:JSON.stringify({...body, public:false})}); sync.gist = g.id; ls.set('sbt-sync', sync) }
 }

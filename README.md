@@ -1,4 +1,4 @@
-# Bikini Bottom episode log
+# SpongeBob tracker
 
 A free episode tracker for SpongeBob SquarePants, The Patrick Star Show, Kamp Koral, the movies, specials and shorts. Tick off what you've watched, see your stats, and get new episodes automatically as the wiki adds them.
 

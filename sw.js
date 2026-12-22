@@ -1,7 +1,7 @@
 // Lets the site be installed as an app and open without a connection.
 // Always tries the network first, so updates show up straight away.
-const CACHE = 'episode-log-v1';
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE = 'spongebob-tracker-v2';
+const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './favicon.png'];
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting() });
 self.addEventListener('activate', e => {

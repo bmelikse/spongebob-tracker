@@ -1,6 +1,6 @@
 {
-  "name": "Bikini Bottom episode log",
-  "short_name": "Episode log",
+  "name": "SpongeBob tracker",
+  "short_name": "SpongeBob tracker",
   "description": "Track every SpongeBob, Patrick Star Show and Kamp Koral episode you've watched.",
   "start_url": "./",
   "scope": "./",
