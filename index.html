@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b4f86">
+<meta name="referrer" content="no-referrer"><!-- the wiki's image server swaps in a placeholder when another site is named as referrer -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Episode Log">
+<title>Bikini Bottom episode log</title>
+<meta name="description" content="Free SpongeBob episode tracker. Tick off every SpongeBob SquarePants episode, The Patrick Star Show, Kamp Koral, the movies, specials and shorts. Title cards, stats and new episodes straight from the wiki. No account needed.">
+<meta property="og:title" content="Bikini Bottom episode log: a SpongeBob episode tracker">
+<meta property="og:description" content="Tick off every SpongeBob episode, spin-off, movie, special and short. Free, no account, works on phone and computer.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b4f86'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%23ffd43b' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root{
+--sea:#0b4f86;--sea2:#0e64a8;--sun:#ffd43b;--coral:#ff6b5b;--kelp:#2fb67c;
+--bg:light-dark(#eef6fb,#06192b);--card:light-dark(#fff,#0d2a44);--ink:light-dark(#10283d,#e8f2fa);--mute:light-dark(#5a7286,#93abc0);--line:light-dark(#d6e4ee,#1d3d5a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:inherit}
+header{background:var(--sea);color:#fff;padding:18px 16px 0;padding-top:max(18px,env(safe-area-inset-top))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:400 clamp(30px,6vw,46px)/1.05 'Lilita One',sans-serif;margin:0;flex:1;letter-spacing:.5px}
+h1 span{color:var(--sun)}
+.icon{background:rgba(255,255,255,.14);border:0;border-radius:12px;min-width:44px;height:44px;padding:0 12px;color:#fff;font-weight:800}
+.icon:hover{background:rgba(255,255,255,.24)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;padding:18px 0 22px;align-items:end}
+.big{font:400 clamp(44px,9vw,80px)/1 'Lilita One',sans-serif;color:var(--sun)}
+.big small{font-size:.38em;color:#fff;margin-left:8px}
+.sub{color:#cfe3f3;margin:4px 0 10px}
+.bar{height:14px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .4s}
+.next{background:rgba(255,255,255,.1);border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center}
+.next img,.next .ph{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#174f7c;flex:none}
+.next b{display:block;font-size:17px;line-height:1.25}
+.next .lab{font-size:13px;color:#cfe3f3}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{border:0;border-radius:99px;padding:8px 14px;min-height:40px;font-weight:800;background:var(--sun);color:#10283d}
+.pill.ghost{background:rgba(255,255,255,.16);color:#fff}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:none;border:0;background:transparent;color:#cfe3f3;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:800;white-space:nowrap;min-height:44px}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.bar2{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;min-height:36px;white-space:nowrap;font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{background:var(--sea2);border-color:var(--sea2);color:#fff}
+.chip .m{display:inline-block;width:28px;height:5px;border-radius:9px;background:var(--line);vertical-align:middle;margin-left:6px;overflow:hidden}
+.chip .m i{display:block;height:100%;background:var(--kelp)}
+.row2{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{flex:none;border:0;background:none;padding:8px 12px;min-height:40px;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--sun);color:#10283d}
+#q{flex:1;min-width:160px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;font-size:16px;min-height:42px}
+main{padding:16px}
+.banner{background:var(--sun);color:#10283d;border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.banner b{font-weight:800}
+.status{color:var(--mute);font-size:14px;margin-bottom:10px}
+h2{font:400 26px/1.1 'Lilita One',sans-serif;margin:22px 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .cnt{font:700 14px Nunito,sans-serif;color:var(--mute)}
+h2 button{font:700 13px Nunito,sans-serif;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 10px;min-height:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hero{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:14px;overflow:hidden;border:2px solid transparent;position:relative;display:flex;flex-direction:column}
+.card.w{border-color:var(--kelp)}
+.card.u .thumb{opacity:.75}
+.thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#0e64a8,#0b4f86);display:block;width:100%;border:0;padding:0;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .code{position:absolute;left:6px;top:6px;background:rgba(6,25,43,.8);color:#fff;font-size:12px;font-weight:800;padding:2px 7px;border-radius:8px}
+.thumb .soon{position:absolute;right:6px;top:6px;background:var(--coral);color:#fff;font-size:12px;font-weight:800;padding:2px 7px;border-radius:8px}
+.meta{padding:8px 10px 10px;display:flex;gap:8px;align-items:flex-start;flex:1}
+.meta .t{flex:1}
+.meta .t b{display:block;line-height:1.2;font-size:15px;cursor:pointer}
+.meta .t span{font-size:13px;color:var(--mute)}
+.chk{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center;font-size:20px;font-weight:900;color:transparent}
+.card.w .chk{background:var(--kelp);border-color:var(--kelp);color:#fff}
+.star{position:absolute;right:6px;bottom:calc(100% - 100% + 0px)}
+.fav{color:var(--sun);font-size:14px;margin-left:4px}
+.wl{display:inline-grid;place-items:center;width:24px;height:24px;margin:-4px 0;border-radius:6px;color:var(--sea2);vertical-align:middle}
+.wl:hover{background:var(--line)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wl{color:var(--sun)}}
+:root[data-theme=dark] .wl{color:var(--sun)}
+.thumb .soon.out{background:var(--kelp)}
+.tw{position:relative}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;border:0;background:rgba(6,25,43,.72);color:#fff;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.play:hover{background:var(--coral)}
+.play svg{margin-left:4px}
+#vid{max-width:960px}
+.vf{position:relative;aspect-ratio:16/9;background:#000;display:grid;place-items:center;color:#fff;text-align:center;padding:0}
+.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vf p{margin:0 20px}
+.stog{display:flex;justify-content:flex-end;margin:0 0 12px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:10px 0}
+.pick{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.pick:has(input:checked){border-color:var(--kelp);background:color-mix(in srgb,var(--kelp) 12%,transparent)}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--kelp);flex:none}
+.pick b{display:block;font-size:15px}
+.pick small{color:var(--mute);font-size:13px}
+.rel{background:var(--bg);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:14px}
+.rel ul{margin:4px 0 0;padding-left:18px}.rel .fut{color:var(--mute)}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--card);border-radius:16px;padding:16px}
+.box h3{margin:0 0 10px;font:400 20px 'Lilita One',sans-serif}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--card);border-radius:16px;padding:14px}
+.kpi b{display:block;font:400 34px/1.1 'Lilita One',sans-serif;color:var(--sea2)}
+:root:where([data-theme=dark]) .kpi b{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .kpi b{color:var(--sun)}}
+.kpi span{font-size:14px;color:var(--mute)}
+.hb{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.hb>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .tr{height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.hb .tr i{display:block;height:100%;background:var(--kelp)}
+.hb em{font-style:normal;text-align:right;color:var(--mute)}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.3;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.list li>span:last-child:not(:first-child){color:var(--mute);font-size:13px;white-space:nowrap;text-align:right}
+.list li .sub{display:block;color:var(--mute);font-size:13px}
+dialog{border:0;border-radius:20px;padding:0;max-width:760px;width:calc(100% - 24px);background:var(--card);color:var(--ink);max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(4,16,28,.65)}
+.dh{position:relative}
+.dh img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0b4f86}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(6,25,43,.75);color:#fff;font-size:22px}
+.db{padding:16px 18px 20px}
+.db h3{font:400 30px/1.1 'Lilita One',sans-serif;margin:0 0 4px}
+.db .info{color:var(--mute);font-size:14px}
+.db p{margin:10px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.acts .pill.alt{background:var(--line);color:var(--ink)}
+.acts .pill.on{background:var(--kelp);color:#fff}
+.shots{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.shots img{height:120px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;scroll-snap-align:start;flex:none;background:var(--line)}
+.field{display:block;margin:10px 0}
+.field span{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:16px}
+.small{font-size:13px;color:var(--mute)}
+.steps{margin:6px 0 4px;padding-left:1.3em}.steps li{margin:3px 0}
+.box.wide{grid-column:1/-1}
+.chart{position:relative;margin-top:6px}
+.chart svg{display:block;overflow:visible}
+.chart text{fill:var(--mute);font-size:12px}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart .ln{fill:none;stroke:var(--kelp);stroke-width:2;stroke-linejoin:round}
+.chart .ar{fill:var(--kelp);opacity:.18}
+.chart .bx{fill:var(--kelp)}
+.chart .on{fill:var(--kelp);opacity:.45}
+.chart .hit{fill:transparent}
+.chart .hit:hover+.bx,.chart .bx:hover{opacity:.8}
+.chart .xh{stroke:var(--mute);stroke-width:1;stroke-dasharray:3 3}
+.chart .dot{fill:var(--kelp);stroke:var(--card);stroke-width:2}
+.chart .rl{fill:var(--ink);font-size:13px;font-weight:700}
+.chart .rr{fill:var(--mute);font-size:13px}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:8px;max-width:240px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none}
+footer{padding:20px 16px 40px;color:var(--mute);font-size:13px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>try{const t=localStorage.getItem('sbt-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <h1>Bikini Bottom <span>episode log</span></h1>
+   <button class="icon" id="theme" title="Switch between light and dark" aria-label="Switch between light and dark">☾</button>
+   <button class="icon" id="refresh" title="Check the wiki for new episodes">↻ Update</button>
+   <button class="icon" id="openSettings" title="Sync, backup and export">Settings</button>
+  </div>
+  <div class="hero" id="hero"><div class="sub">Loading episodes from the wiki…</div></div>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+ </div>
+</header>
+<div class="bar2" id="controls">
+ <div class="wrap">
+  <div class="chips" id="seasons"></div>
+  <div class="row2">
+   <div class="seg" id="filter">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="todo">To watch</button>
+    <button data-f="done">Watched</button>
+    <button data-f="fav">★</button>
+   </div>
+   <input id="q" type="search" placeholder="Search titles" autocomplete="off">
+  </div>
+ </div>
+</div>
+<main><div class="wrap" id="main"></div></main>
+<noscript><p style="text-align:center;padding:20px">Bikini Bottom episode log is a free SpongeBob episode tracker. It needs JavaScript to load the episode lists.</p></noscript>
+<footer>Episode lists, title cards and screenshots load live from the <a href="https://spongebob.fandom.com/">Encyclopedia SpongeBobia</a> wiki (CC BY-SA). Watch progress is stored on this device<span id="syncNote"></span>.<br>An unofficial fan project, not affiliated with Nickelodeon, Paramount or Fandom. SpongeBob SquarePants is a trademark of Viacom International Inc.<span id="srcLink"></span></footer>
+
+<dialog id="welcome"><div class="db">
+ <h3>What do you want to track?</h3>
+ <p class="small">Pick the shows you care about. You can change this any time in Settings. Your progress stays on this device: there's no account and nothing is sent anywhere unless you turn on sync.</p>
+ <div class="picks" id="pickW"></div>
+ <div class="acts"><button class="pill" id="startW">Start tracking</button><button class="pill alt" id="impW">I have a backup file</button></div>
+ <p class="small" id="msgW"></p>
+</div></dialog>
+<input type="file" id="impF" accept=".json,application/json" hidden>
+<dialog id="ep"></dialog>
+<dialog id="vid"></dialog>
+<dialog id="settings">
+ <div class="db">
+  <h3>Settings</h3>
+  <p class="small" id="updated"></p>
+  <h4>Sync between phone and computer</h4>
+  <p class="small">Keep your progress on your GitHub account, so your phone and computer always match. It's saved as a secret gist: it isn't listed or searchable anywhere, and only someone with its exact link can open it. The token stays on this device and can only touch gists, not your code or password.</p>
+  <ol class="small steps">
+   <li><a id="tokLink" href="https://github.com/settings/tokens/new?scopes=gist&amp;description=SpongeBob%20episode%20tracker%20sync" target="_blank" rel="noopener">Create a token on GitHub</a>. The <b>gist</b> box is already ticked: leave everything else, set <b>Expiration</b> to <i>No expiration</i> if you don't want to redo this, and press <b>Generate token</b>.</li>
+   <li>Copy the token, paste it below and press <b>Save and sync now</b>.</li>
+   <li>On your other devices, paste the same token. Your progress comes down automatically.</li>
+  </ol>
+  <label class="field"><span>GitHub token</span><input id="tok" type="password" autocomplete="off" placeholder="github_pat_… or ghp_…"></label>
+  <div class="acts"><button class="pill" id="syncSave">Save and sync now</button><button class="pill alt" id="syncOff">Turn sync off</button></div>
+  <p class="small" id="syncMsg"></p><p class="small" id="syncWho"></p>
+  <h4>Shows to track</h4>
+  <div class="picks" id="pickS"></div>
+  <h4>Backup</h4>
+  <p class="small">Save a backup file now and then, or move your progress to another device or browser.</p>
+  <div class="acts">
+   <button class="pill alt" id="expB">Download backup file</button>
+   <button class="pill alt" id="impB">Import backup file</button>
+   <button class="pill alt" id="csv">Download spreadsheet (CSV)</button>
+   <button class="pill alt" id="undoImp" hidden>Undo import</button>
+  </div>
+  <h4>Start over</h4>
+  <div class="acts"><button class="pill alt" id="reseed">Erase all progress on this device</button></div>
+  <p class="small" id="setMsg"></p>
+  <div class="acts"><button class="pill" id="closeSettings">Done</button></div>
+ </div>
+</dialog>
+
+<script>
+// Bikini Bottom episode log: an episode tracker that runs entirely in the browser. Progress lives in localStorage on each device.
+{
+const API = 'https://spongebob.fandom.com/api.php';
+const WIKI = 'https://spongebob.fandom.com/wiki/';
+const SHOWS = [
+ {id:'sb', name:'SpongeBob', long:'SpongeBob SquarePants'},
+ {id:'pss', name:'Patrick Star Show', long:'The Patrick Star Show', page:'List_of_The_Patrick_Star_Show_episodes'},
+ {id:'kk', name:'Kamp Koral', long:"Kamp Koral: SpongeBob's Under Years", page:"List_of_Kamp_Koral:_SpongeBob's_Under_Years_episodes"},
+ {id:'mov', name:'Movies', long:'Movies'},
+ {id:'spc', name:'Specials', long:'Specials', page:'List_of_stand-alone_specials'},
+ {id:'sh', name:'Shorts', long:'Shorts', page:'List_of_shorts'},
+ {id:'stats', name:'Stats'}
+];
+const SERIES = ['sb','pss','kk'];            // shows with seasons
+const PICKABLE = ['sb','pss','kk','mov','spc','sh'];   // what you can choose to track
+let KINDS = [...PICKABLE];                           // what this device tracks
+const GROUPS = {mov:{0:'Movies'}, spc:{1:'Stand-alone specials', 2:'Patchy the Pirate segments'}, sh:{}};
+const MOVIES = [
+ ['The SpongeBob SquarePants Movie','2004-11-19'],
+ ['The SpongeBob Movie: Sponge Out of Water','2015-02-06'],
+ ['The SpongeBob Movie: Sponge on the Run','2020-08-14'],
+ ['Saving Bikini Bottom: The Sandy Cheeks Movie','2024-08-02'],
+ ['Plankton: The Movie','2025-03-07'],
+ ['The SpongeBob Movie: Search for SquarePants','2025-12-19']
+];
+
+// ---------- storage ----------
+const ls = {
+ get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d }catch{ return d } },
+ set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch{} }
+};
+const ALIAS = {brainlessbawn:'brainlessbrawn', youwish:'shanghaied'};   // older spellings, so imported lists still match the wiki
+const norm = t => { const n = String(t).toLowerCase().normalize('NFKD').replace(/\[[^\]]*\]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,''); return ALIAS[n] || n };
+const keyOf = (s, t) => s + ':' + norm(t);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const isoLocal = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TODAY = isoLocal(new Date());
+const approx = r => r.dr && r.dr[0] !== r.dr[1];
+const fmtDate = d => { if(!d) return 'TBA'; const [y,m,dd] = d.split('-').map(Number); return new Date(y,m-1,dd).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}) };
+const wikiUrl = p => WIKI + encodeURI(p.replace(/ /g,'_')).replace(/\?/g,'%3F').replace(/&/g,'%26');
+
+const newState = () => ({v:1, dates:4, e:{}});
+let state = ls.get('sbt-state', null) || newState();
+if (!state.e) state = newState();
+const savedShows = ls.get('sbt-shows', null);
+if (Array.isArray(savedShows) && savedShows.some(x => PICKABLE.includes(x))) KINDS = PICKABLE.filter(x => savedShows.includes(x));
+const saveState = () => { ls.set('sbt-state', state); queuePush() };
+const rec = k => state.e[k] || {};
+const isW = k => !!rec(k).w;
+const isF = k => !!rec(k).f;
+function setRec(k, patch){
+ const r = {...rec(k), ...patch, t: Date.now()};
+ if (patch.w === 1 && !r.d) r.d = TODAY;
+ if (patch.w === 0) delete r.d;
+ state.e[k] = r; saveState();
+}
+
+let cache = ls.get('sbt-cache', null);   // {t, eps:{sb:[],pss:[],kk:[]}}
+let thumbs = ls.get('sbt-thumbs', {});   // page -> url
+let ui = Object.assign({show:'sb', season:null, f:'all', q:''}, ls.get('sbt-ui', {}));
+ui.q = '';
+const saveUi = () => ls.set('sbt-ui', {show:ui.show, season:ui.season, f:ui.f, sview:ui.sview});
+
+// ---------- wiki fetching ----------
+async function api(params){
+ const u = new URL(API);
+ Object.entries({format:'json', formatversion:'2', origin:'*', ...params}).forEach(([k,v]) => u.searchParams.set(k, v));
+ const r = await fetch(u);
+ if (!r.ok) throw new Error('Wiki answered ' + r.status);
+ return r.json();
+}
+const LINK = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/;
+const cleanCell = l => l.slice(1).replace(/^\s*[a-z]+\s*=\s*("[^"]*"|[^|\s]+)\s*\|/i,'').replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>/g,'').replace(/<\/?center>/g,'').trim();
+function parseSB(w){
+ const body = w.slice(w.indexOf('{|'), w.lastIndexOf('|}'));
+ const rows = body.split(/\n\|-[^\n]*\n/).slice(1);
+ const out = [], patchy = [];
+ let prevT = null, prevP = null, prevSe = 0, pending = null;
+ for (const r of rows){
+  const cells = r.split('\n').filter(l => l.startsWith('|') && !l.startsWith('|}')).map(cleanCell);
+  if (cells.length < 5){
+   // second line of a two-row slot: either "part 2" of the same episode, or the
+   // episode that shares its slot with an unlinked Patchy the Pirate segment
+   const lm = cells.join(' ').match(LINK);
+   if (pending && lm && lm[1].trim() !== prevP){
+    prevP = lm[1].trim(); prevT = (lm[2] || lm[1]).trim();
+    out.push({...pending, t:prevT, p:prevP});
+    if (patchy.length) patchy[patchy.length-1].p = prevP;
+   }
+   pending = null;
+   continue;
+  }
+  pending = null;
+  if (cells.length === 6 && /"|\[\[/.test(cells[3])) cells.splice(1, 0, '');   // production-code cell shared with the row above
+  const rest = cells.slice(4).join(' ');
+  const lm = rest.match(LINK);
+  const n = parseInt(cells[2]);
+  const dm = rest.match(/\{\{Airdate\|(\d{4})\|(\d{1,2})\|(\d{1,2})/);
+  const d = dm ? dm[1]+'-'+pad(dm[2])+'-'+pad(dm[3]) : null;
+  const se = parseInt(cells[3]) || prevSe; if (n) prevSe = se;
+  if (lm){ prevP = lm[1].trim(); prevT = (lm[2] || lm[1]).trim() }
+  else {
+   const qm = rest.match(/"([^"]+)"/);
+   if (qm && n){
+    patchy.push({s:'spc', c:'Patchy segment', se:2, t:qm[1].trim(), p:'Patchy the Pirate', d});
+    pending = {s:'sb', c:cells[0], n, se, d};
+    continue;
+   }
+  }
+  if (!n) continue;           // pilot row (0); its title carries into 1a
+  out.push({s:'sb', c:cells[0], n, se, t:prevT, p:prevP, d});
+ }
+ return {sb:out, patchy};
+}
+// Plain text from a bit of wiki markup.
+function cleanWiki(t){
+ return String(t || '')
+  .replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>/g,'')
+  .replace(/\{\{TPSS\}\}/g,'The Patrick Star Show').replace(/\{\{SBSP\}\}/g,'SpongeBob SquarePants').replace(/\{\{KKSUY\}\}/g,'Kamp Koral')
+  .replace(/\{\{(?:Link|Time)\|([^}|]+)[^}]*\}\}/g,'$1')
+  .replace(/\{\{W\|[^}|]+\|([^}]+)\}\}/g,'$1').replace(/\{\{W\|([^}]+)\}\}/g,'$1')
+  .replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g,'$1').replace(/\[\[([^\]]+)\]\]/g,'$1')
+  .replace(/\{\{[^}]*\}\}/g,'').replace(/'{2,3}/g,'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+}
+// "List of shorts" / "List of stand-alone specials": headings and {{SpList}} blocks.
+function parseSpList(w, s, kind, listPage, fixedGroup){
+ const out = []; let grp = 0;
+ for (const m of w.matchAll(/^(={2,4})\s*(.+?)\s*\1\s*$|\{\{SpList([\s\S]*?)\n\}\}/gm)){
+  if (m[1]){
+   if (fixedGroup) continue;
+   const name = cleanWiki(m[2]);
+   if (/^references$/i.test(name)) break;
+   grp++; GROUPS[s][grp] = name;
+   continue;
+  }
+  const f = {};
+  for (const l of m[3].split('\n')){ const fm = l.match(/^\|\s*(\w+)\s*=\s*(.*)$/); if (fm) f[fm[1]] = fm[2].trim() }
+  if (!f.Name) continue;
+  const t = cleanWiki(f.Name), dt = cleanWiki(f.Date);
+  out.push({s, c:kind, se: fixedGroup || grp, t, p:t, lp:listPage, d:parseDateText(dt), dl: dt, file:(f.Card || '').trim(), ds:cleanWiki(f.Desc)});
+ }
+ return out;
+}
+const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+function parseDateText(t){
+ const m = t.match(/([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})/);   // first date listed, e.g. "March 4, 2021 (Paramount+)"
+ if (!m) return null;
+ const mi = MONTHS.indexOf(m[1].toLowerCase());
+ return mi < 0 ? null : m[3] + '-' + pad(mi+1) + '-' + pad(m[2]);
+}
+const codeSort = c => { const m = String(c).match(/(\d+)\s*([a-z]?)/i); return m ? (+m[1])*10 + (m[2] ? m[2].toLowerCase().charCodeAt(0)-96 : 0) : 99999 };
+function parseSpin(html, s){
+ const doc = new DOMParser().parseFromString(html, 'text/html');
+ const out = [];
+ doc.querySelectorAll('.wds-tab__content').forEach((pn, i) => {
+  const lab = doc.querySelectorAll('.wds-tabs__tab-label')[i]?.textContent || '';
+  const se = parseInt(lab.replace(/\D+/g,'')) || i+1;
+  pn.querySelectorAll('tr.general-header').forEach(tr => {
+   if (tr.querySelector('th')) return;
+   const tds = [...tr.children];
+   const ci = tds.findIndex(td => td.querySelector('b') && !td.querySelector('a'));
+   if (ci < 0) return;
+   const a = tds[ci+1]?.querySelector('a[href^="/wiki/"]');
+   if (!a) return;
+   const img = tr.querySelector('img');
+   let src = img ? (img.getAttribute('data-src') || img.getAttribute('src')) : '';
+   if (!src || src.startsWith('data:')) src = '';
+   src = src.replace(/scale-to-width-down\/\d+/, 'scale-to-width-down/480');
+   const desc = tr.nextElementSibling?.querySelector('td[colspan]')?.textContent.trim() || '';
+   out.push({s, c:tds[ci].textContent.trim(), se, t:a.textContent.trim(), p:a.getAttribute('title'), d:parseDateText(tds[ci+2]?.textContent || ''), img:src, ds:desc});
+  });
+ });
+ out.sort((x,y) => x.se - y.se || codeSort(x.c) - codeSort(y.c));
+ out.forEach((e,i) => e.n = i+1);
+ return out;
+}
+async function loadFromWiki(){
+ const [{sb, patchy}, pss, kk, spc, sh] = await Promise.all([
+  api({action:'parse', page:'List_of_SpongeBob_SquarePants_episodes_(sorted)', prop:'wikitext'}).then(j => parseSB(j.parse.wikitext)),
+  api({action:'parse', page:SHOWS[1].page, prop:'text'}).then(j => parseSpin(j.parse.text, 'pss')),
+  api({action:'parse', page:SHOWS[2].page, prop:'text'}).then(j => parseSpin(j.parse.text, 'kk')),
+  api({action:'parse', page:'List_of_stand-alone_specials', prop:'wikitext'}).then(j => parseSpList(j.parse.wikitext, 'spc', 'Special', 'List_of_stand-alone_specials', 1)).catch(() => []),
+  api({action:'parse', page:'List_of_shorts', prop:'wikitext'}).then(j => parseSpList(j.parse.wikitext, 'sh', 'Short', 'List_of_shorts')).catch(() => [])
+ ]);
+ if (sb.length < 500) throw new Error('The SpongeBob list looked incomplete');
+ const eps = {sb, pss, kk, spc:[...spc, ...patchy], sh};
+ await addReleases([...sb, ...pss, ...kk].filter(e => !e.d || e.d > TODAY));
+ cache = {t: Date.now(), eps, groups:{sh:GROUPS.sh}};
+ ls.set('sbt-cache', cache);
+}
+
+// ---------- episode model ----------
+let ALL = {}, BYKEY = {};
+function build(){
+ ALL = {};
+ if (cache?.groups?.sh) GROUPS.sh = cache.groups.sh;
+ for (const s of ['sb','pss','kk','spc','sh']){
+  const seen = new Set();
+  ALL[s] = (cache?.eps?.[s] || []).map((e,i) => ({...e, n: e.n || i+1, k:keyOf(s, e.t)})).filter(e => !seen.has(e.k) && seen.add(e.k));
+ }
+ ALL.mov = MOVIES.map(([t,d],i) => ({s:'mov', c:'Movie', n:i+1, se:0, t, p:t, d, k:keyOf('mov',t), min:90}));
+ BYKEY = {}; for (const e of Object.values(ALL).flat()) BYKEY[e.k] = e;
+}
+const aired = e => e.d ? e.d <= TODAY : !SERIES.includes(e.s);   // undated shorts and specials are old ones
+const mins = e => e.min || (e.s === 'sh' || e.c === 'Patchy segment' ? 2 : e.s === 'spc' ? 22 : /-/.test(e.c) ? 44 : /^\d+$/.test(e.c) ? 22 : 11);
+const imgOf = e => e.img || (e.file ? thumbs['File:' + e.file] : thumbs[e.p]) || '';
+const linkOf = e => wikiUrl(thumbs['?' + e.p] === 0 && e.lp ? e.lp : e.p);   // shorts without a page of their own link to the list
+const glab = (s, se) => GROUPS[s]?.[se] ?? (se ? 'Season ' + se : '');
+const outAbroad = e => !aired(e) && (e.rel || []).find(r => r.d && r.d <= TODAY);
+function showStats(list){
+ const counted = list.filter(e => aired(e) || isW(e.k));
+ const w = counted.filter(e => isW(e.k)).length;
+ return {total: counted.length, w, left: counted.length - w, pct: counted.length ? w/counted.length*100 : 0, soon: list.length - counted.length};
+}
+const pctTxt = p => (p >= 99.95 || p === 0 ? p.toFixed(0) : p.toFixed(1)) + '%';
+
+// ---------- thumbnails ----------
+let thumbQ = new Set(), thumbT;
+function wantThumbs(eps){
+ for (const e of eps){
+  if (e.file){ if (!(('File:' + e.file) in thumbs)) fileQ.add(e.file); if (e.lp && !(('?' + e.p) in thumbs)) thumbQ.add(e.p) }
+  else if (!e.img && !(e.p in thumbs)) thumbQ.add(e.p);
+ }
+ clearTimeout(thumbT); thumbT = setTimeout(fetchThumbs, 50);
+}
+let fileQ = new Set();
+function showImg(key, url){ document.querySelectorAll('img[data-p]').forEach(im => { if (im.dataset.p === key && url) { im.src = url; im.hidden = false } }) }
+async function fetchThumbs(){
+ const pages = [...thumbQ]; thumbQ.clear();
+ const files = [...fileQ]; fileQ.clear();
+ for (let i = 0; i < pages.length; i += 50){
+  const chunk = pages.slice(i, i+50);
+  try{
+   const j = await api({action:'query', prop:'pageimages', piprop:'thumbnail', pithumbsize:'480', redirects:'1', titles:chunk.join('|')});
+   const back = {};
+   for (const x of j.query.normalized || []) back[x.to] = x.from;
+   for (const x of j.query.redirects || []) back[x.to] = back[x.from] || x.from;
+   for (const pg of j.query.pages || []){
+    const orig = back[pg.title] || pg.title;
+    thumbs['?' + orig] = pg.missing ? 0 : 1;
+    if (!(orig in thumbs) || !thumbs[orig]) thumbs[orig] = pg.thumbnail?.source || '';
+    showImg(orig, thumbs[orig]);
+   }
+   chunk.forEach(p => { if (!(p in thumbs)) thumbs[p] = '' });
+  }catch(err){ console.warn(err) }
+ }
+ for (let i = 0; i < files.length; i += 50){
+  const chunk = files.slice(i, i+50);
+  try{
+   const j = await api({action:'query', prop:'imageinfo', iiprop:'url', iiurlwidth:'480', titles:chunk.map(f => 'File:' + f).join('|')});
+   const back = {};
+   for (const x of j.query.normalized || []) back[x.to] = x.from;
+   for (const pg of j.query.pages || []){
+    const orig = back[pg.title] || pg.title;
+    thumbs[orig] = pg.imageinfo?.[0]?.thumburl || pg.imageinfo?.[0]?.url || '';
+    showImg(orig, thumbs[orig]);
+   }
+   chunk.forEach(f => { if (!(('File:' + f) in thumbs)) thumbs['File:' + f] = '' });
+  }catch(err){ console.warn(err) }
+ }
+ ls.set('sbt-thumbs', thumbs);
+ if (ui.show !== 'stats') renderHero();
+}
+
+// ---------- releases outside the US (from each episode's infobox) ----------
+const FLAGS = {USA:'US', US:'US', UK:'UK', IRL:'Ireland', AUS:'Australia', CAN:'Canada', NZ:'New Zealand', GER:'Germany', DEU:'Germany', FRA:'France', ITA:'Italy', ESP:'Spain', POL:'Poland', NLD:'Netherlands', NED:'Netherlands', BRA:'Brazil', MEX:'Mexico', LA:'Latin America', JPN:'Japan', KOR:'Korea', ISR:'Israel', RUS:'Russia', SWE:'Sweden', NOR:'Norway', DEN:'Denmark', FIN:'Finland', POR:'Portugal', PRT:'Portugal', TUR:'Turkey', GRE:'Greece', HUN:'Hungary', CZE:'Czechia', ROU:'Romania', ARG:'Argentina', IND:'India', PHI:'Philippines', SA:'South Africa', ZAF:'South Africa'};
+const ICONS = {'P+':'Paramount+', ITN:'iTunes', AMZ:'Amazon', YT:'YouTube', NETFLIX:'Netflix'};
+function parseReleases(w){
+ const m = String(w || '').match(/\|\s*airdate\s*=\s*([^\n]*)/i);
+ if (!m) return [];
+ return m[1].replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>/g,'').split(/<br\s*\/?>/i).map(part => {
+  const where = [...part.matchAll(/\{\{Flag\|([^}|]+)/g)].map(x => FLAGS[x[1].trim().toUpperCase()] || x[1].trim());
+  const via = [...part.matchAll(/\{\{Icon\|([^}|]+)/g)].map(x => ICONS[x[1].trim().toUpperCase()] || ICONS[x[1].trim()] || '').filter(Boolean);
+  const note = (part.match(/\(([^)]+)\)\s*$/) || [])[1] || '';
+  return {where:[...new Set(where)].join(', '), via:[...via, note].filter(Boolean).join(', '), d:parseDateText(cleanWiki(part))};
+ }).filter(r => r.d);
+}
+async function addReleases(eps){
+ const byPage = {}; for (const e of eps) (byPage[e.p] ||= []).push(e);
+ const pages = Object.keys(byPage);
+ for (let i = 0; i < pages.length; i += 50){
+  try{
+   const j = await api({action:'query', prop:'revisions', rvprop:'content', rvslots:'main', redirects:'1', titles:pages.slice(i, i+50).join('|')});
+   const back = {};
+   for (const x of j.query.normalized || []) back[x.to] = x.from;
+   for (const x of j.query.redirects || []) back[x.to] = back[x.from] || x.from;
+   for (const pg of j.query.pages || []){
+    const rel = parseReleases(pg.revisions?.[0]?.slots?.main?.content);
+    for (const e of byPage[back[pg.title] || pg.title] || []) e.rel = rel;
+   }
+  }catch(err){ console.warn(err) }
+ }
+}
+const relText = r => (r.where || 'Somewhere') + (r.via ? ' (' + r.via + ')' : '') + ' · ' + fmtDate(r.d);
+
+// ---------- rendering ----------
+const $ = id => document.getElementById(id);
+function upNext(list){ return list.find(e => aired(e) && !isW(e.k)) }
+function renderTabs(){
+ $('tabs').innerHTML = SHOWS.filter(s => s.id === 'stats' || KINDS.includes(s.id)).map(s => `<button role="tab" data-s="${s.id}" aria-selected="${ui.show===s.id}">${esc(s.name)}</button>`).join('');
+}
+function renderHero(){
+ const h = $('hero');
+ if (ui.show === 'stats'){
+  const st = showStats(KINDS.flatMap(s => ALL[s] || []));
+  h.innerHTML = `<div><div class="big">${pctTxt(st.pct)}<small>of everything</small></div><div class="sub">${st.w} of ${st.total} aired watched across the shows you track</div><div class="bar"><i style="width:${st.pct}%"></i></div></div><div></div>`;
+  return;
+ }
+ const list = ALL[ui.show] || [];
+ const st = showStats(list);
+ const nx = upNext(list);
+ const im = nx ? imgOf(nx) : '';
+ h.innerHTML = `<div><div class="big">${pctTxt(st.pct)}<small>watched</small></div>
+  <div class="sub">${st.w} of ${st.total} aired watched · ${st.left} to go${st.soon ? ` · ${st.soon} announced` : ''}</div>
+  <div class="bar"><i style="width:${st.pct}%"></i></div></div>
+  <div>${nx ? `<div class="next">${im ? `<img referrerpolicy="no-referrer" src="${esc(im)}" alt="">` : '<div class="ph"></div>'}<div><span class="lab">Up next · ${esc(nx.c)}</span><b>${esc(nx.t)}</b>
+   <div class="btns"><button class="pill" data-act="watch" data-k="${esc(nx.k)}">Mark watched</button><button class="pill ghost" data-act="open" data-k="${esc(nx.k)}">Details</button></div></div></div>`
+   : `<div class="next"><div><b>All caught up!</b><span class="lab">Nothing aired is left in this list.</span></div></div>`}
+   <div class="btns"><button class="pill ghost" data-act="random">Random unwatched</button></div></div>`;
+}
+function seasonsOf(list){ return [...new Set(list.map(e => e.se))].sort((a,b) => a-b) }
+function renderSeasons(){
+ const c = $('controls');
+ if (ui.show === 'stats'){ c.hidden = true; return }
+ c.hidden = false;
+ const list = ALL[ui.show] || [];
+ const ss = seasonsOf(list);
+ const chip = (v, lab, l) => { const st = l ? showStats(l) : null; return `<button class="chip" data-se="${v}" aria-pressed="${String(ui.season)===String(v)}">${esc(lab)}${st && st.total ? `<span class="m"><i style="width:${st.pct}%"></i></span>` : ''}</button>` };
+ const up = list.filter(e => !aired(e));
+ $('seasons').innerHTML = chip('all','All') + (ss.length > 1 ? ss.map(s => chip(s, glab(ui.show, s), list.filter(e => e.se === s))).join('') : '') + (up.length ? chip('soon', `Coming soon (${up.length})`) : '');
+ document.querySelectorAll('#filter button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === ui.f));
+}
+function card(e){
+ const w = isW(e.k), a = aired(e), im = imgOf(e);
+ return `<div class="card ${w ? 'w' : ''} ${a ? '' : 'u'}">
+  <div class="tw"><button class="thumb" data-act="open" data-k="${esc(e.k)}" aria-label="Details for ${esc(e.t)}">
+   <img referrerpolicy="no-referrer" loading="lazy" alt="" data-p="${esc(e.file ? 'File:' + e.file : e.p)}" ${im ? `src="${esc(im)}"` : 'hidden'}>
+   <span class="code">${esc(SERIES.includes(e.s) ? '#' + e.n + ' · ' + e.c : e.c)}</span>${a ? '' : outAbroad(e) ? `<span class="soon out">Out in ${esc(outAbroad(e).where || 'other countries')}</span>` : `<span class="soon">${e.d ? fmtDate(e.d) : 'TBA'}</span>`}
+  </button>${e.s === 'sh' && a ? `<button class="play" data-act="play" data-k="${esc(e.k)}" title="Play this short" aria-label="Play ${esc(e.t)}">${PLAY}</button>` : ''}</div>
+  <div class="meta"><div class="t"><b data-act="open" data-k="${esc(e.k)}">${esc(e.t)}${isF(e.k) ? '<span class="fav">★</span>' : ''}</b><span>${SERIES.includes(e.s) ? 'S' + e.se + ' · ' : ''}${e.d || !e.dl ? fmtDate(e.d) : esc(e.dl)} · <a class="wl" href="${esc(linkOf(e))}" target="_blank" rel="noopener" title="Open on the wiki" aria-label="Open ${esc(e.t)} on the wiki"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></div>
+  <button class="chk" data-act="toggle" data-k="${esc(e.k)}" aria-pressed="${w}" aria-label="${w ? 'Watched' : 'Not watched'}: ${esc(e.t)}">✓</button></div></div>`;
+}
+function filtered(){
+ let list = ALL[ui.show] || [];
+ if (ui.q) { const q = norm(ui.q); return list.filter(e => norm(e.t).includes(q)) }   // search covers every season
+ if (ui.season === 'soon') list = list.filter(e => !aired(e));
+ else if (ui.season !== 'all' && ui.season != null) list = list.filter(e => String(e.se) === String(ui.season));
+ if (ui.f === 'todo') list = list.filter(e => !isW(e.k));
+ if (ui.f === 'done') list = list.filter(e => isW(e.k));
+ if (ui.f === 'fav') list = list.filter(e => isF(e.k));
+ if (ui.q) { const q = norm(ui.q); list = list.filter(e => norm(e.t).includes(q)) }
+ return list;
+}
+let newBanner = '';
+function renderMain(){
+ const m = $('main');
+ if (ui.show === 'stats') return renderStats();
+ const list = filtered();
+ let html = newBanner;
+ if (!cache) html += '<p class="status">Loading the episode list from the wiki…</p>';
+ if (!list.length && cache) html += '<p class="empty">No episodes match.</p>';
+ const groups = ui.q || ui.season === 'all' || ui.season === 'soon' ? seasonsOf(list) : [null];
+ for (const g of groups){
+  const l = g == null ? list : list.filter(e => e.se === g);
+  if (!l.length) continue;
+  const full = (ALL[ui.show]||[]).filter(e => g == null ? (ui.season==='all'||ui.season==null||ui.season==='soon' ? true : String(e.se)===String(ui.season)) : e.se === g);
+  const st = showStats(full);
+  const se = g ?? ui.season;
+  const title = ui.season === 'soon' && g == null ? 'Coming soon' : g == null && ui.season === 'all' ? SHOWS.find(x => x.id === ui.show).long : glab(ui.show, se);
+  const canMark = se !== 'soon' && se !== 'all' && se != null && st.left > 0;
+  html += `<h2>${esc(title)} <span class="cnt">${st.w}/${st.total} watched</span>${canMark ? `<button data-act="season" data-se="${esc(se)}">Mark aired as watched</button>` : ''}</h2><div class="grid">${l.map(card).join('')}</div>`;
+ }
+ m.innerHTML = html;
+ wantThumbs(list);
+}
+function renderStats(){
+ const shows = KINDS;
+ const all = shows.flatMap(s => ALL[s] || []);
+ const watched = all.filter(e => isW(e.k));
+ const minsW = watched.reduce((a,e) => a + mins(e), 0);
+ const favs = watched.filter(e => isF(e.k));
+ const st = showStats(all);
+  STATSDATA = statsData(watched);
+ const plain = ui.sview === 'plain', D = STATSDATA;
+ const tog = `<div class="stog"><div class="seg" role="group" aria-label="Stats view"><button data-act="sview" data-v="graphs" aria-pressed="${!plain}">Graphs</button><button data-act="sview" data-v="plain" aria-pressed="${plain}">Simple</button></div></div>`;
+ const mks = Object.keys(D.months).sort(), mmax = Math.max(1, ...mks.map(k => D.months[k]));
+ let cumRun = 0; const cumRows = mks.map(k => ({k, tot: cumRun += D.months[k]}));
+ const mlab = k => monLab(k, {month:'short', year:'numeric'});
+ const plainBoxes = `
+  <div class="box"><h3>Your watching over time</h3>${cumRows.map(r => `<div class="hb"><span>${esc(mlab(r.k))}</span><div class="tr"><i style="width:${r.tot / Math.max(1, cumRun) * 100}%"></i></div><em>${r.tot}</em></div>`).join('') || '<p class="small">Fills in once you tick episodes.</p>'}<p class="small">Total watched by the end of each month.</p></div>
+  <div class="box"><h3>Watched per month</h3>${mks.map(k => `<div class="hb"><span>${esc(mlab(k))}</span><div class="tr"><i style="width:${D.months[k] / mmax * 100}%"></i></div><em>${D.months[k]}</em></div>`).join('') || '<p class="small">Fills in once you tick episodes.</p>'}</div>
+  <div class="box"><h3>How long each season took</h3><ul class="list">${D.seasons.map(r => `<li><span><b>${esc(r.lab)}</b><br><span class="small">${fmtDate(r.start)} – ${r.done ? fmtDate(r.end) : 'now (last episode ' + fmtDate(r.last) + ')'}</span></span><span>${r.done ? tookTxt(r.days) : tookTxt(r.days) + ' so far · ongoing · ' + r.w + '/' + r.total}${r.live ? ' *' : ''}</span></li>`).join('')}</ul><p class="small">* New episodes of that season were still coming out while you were watching it.</p></div>
+`;
+ const recent = watched.filter(e => rec(e.k).d).sort((a,b) => rec(b.k).d.localeCompare(rec(a.k).d) || rec(b.k).t - rec(a.k).t).slice(0, 10);
+ const soon = all.filter(e => !aired(e)).sort((a,b) => (a.d||'9999').localeCompare(b.d||'9999')).slice(0, 12);
+ const hb = (lab, s) => `<div class="hb"><span>${esc(lab)}</span><div class="tr"><i style="width:${s.pct}%"></i></div><em>${s.w}/${s.total}</em></div>`;
+ const sb = ALL.sb || [];
+ $('main').innerHTML = newBanner + tog + `<div class="kpis">
+  <div class="kpi"><b>${st.w}</b><span>watched</span></div>
+  <div class="kpi"><b>${st.left}</b><span>aired, not watched yet</span></div>
+  <div class="kpi"><b>${pctTxt(st.pct)}</b><span>done overall</span></div>
+  <div class="kpi"><b>≈${Math.round(minsW/60)}h</b><span>of watching (11 min a segment)</span></div>
+  <div class="kpi"><b>${all.length - st.total}</b><span>announced, not aired</span></div></div>
+ <div class="stats">
+  <div class="box"><h3>By show</h3>${shows.map(s => hb(SHOWS.find(x => x.id === s).name, showStats(ALL[s]||[]))).join('')}</div>
+  ${KINDS.includes('sb') ? `<div class="box"><h3>SpongeBob by season</h3>${seasonsOf(sb).map(s => hb('Season ' + s, showStats(sb.filter(e => e.se === s)))).join('')}</div>` : ''}
+  ${['pss','kk','sh'].filter(s => KINDS.includes(s)).map(s => `<div class="box"><h3>${esc(SHOWS.find(x=>x.id===s).name)} by season</h3>${seasonsOf(ALL[s]||[]).map(n => hb(glab(s, n), showStats(ALL[s].filter(e => e.se === n)))).join('')}</div>`).join('')}
+  <div class="box"><h3>Coming soon</h3><ul class="list">${soon.map(e => `<li><span><a href="#" data-act="open" data-k="${esc(e.k)}">${esc(e.t)}</a><span class="sub">${esc(SHOWS.find(x=>x.id===e.s).name)}</span></span><span>${fmtDate(e.d)}</span></li>`).join('') || '<li>Nothing announced right now</li>'}</ul></div>
+${plain ? plainBoxes : `  <div class="box wide"><h3>Your watching over time</h3><div class="chart" id="ch-cum"></div><p class="small">Total watched, day by day.${STATSDATA.undated ? ' ' + plural(STATSDATA.undated, 'tick') + ' with no date are left out.' : ''}</p></div>
+  <div class="box wide"><h3>Watched per month</h3><div class="chart" id="ch-mon"></div><p class="small">Each episode counts in the month you marked it watched.${watched.some(e => approx(rec(e.k))) ? ' Dates shown with ≈ came from an imported history and are estimates.' : ''}</p></div>
+  <div class="box wide"><h3>How long each season took</h3><div class="chart" id="ch-sea"></div><p class="small">Each bar is the time from your first to your last episode of that season. For seasons you haven't finished, the solid part is when you were watching and the faded part runs from your latest episode up to today. * New episodes of that season were still coming out while you were watching it, so the wait is part of the time.</p></div>
+  <div class="box wide"><h3>When you watched each season</h3><div class="chart" id="ch-tl"></div><p class="small">Each bar sits on the calendar where you watched that season, from your first to your last episode of it. Read it left to right like a calendar: it shows when, the graph above shows how long. Faded parts run from your latest episode of an unfinished season up to today.</p></div>
+`}
+  <div class="box"><h3>Recently watched</h3><ul class="list">${recent.map(e => `<li><a href="#" data-act="open" data-k="${esc(e.k)}">${esc(e.t)}</a><span>${approx(rec(e.k)) ? '≈' : ''}${fmtDate(rec(e.k).d)}</span></li>`).join('') || '<li class="small">Nothing ticked here yet</li>'}</ul></div>
+  <div class="box"><h3>Favourites ★</h3><ul class="list">${favs.map(e => `<li><span><a href="#" data-act="open" data-k="${esc(e.k)}">${esc(e.t)}</a><span class="sub">${esc(SHOWS.find(x=>x.id===e.s).name)}</span></span></li>`).join('') || '<li class="small">Star episodes from their details page</li>'}</ul></div>
+ </div>`;
+ drawCharts();
+}
+// ---------- charts (plain SVG, drawn to the box's real width) ----------
+let STATSDATA = null;
+const dayN = d => Date.UTC(+d.slice(0,4), +d.slice(5,7)-1, +d.slice(8,10)) / 864e5;
+const nIso = n => new Date(n * 864e5).toISOString().slice(0,10);
+const monLab = (k, o) => new Date(k + '-01T12:00').toLocaleDateString(undefined, o);
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const tookTxt = days => days < 60 ? plural(days, 'day') : (days / 30.44).toFixed(1).replace(/\.0$/, '') + ' months';
+function statsData(watched){
+ const ds = watched.map(e => rec(e.k).d).filter(Boolean).sort();
+ const undated = watched.length - ds.length;
+ const daily = {}; for (const d of ds) daily[d] = (daily[d]||0) + 1;
+ const months = {}; for (const d of ds) months[d.slice(0,7)] = (months[d.slice(0,7)]||0) + 1;
+ const seasons = [];
+ for (const s of SERIES.filter(x => KINDS.includes(x))) for (const n of seasonsOf(ALL[s] || [])){
+  const eps = ALL[s].filter(e => e.se === n);
+  const wd = eps.filter(e => isW(e.k) && rec(e.k).d).map(e => rec(e.k).d).sort();
+  if (!wd.length) continue;
+  const st = showStats(eps), start = wd[0], done = st.left === 0;
+  const last = wd[wd.length-1], end = done ? last : TODAY;   // unfinished seasons are still going: they run to today
+  const live = eps.some(e => e.d && e.d > start && aired(e));
+  const more = eps.some(e => !aired(e));
+  seasons.push({last, lab: (s === 'sb' ? 'SpongeBob ' : s === 'pss' ? 'Patrick Star Show ' : 'Kamp Koral ') + glab(s, n).replace('Season ', 'S'), start, end, done, live, more, w: st.w, total: st.total, days: dayN(end) - dayN(start) + 1});
+ }
+ return {ds, undated, daily, months, seasons, first: ds[0], last: ds[ds.length-1]};
+}
+let tipEl = null;
+function tip(ev, html){
+ if (!tipEl){ tipEl = document.createElement('div'); tipEl.className = 'tip'; document.body.appendChild(tipEl) }
+ if (!html){ tipEl.style.display = 'none'; return }
+ tipEl.innerHTML = html; tipEl.style.display = 'block';
+ const r = tipEl.getBoundingClientRect();
+ let x = ev.clientX + 14, y = ev.clientY - r.height - 10;
+ if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+ if (y < 8) y = ev.clientY + 18;
+ tipEl.style.left = Math.max(8, x) + 'px'; tipEl.style.top = y + 'px';
+}
+function bindTips(el){
+ el.onpointermove = ev => { const t = ev.target.closest('[data-tip]'); tip(ev, t ? t.dataset.tip : '') };
+ el.onpointerleave = () => tip(null, '');
+}
+function timeAxis(x, a, b, H, w){   // month ticks along the bottom (starting month included); thinned to fit
+ const out = []; let [y, m] = nIso(a).split('-').map(Number);
+ const ticks = [[nIso(a).slice(0,7), dayN(nIso(a).slice(0,7) + '-01')]]; m++; if (m > 12){ m = 1; y++ } while (true){ const k = y + '-' + pad(m); const n = dayN(k + '-01'); if (n > b) break; ticks.push([k, n]); m++; if (m > 12){ m = 1; y++ } }
+ const every = Math.max(1, Math.ceil(ticks.length * 62 / w));
+  ticks.forEach(([k, n], i) => { if (i % every) return; const X = Math.max(x(n), x(a)); out.push(`<line class="gl" x1="${X}" x2="${X}" y1="0" y2="${H}"/><text x="${X}" y="${H + 16}" text-anchor="${i ? 'middle' : 'start'}">${esc(monLab(k, {month:'short'}))}</text>${k.endsWith('-01') || i === 0 ? `<text x="${X}" y="${H + 30}" text-anchor="${i ? 'middle' : 'start'}">${k.slice(0,4)}</text>` : ''}`) });
+ return out.join('');
+}
+function drawCharts(){
+ const D = STATSDATA; if (!D) return;
+ const cum = $('ch-cum'), mon = $('ch-mon'), sea = $('ch-sea'), tl = $('ch-tl'); if (!cum) return;
+ if (!D.ds.length){ for (const el of [cum, mon, sea, tl]) el.innerHTML = '<p class="small">Fills in once you tick episodes.</p>'; return }
+ const a = dayN(D.first), b = Math.max(dayN(TODAY), a + 1);
+ // 1. cumulative watched over time
+ { const W = cum.clientWidth, L = 40, R = 10, H = 190, w = W - L - R;
+  const x = n => L + (n - a) / (b - a) * w;
+  const pts = []; let tot = 0; for (const d of Object.keys(D.daily).sort()){ tot += D.daily[d]; pts.push([dayN(d), tot, d]) }
+  const ymax = Math.ceil(tot / 100) * 100 || 10, y = v => H - v / ymax * H;
+  let path = `M${x(a)},${y(0)}`; let prev = 0; for (const [n, t] of pts){ path += `L${x(n)},${y(prev)}L${x(n)},${y(t)}`; prev = t } path += `L${x(b)},${y(prev)}`;
+  const grid = [0, .25, .5, .75, 1].map(f => `<line class="gl" x1="${L}" x2="${L + w}" y1="${y(ymax*f)}" y2="${y(ymax*f)}"/><text x="${L - 6}" y="${y(ymax*f) + 4}" text-anchor="end">${Math.round(ymax*f)}</text>`).join('');
+  cum.innerHTML = `<svg width="${W}" height="${H + 36}" role="img" aria-label="Total episodes watched over time, reaching ${tot}">${grid}<g transform="translate(0,0)">${timeAxis(x, a, b, H, w).replace(/<line[^>]*>/g, '')}</g><path class="ar" d="${path}L${x(b)},${y(0)}Z"/><path class="ln" d="${path}"/><line class="xh" y1="0" y2="${H}" style="display:none"/><circle class="dot" r="5" style="display:none"/><rect class="hit" x="${L}" y="0" width="${w}" height="${H}"/></svg>`;
+  const svg = cum.querySelector('svg'), xh = svg.querySelector('.xh'), dot = svg.querySelector('.dot');
+  svg.onpointermove = ev => {
+   const px = ev.clientX - svg.getBoundingClientRect().left; if (px < L || px > L + w){ xh.style.display = dot.style.display = 'none'; tip(ev, ''); return }
+   const n = a + (px - L) / w * (b - a); let p = null; for (const q of pts){ if (q[0] <= n) p = q; else break }
+   const t = p ? p[1] : 0, X = x(Math.round(n));
+   xh.setAttribute('x1', X); xh.setAttribute('x2', X); dot.setAttribute('cx', X); dot.setAttribute('cy', y(t)); xh.style.display = dot.style.display = '';
+   tip(ev, `<b>${fmtDate(nIso(Math.round(n)))}</b><br>${t} watched${p && D.daily[nIso(Math.round(n))] ? ` · +${D.daily[nIso(Math.round(n))]} that day` : ''}`);
+  };
+  svg.onpointerleave = ev => { xh.style.display = dot.style.display = 'none'; tip(ev, '') };
+ }
+ // 2. watched per month (every month, empty ones too)
+ { const W = mon.clientWidth, L = 34, R = 4, H = 170, w = W - L - R;
+  const ks = []; let [yy, mm] = D.first.split('-').map(Number); const endK = TODAY.slice(0,7);
+  while (true){ const k = yy + '-' + pad(mm); ks.push(k); if (k >= endK) break; mm++; if (mm > 12){ mm = 1; yy++ } }
+  const max = Math.max(...ks.map(k => D.months[k] || 0)), ymax = Math.ceil(max / 25) * 25 || 5, y = v => H - v / ymax * H;
+  const slot = w / ks.length, bw = Math.max(2, slot - 2), every = Math.max(1, Math.ceil(ks.length * 34 / w));
+  const grid = [0, .5, 1].map(f => `<line class="gl" x1="${L}" x2="${L + w}" y1="${y(ymax*f)}" y2="${y(ymax*f)}"/><text x="${L - 6}" y="${y(ymax*f) + 4}" text-anchor="end">${Math.round(ymax*f)}</text>`).join('');
+  const bars = ks.map((k, i) => { const v = D.months[k] || 0, X = L + i * slot + 1, h = H - y(v), r = Math.min(4, bw / 2, h);
+   const t = esc(`<b>${monLab(k, {month:'long', year:'numeric'})}</b><br>${plural(v, 'episode')}`);
+   return `<g data-tip="${t}"><rect class="hit" x="${L + i * slot}" y="0" width="${slot}" height="${H}"/>${v ? `<path class="bx" d="M${X},${H}V${H - h + r}q0,-${r} ${r},-${r}h${bw - 2*r}q${r},0 ${r},${r}V${H}Z"/>` : ''}</g>${i % every ? '' : `<text x="${X + bw/2}" y="${H + 16}" text-anchor="middle">${esc(monLab(k, {month:'short'}))}</text>`}${k.endsWith('-01') || i === 0 ? `<text x="${X + bw/2}" y="${H + 30}" text-anchor="middle">${k.slice(0,4)}</text>` : ''}`;
+  }).join('');
+  const top = ks.reduce((m, k) => (D.months[k]||0) > (D.months[m]||0) ? k : m, ks[0]);
+  const ti = ks.indexOf(top);
+  mon.innerHTML = `<svg width="${W}" height="${H + 36}" role="img" aria-label="Episodes watched per month; busiest ${monLab(top, {month:'long', year:'numeric'})} with ${D.months[top]}">${grid}${bars}<text x="${L + ti * slot + slot/2}" y="${y(D.months[top]) - 6}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${D.months[top]}</text></svg>`;
+  bindTips(mon);
+ }
+ // 3. how long each season took: every bar starts at the left; its length is the number of days
+ { const W = sea.clientWidth, rows = D.seasons, wide = W >= 560;
+  const LW = wide ? 150 : 0, L = LW, RW = wide ? 220 : 4, w = W - LW - RW, rowH = wide ? 32 : 46, H = rows.length * rowH;
+  const maxD = Math.max(...rows.map(r => r.days)), months = maxD >= 75;
+  const unit = months ? 30.44 : 7, step = Math.max(1, Math.ceil(maxD / unit / Math.max(2, Math.floor(w / 70))));
+  const top = Math.ceil(maxD / unit / step) * step * unit, x = d => L + d / top * w;
+  let axis = ''; for (let v = 0; v * unit <= top + 0.1; v += step){ const X = x(v * unit); axis += `<line class="gl" x1="${X}" x2="${X}" y1="0" y2="${H}" style="opacity:.45"/><text x="${X}" y="${H + 16}" text-anchor="${!v ? 'start' : X > W - 40 ? 'end' : 'middle'}">${v ? v + (months ? (v === 1 ? ' month' : ' months') : (v === 1 ? ' week' : ' weeks')) : '0'}</text>` }
+  const body = rows.map((r, i) => { const Y = i * rowH, bw = Math.max(4, x(r.days) - L);
+   const right = r.done ? tookTxt(r.days) + (r.live ? ' *' : '') : `${tookTxt(r.days)} · ongoing · ${r.w}/${r.total}${r.live ? ' *' : ''}`;
+   const bwA = Math.max(4, x(dayN(r.last) - dayN(r.start) + 1) - L);
+   const t = esc(`<b>${r.lab}</b><br>${fmtDate(r.start)} – ${r.done ? fmtDate(r.end) : 'now'}<br>${r.done ? 'Took ' + tookTxt(r.days) : `Ongoing: ${tookTxt(r.days)} so far, ${r.w} of ${r.total} aired watched<br>Last episode watched ${fmtDate(r.last)}`}${r.live ? '<br>* new episodes came out while you watched' : ''}`);
+   const by = wide ? Y + rowH / 2 - 5 : Y + 26, ty = by + 9.5;
+   return `<g data-tip="${t}"><rect class="hit" x="0" y="${Y}" width="${W}" height="${rowH}"/>${i ? `<line class="gl" x1="0" x2="${W}" y1="${Y}" y2="${Y}" style="opacity:.6"/>` : ''}<text class="rl" x="0" y="${wide ? ty : Y + 16}">${esc(r.lab)}</text>${r.done ? '' : `<rect class="on" x="${L}" y="${by}" width="${bw}" height="10" rx="5"/>`}<rect class="bx" x="${L}" y="${by}" width="${r.done ? bw : Math.min(bw, bwA)}" height="10" rx="5"/><text class="rr" x="${wide ? L + bw + 8 : W}" y="${wide ? ty : Y + 16}" text-anchor="${wide ? 'start' : 'end'}">${esc(right)}</text></g>`;
+  }).join('');
+  sea.innerHTML = `<svg width="${W}" height="${H + 22}" role="img" aria-label="How long each season took to watch">${axis}${body}</svg>`;
+  bindTips(sea);
+ }
+ // 4. when you watched each season: bars placed on a calendar (Feb 2025 -> today), time written beside each bar
+ { const W = tl.clientWidth, rows = D.seasons, wide = W >= 560;
+  const LW = wide ? 150 : 0, L = LW, w = W - LW - 4, rowH = wide ? 32 : 46, H = rows.length * rowH;
+  const x = n => L + (n - a) / (b + 1 - a) * w;
+  const tw = txt => txt.length * 7 + 4;
+  const body = rows.map((r, i) => { const Y = i * rowH, x0 = x(dayN(r.start)), x1 = Math.max(x0 + 6, x(dayN(r.end) + 1));
+   const right = r.done ? tookTxt(r.days) + (r.live ? ' *' : '') : `ongoing · ${tookTxt(r.days)} · ${r.w}/${r.total}${r.live ? ' *' : ''}`;
+   const xA = Math.max(x0 + 6, x(dayN(r.last) + 1));
+   const t = esc(`<b>${r.lab}</b><br>${fmtDate(r.start)} – ${r.done ? fmtDate(r.end) : 'now'}<br>${r.done ? 'Took ' + tookTxt(r.days) : `Ongoing: ${tookTxt(r.days)} so far, ${r.w} of ${r.total} aired watched<br>Last episode watched ${fmtDate(r.last)}`}${r.live ? '<br>* new episodes came out while you watched' : ''}`);
+   const by = wide ? Y + rowH / 2 - 5 : Y + 26, ty = by + 9.5;
+   const after = x1 + 8 + tw(right) <= W, tx = after ? x1 + 8 : x0 - 8;
+   const time = !wide ? `<text class="rr" x="${W}" y="${Y + 16}" text-anchor="end">${esc(right)}</text>` : `<text class="rr" x="${tx}" y="${ty}" text-anchor="${after ? 'start' : 'end'}">${esc(right)}</text>`;
+   return `<g data-tip="${t}"><rect class="hit" x="0" y="${Y}" width="${W}" height="${rowH}"/>${i ? `<line class="gl" x1="0" x2="${W}" y1="${Y}" y2="${Y}" style="opacity:.6"/>` : ''}<text class="rl" x="0" y="${wide ? ty : Y + 16}">${esc(r.lab)}</text>${time}${r.done ? '' : `<rect class="on" x="${x0}" y="${by}" width="${x1 - x0}" height="10" rx="5"/>`}<rect class="bx" x="${x0}" y="${by}" width="${r.done ? x1 - x0 : Math.min(x1, xA) - x0}" height="10" rx="5"/></g>`;
+  }).join('');
+  tl.innerHTML = `<svg width="${W}" height="${H + 34}" role="img" aria-label="When you watched each season, on a calendar">${timeAxis(x, a, b, H, w).replace(/class="gl"/g, 'class="gl" style="opacity:.45"')}${body}</svg>`;
+  bindTips(tl);
+ }
+}
+let rsz; addEventListener('resize', () => { clearTimeout(rsz); rsz = setTimeout(() => { if (ui.show === 'stats') drawCharts() }, 150) });
+function render(){ renderTabs(); renderHero(); renderSeasons(); renderMain(); renderSyncNote() }
+
+// ---------- short player: the wiki's "Watch" video is a YouTube video; play it here ----------
+const PLAY = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z" fill="currentColor"/></svg>';
+const vids = ls.get('sbt-vid', {});   // wiki page -> YouTube id ('' = the page has no video)
+async function findVideo(e){
+ if (e.p in vids) return vids[e.p];
+ const j = await api({action:'parse', page:e.p, prop:'text', redirects:'1'});
+ if (j.error){ vids[e.p] = ''; ls.set('sbt-vid', vids); return '' }
+ const h = j.parse?.text || '', watch = h.indexOf('data-source="watch"');
+ const keys = [...h.matchAll(/data-video-key="([^"]+)"/g)].map(m => ({i: m.index, f: decodeURIComponent(m[1].replace(/&amp;/g, '&')).replace(/_/g, ' ')}));
+ const pick = (watch >= 0 && keys.find(x => x.i > watch)) || keys[0];
+ let id = '';
+ if (pick){
+  const q = await api({action:'query', titles:'File:' + pick.f, prop:'imageinfo', iiprop:'mime|metadata'});
+  id = q.query?.pages?.[0]?.imageinfo?.[0]?.metadata?.find(m => m.name === 'videoId')?.value || '';
+ }
+ if (!id) id = (h.match(/youtube(?:-nocookie)?\.com\/(?:embed\/|watch\?v=)([\w-]{11})|youtu\.be\/([\w-]{11})/) || []).slice(1).find(Boolean) || '';
+ vids[e.p] = id; ls.set('sbt-vid', vids);
+ return id;
+}
+let vidState = {};
+function drawVid(k){
+ const e = BYKEY[k], d = $('vid'), v = vidState;
+ if (!e || !d.open) return;
+ const frame = v.k !== k ? '' : v.id ? (d.querySelector('iframe') ? null : `<iframe src="https://www.youtube-nocookie.com/embed/${esc(v.id)}?autoplay=1&rel=0&playsinline=1" title="${esc(e.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`)
+  : v.err ? `<p>Couldn't reach the wiki: ${esc(v.err)}</p>` : v.id === '' ? '<p>This short has no video on its wiki page.</p>' : '<p>Finding the video…</p>';
+ const w = isW(k);
+ const bar = `<div class="db"><h3>${esc(e.t)}</h3><div class="info">${esc(e.c)}${e.d ? ' · ' + fmtDate(e.d) : e.dl ? ' · ' + esc(e.dl) : ''}</div>
+  <div class="acts"><button class="pill ${w ? 'on' : ''}" data-act="vwatch" data-k="${esc(k)}">${w ? '✓ Watched' : 'Mark watched'}</button>
+  ${v.id ? `<a class="pill alt" style="text-decoration:none;display:inline-flex;align-items:center" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener">Open on YouTube ↗</a>` : ''}
+  <a class="pill alt" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(linkOf(e))}" target="_blank" rel="noopener">Open on the wiki ↗</a>
+  <button class="pill alt" data-act="vclose">Close</button></div>${v.id ? '<p class="small">If the player says the video can\'t be played here, use Open on YouTube.</p>' : ''}</div>`;
+ if (frame === null){ d.querySelector('.db').outerHTML = bar; return }
+ d.innerHTML = `<div class="vf">${frame}</div>${bar}`;
+}
+async function playShort(k){
+ const e = BYKEY[k]; if (!e) return;
+ vidState = {k}; const d = $('vid'); d.innerHTML = ''; if (!d.open) d.showModal(); drawVid(k);
+ try { const id = await findVideo(e); if (vidState.k === k){ vidState.id = id; drawVid(k) } }
+ catch (err){ if (vidState.k === k){ vidState.err = err.message; drawVid(k) } }
+}
+function closeVid(){ $('vid').close() }
+
+// ---------- details dialog ----------
+const detailCache = {};
+async function openEp(k){
+ const e = BYKEY[k]; if (!e) return;
+ const d = $('ep');
+ const draw = () => {
+  const w = isW(k), f = isF(k), dc = detailCache[e.p] || {}, im = imgOf(e);
+  d.innerHTML = `<div class="dh">${im ? `<img referrerpolicy="no-referrer" src="${esc(im.replace(/scale-to-width-down\/\d+/,'scale-to-width-down/800'))}" alt="${esc(e.t)} title card">` : '<img referrerpolicy="no-referrer" alt="">'}<button class="x" data-act="close" aria-label="Close">×</button></div>
+  <div class="db"><h3>${esc(e.t)}</h3>
+   <div class="info">${esc(SHOWS.find(x => x.id === e.s).long)}${e.se ? ' · ' + esc(glab(e.s, e.se)) : ''} · ${esc(e.c)}${SERIES.includes(e.s) ? ' · #' + e.n : ''} · ${!e.d && e.dl ? 'Released ' + esc(e.dl) : (aired(e) ? 'Aired ' : SERIES.includes(e.s) ? 'US premiere ' : 'Airs ') + fmtDate(e.d)}${!w ? '' : rec(k).dr ? (rec(k).dr[0] === rec(k).dr[1] ? ' · Watched ' + fmtDate(rec(k).dr[1]) : rec(k).dr[0] ? ' · Watched between ' + fmtDate(rec(k).dr[0]) + ' and ' + fmtDate(rec(k).dr[1]) : ' · Watched before ' + fmtDate(rec(k).dr[1])) : rec(k).d ? ' · Watched ' + fmtDate(rec(k).d) : ''}</div>
+   <div class="acts"><button class="pill ${w ? 'on' : ''}" data-act="toggle" data-k="${esc(k)}">${w ? '✓ Watched' : 'Mark watched'}</button>
+    <button class="pill alt" data-act="fav" data-k="${esc(k)}">${f ? '★ Favourite' : '☆ Add to favourites'}</button>
+    ${e.s === 'sh' && aired(e) ? `<button class="pill alt" data-act="play" data-k="${esc(k)}">▶ Play short</button>` : ''}
+    <a class="pill alt" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(linkOf(e))}" target="_blank" rel="noopener">Open on the wiki ↗</a></div>
+   ${(dc.rel || e.rel || []).length ? `<div class="rel"><b>${outAbroad({...e, rel: dc.rel || e.rel}) ? 'Already out outside the US' : 'Release history'}</b><ul>${(dc.rel || e.rel).map(r => `<li class="${r.d > TODAY ? 'fut' : ''}">${esc(relText(r))}${r.d > TODAY ? ' (upcoming)' : ''}</li>`).join('')}</ul></div>` : ''}
+   <p>${esc(dc.desc || e.ds || (dc.loading ? 'Loading summary…' : ''))}</p>
+   ${dc.shots?.length ? `<div class="shots">${dc.shots.map(s => `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(s)}" alt="Screenshot">`).join('')}</div><p class="small"><a href="${esc(wikiUrl(e.p + '/gallery'))}" target="_blank" rel="noopener">See the full gallery on the wiki ↗</a></p>` : dc.loading ? '<p class="small">Loading screenshots…</p>' : ''}
+  </div>`;
+ };
+ d._draw = draw; d._k = k;
+ if (!detailCache[e.p]){ detailCache[e.p] = {loading:true}; loadDetail(e).then(() => { if (d.open && d._k === k) draw() }) }
+ draw();
+ if (!d.open) d.showModal();
+}
+async function loadDetail(e){
+ const dc = detailCache[e.p];
+ try{
+  const [intro, , imgs] = await Promise.all([
+   e.lp && thumbs['?' + e.p] === 0 ? null : api({action:'parse', page:e.p, prop:'text', section:'0', redirects:'1'}).catch(() => null),
+   SERIES.includes(e.s) ? api({action:'parse', page:e.p, prop:'wikitext', section:'0', redirects:'1'}).then(j => { dc.rel = parseReleases(j.parse.wikitext) }).catch(() => null) : null,
+   e.lp && thumbs['?' + e.p] === 0 ? null : api({action:'query', prop:'images', titles:e.p + '/gallery', imlimit:'500'}).catch(() => null)
+  ]);
+  if (intro){
+   const doc = new DOMParser().parseFromString(intro.parse.text, 'text/html');
+   const root = doc.querySelector('.mw-parser-output') || doc.body;
+   root.querySelectorAll(':scope > div, aside, table, .reference, sup, style, script').forEach(n => n.remove());
+   const p = root.textContent.replace(/\s+/g, ' ').trim();   // the intro sits as loose text, not in <p>
+   if (p) dc.desc = p.length > 300 ? p.slice(0, 300).replace(/\s\S*$/,'') + '…' : p;
+  }
+  const files = (imgs?.query?.pages?.[0]?.images || []).map(x => x.title).filter(t => /\d{2,4}\.(png|jpe?g)$/i.test(t));
+  if (files.length){
+   const pick = []; const n = Math.min(8, files.length);
+   for (let i = 0; i < n; i++) pick.push(files[Math.floor((i + .5) * files.length / n)]);
+   const ii = await api({action:'query', prop:'imageinfo', iiprop:'url', iiurlwidth:'480', titles:pick.join('|')});
+   const map = {}; for (const pg of ii.query.pages || []) if (pg.imageinfo?.[0]) map[pg.title] = pg.imageinfo[0].thumburl || pg.imageinfo[0].url;
+   dc.shots = pick.map(t => map[t]).filter(Boolean);
+  }
+  if (!e.img && !thumbs[e.p] && intro){
+   const doc = new DOMParser().parseFromString(intro.parse.text, 'text/html');
+   const im = doc.querySelector('aside img');
+   const src = im && (im.getAttribute('data-src') || im.getAttribute('src'));
+   if (src && !src.startsWith('data:')) { thumbs[e.p] = src; ls.set('sbt-thumbs', thumbs) }
+  }
+ }catch(err){ console.warn(err) }
+ dc.loading = false;
+}
+
+// ---------- actions ----------
+function toggle(k){ setRec(k, {w: isW(k) ? 0 : 1}); afterChange(k) }
+function afterChange(k){
+ render();
+ const d = $('ep'); if (d.open && d._draw) d._draw();
+}
+document.addEventListener('click', ev => {
+ const t = ev.target.closest('[data-act],[data-s],[data-se],[data-f]');
+ if (!t) return;
+ if (t.dataset.s && t.closest('#tabs')){ ui.show = t.dataset.s; ui.season = defaultSeason(); saveUi(); render(); return }
+ if (t.dataset.se && t.closest('#seasons')){ ui.season = t.dataset.se; saveUi(); renderSeasons(); renderMain(); return }
+ if (t.dataset.f && t.closest('#filter')){ ui.f = t.dataset.f; saveUi(); renderSeasons(); renderMain(); return }
+ const a = t.dataset.act, k = t.dataset.k;
+ if (!a) return;
+ ev.preventDefault();
+ if (a === 'toggle') toggle(k);
+ else if (a === 'watch'){ setRec(k, {w:1}); afterChange(k) }
+ else if (a === 'fav'){ setRec(k, {f: isF(k) ? 0 : 1}); afterChange(k) }
+ else if (a === 'open') openEp(k);
+ else if (a === 'close') $('ep').close();
+ else if (a === 'play'){ if ($('ep').open) $('ep').close(); playShort(k) }
+ else if (a === 'vclose') closeVid();
+ else if (a === 'vwatch'){ if (!isW(k)) toggle(k); drawVid(k) }
+ else if (a === 'sview'){ ui.sview = t.dataset.v; saveUi(); renderStats() }
+ else if (a === 'random'){ const l = (ALL[ui.show]||[]).filter(e => aired(e) && !isW(e.k)); if (l.length) openEp(l[Math.floor(Math.random()*l.length)].k) }
+ else if (a === 'season'){
+  const l = (ALL[ui.show]||[]).filter(e => String(e.se) === String(t.dataset.se) && aired(e) && !isW(e.k));
+  for (const e of l) state.e[e.k] = {...rec(e.k), w:1, d:TODAY, t:Date.now()};
+  saveState(); render();
+ }
+ else if (a === 'dismiss'){ newBanner = ''; renderMain() }
+});
+$('ep').addEventListener('click', ev => { if (ev.target === $('ep')) $('ep').close() });
+$('vid').addEventListener('click', ev => { if (ev.target === $('vid')) closeVid() });
+$('vid').addEventListener('close', () => { $('vid').innerHTML = '' });
+$('theme').addEventListener('click', () => {
+ const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+ const t = dark ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try{ localStorage.setItem('sbt-theme', t) }catch{} themeIcon(); if (ui.show === 'stats') drawCharts();
+});
+function themeIcon(){ const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; $('theme').textContent = dark ? '☀' : '☾'; $('theme').title = 'Switch to ' + (dark ? 'light' : 'dark') + ' theme' }
+themeIcon();
+$('q').addEventListener('input', ev => { ui.q = ev.target.value; renderMain() });
+$('refresh').addEventListener('click', () => refresh(true));
+
+function defaultSeason(){
+ const list = ALL[ui.show] || [];
+ if (ui.show === 'mov' || !list.length) return 'all';
+ const nx = upNext(list);
+ if (nx) return nx.se;
+ const ss = seasonsOf(list.filter(aired)); return ss.length ? ss[ss.length-1] : 'all';
+}
+
+// ---------- new-episode detection ----------
+function checkNew(){
+ const keys = Object.values(ALL).flat().map(e => e.k);
+ const known = ls.get('sbt-known', null);
+ if (known){
+  const ks = new Set(known);
+  const fresh = Object.values(ALL).flat().filter(e => !ks.has(e.k));
+  if (fresh.length) newBanner = `<div class="banner"><b>${fresh.length} new on the wiki:</b> ${fresh.slice(0,6).map(e => `<a href="#" data-act="open" data-k="${esc(e.k)}">${esc(e.t)}</a>`).join(', ')}${fresh.length > 6 ? '…' : ''}<button class="pill ghost" style="background:rgba(0,0,0,.1);color:inherit;margin-left:auto" data-act="dismiss">OK</button></div>`;
+ }
+ ls.set('sbt-known', keys);
+}
+
+async function refresh(manual){
+ const btn = $('refresh');
+ btn.textContent = '↻ Checking…'; btn.disabled = true;
+ try{
+  await loadFromWiki();
+  build(); checkNew();
+  if (ui.season == null) ui.season = defaultSeason();
+  render();
+ }catch(err){
+  console.warn(err);
+  if (!cache) $('main').innerHTML = `<p class="empty">Couldn't reach the wiki (${esc(err.message)}). Check your connection and press Update.</p>`;
+ }
+ btn.textContent = '↻ Update'; btn.disabled = false;
+ updatedNote();
+}
+function updatedNote(){ $('updated').textContent = cache ? 'Episode list last updated from the wiki ' + new Date(cache.t).toLocaleString() + '.' : '' }
+
+// ---------- sync via secret GitHub gist ----------
+const GH = 'https://api.github.com';
+const GFILE = 'bikini-bottom-episode-log.json';
+let sync = ls.get('sbt-sync', null);   // {token, gist}
+let pushT, pulling = false;
+function renderSyncNote(){
+ $('syncNote').textContent = sync?.token ? ' and synced to ' + (sync.login ? '@' + sync.login + "'s" : 'your') + ' GitHub' : '';
+ const w = $('syncWho'); if (!w) return;
+ w.innerHTML = sync?.token && sync.login ? 'Connected to <b>@' + esc(sync.login) + '</b>' + (sync.gist ? ' · <a href="https://gist.github.com/' + esc(sync.login) + '/' + esc(sync.gist) + '" target="_blank" rel="noopener">see the saved file</a>' : '') : '';
+}
+async function gh(path, opts = {}){
+ const r = await fetch(GH + path, {...opts, headers:{Authorization:'Bearer ' + sync.token, Accept:'application/vnd.github+json', 'Content-Type':'application/json'}});
+ if (!r.ok) throw new Error('GitHub answered ' + r.status + (r.status === 401 ? ' (token not accepted)' : ''));
+ return r.json();
+}
+function merge(remote){
+ let changed = false;
+ for (const [k, r] of Object.entries(remote?.e || {})){
+  const l = state.e[k];
+  if (!l || (r.t || 0) > (l.t || 0)){ state.e[k] = r; changed = true }
+ }
+ return changed;
+}
+async function findGist(){
+ for (let page = 1; page <= 5; page++){
+  const list = await gh('/gists?per_page=100&page=' + page);
+  const g = list.find(g => g.files && g.files[GFILE]);
+  if (g) return g.id;
+  if (list.length < 100) break;
+ }
+ return null;
+}
+async function pull(){
+ if (!sync?.token) return;
+ pulling = true;
+ try{
+  if (!sync.gist){ sync.gist = await findGist(); ls.set('sbt-sync', sync) }
+  if (sync.gist){
+   const g = await gh('/gists/' + sync.gist);
+   const f = g.files[GFILE];
+   let txt = f.content;
+   if (f.truncated) txt = await (await fetch(f.raw_url)).text();
+   if (merge(JSON.parse(txt))){ ls.set('sbt-state', state); render() }
+  }
+  await push();
+  if (!sync.login){ try{ sync.login = (await gh('/user')).login; ls.set('sbt-sync', sync) }catch{} }
+  renderSyncNote();
+  $('syncMsg').textContent = 'Synced ' + new Date().toLocaleTimeString() + '.';
+ }catch(err){ $('syncMsg').textContent = 'Sync failed: ' + err.message }
+ pulling = false;
+}
+async function push(){
+ if (!sync?.token) return;
+ const body = {description:'Bikini Bottom episode log progress', files:{[GFILE]:{content:JSON.stringify(state)}}};
+ if (sync.gist) await gh('/gists/' + sync.gist, {method:'PATCH', body:JSON.stringify(body)});
+ else { const g = await gh('/gists', {method:'POST', body:JSON.stringify({...body, public:false})}); sync.gist = g.id; ls.set('sbt-sync', sync) }
+}
+function queuePush(){
+ if (!sync?.token || pulling) return;
+ clearTimeout(pushT);
+ pushT = setTimeout(() => push().then(() => $('syncMsg').textContent = 'Synced ' + new Date().toLocaleTimeString() + '.').catch(err => $('syncMsg').textContent = 'Sync failed: ' + err.message), 1500);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pull() });
+
+// ---------- settings ----------
+$('openSettings').addEventListener('click', () => { updatedNote(); $('pickS').innerHTML = pickHtml(KINDS); $('tok').value = sync?.token || ''; $('settings').showModal() });
+$('closeSettings').addEventListener('click', () => $('settings').close());
+$('syncSave').addEventListener('click', async () => {
+ const t = $('tok').value.trim(); if (!t) { $('syncMsg').textContent = 'Paste a token first.'; return }
+ sync = sync?.token === t ? sync : {token:t, gist:null}; ls.set('sbt-sync', sync);
+ $('syncMsg').textContent = 'Syncing…'; await pull(); renderSyncNote();
+});
+$('syncOff').addEventListener('click', () => { sync = null; try{ localStorage.removeItem('sbt-sync') }catch{} $('tok').value = ''; $('syncMsg').textContent = 'Sync is off on this device.'; renderSyncNote() });
+$('csv').addEventListener('click', () => {
+ const q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
+ const rows = [['Show','#','Code','Season','Title','US air date','Watched','Watched on','Favourite','Wiki']];
+ for (const s of KINDS) for (const e of ALL[s] || []) rows.push([SHOWS.find(x=>x.id===s).long, e.n, e.c, glab(s, e.se), e.t, e.d || e.dl || 'TBA', isW(e.k) ? 'yes' : 'no', rec(e.k).d || '', isF(e.k) ? 'yes' : '', linkOf(e)]);
+ const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\n')], {type:'text/csv'});
+ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'episode-log-' + TODAY + '.csv'; document.body.append(a); a.click(); a.remove();
+});
+// ---------- shows to track ----------
+const PICKDESC = {sb:'The main series, every season', pss:'The talk-show spin-off', kk:'The summer-camp prequel spin-off', mov:'Theatrical and streaming movies', spc:'Stand-alone specials', sh:'Web, TV and DVD shorts'};
+const pickHtml = sel => PICKABLE.map(id => `<label class="pick"><input type="checkbox" value="${id}" ${sel.includes(id) ? 'checked' : ''}><span><b>${esc(SHOWS.find(x => x.id === id).long)}</b><small>${esc(PICKDESC[id])}</small></span></label>`).join('');
+const picked = el => [...el.querySelectorAll('input:checked')].map(i => i.value);
+function applyShows(list){
+ KINDS = PICKABLE.filter(x => list.includes(x)); if (!KINDS.length) KINDS = [...PICKABLE];
+ ls.set('sbt-shows', KINDS);
+ if (ui.show !== 'stats' && !KINDS.includes(ui.show)){ ui.show = KINDS[0]; ui.season = defaultSeason(); saveUi() }
+ render();
+}
+$('pickS').addEventListener('change', () => { const l = picked($('pickS')); if (!l.length){ $('pickS').querySelector('input').checked = true; return } applyShows(l) });
+$('startW').addEventListener('click', () => { const l = picked($('pickW')); if (!l.length){ $('msgW').textContent = 'Pick at least one.'; return } applyShows(l); $('welcome').close() });
+$('impW').addEventListener('click', () => $('impF').click());
+
+// ---------- backup file ----------
+const BAPP = 'bikini-bottom-episode-log';
+$('expB').addEventListener('click', () => {
+ const blob = new Blob([JSON.stringify({app:BAPP, format:1, exported:TODAY, shows:KINDS, state})], {type:'application/json'});
+ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'episode-log-backup-' + TODAY + '.json'; document.body.append(a); a.click(); a.remove();
+ $('setMsg').textContent = 'Backup file saved to your downloads.';
+});
+$('impB').addEventListener('click', () => $('impF').click());
+$('impF').addEventListener('change', async () => {
+ const f = $('impF').files[0]; $('impF').value = ''; if (!f) return;
+ const say = t => { $('setMsg').textContent = t; $('msgW').textContent = t };
+ try{
+  const j = JSON.parse(await f.text()), st = j.state || j;
+  if (!st || typeof st.e !== 'object' || Array.isArray(st.e)) throw 0;
+  ls.set('sbt-state-before-import', state);
+  state = {v:1, dates:4, ...st, e: st.e}; saveState();
+  if (Array.isArray(j.shows) && j.shows.length) applyShows(j.shows); else render();
+  const n = new Set(Object.keys(state.e).filter(k => state.e[k].w && BYKEY[k]).map(k => BYKEY[k].s + ':' + BYKEY[k].t)).size;
+  say(`Imported ${n} watched. This replaced what was on this device.`);
+  $('undoImp').hidden = false;
+  if ($('welcome').open) $('welcome').close();
+ }catch{ say("That file isn't a backup from this site.") }
+});
+$('undoImp').addEventListener('click', () => {
+ const b = ls.get('sbt-state-before-import', null); if (!b) return;
+ state = b; saveState(); render(); $('undoImp').hidden = true; $('setMsg').textContent = 'Import undone.';
+});
+$('reseed').addEventListener('click', ev => {
+ const b = ev.currentTarget;
+ if (b.dataset.sure){ ls.set('sbt-state-before-import', state); state = newState(); saveState(); render(); b.textContent = 'Erase all progress on this device'; delete b.dataset.sure; $('undoImp').hidden = false; $('setMsg').textContent = 'Erased. Undo is still possible until you import or erase again.' }
+ else { b.dataset.sure = 1; b.textContent = 'Tap again to erase everything' }
+});
+
+// ---------- boot ----------
+if (ui.show !== 'stats' && !KINDS.includes(ui.show)) ui.show = KINDS[0];
+build();
+if (cache){ checkNew(); if (ui.season == null) ui.season = defaultSeason() }
+render();
+updatedNote();
+if (!cache || Date.now() - cache.t > 6 * 3600e3) refresh(false);
+pull();
+if (!savedShows && !Object.keys(state.e).length){ $('pickW').innerHTML = pickHtml(PICKABLE); $('welcome').showModal() }
+const gp = location.hostname.match(/^([\w-]+)\.github\.io$/), rp = location.pathname.split('/').filter(Boolean)[0];
+if (gp) $('srcLink').innerHTML = ` · <a href="https://github.com/${esc(gp[1])}/${esc(rp || gp[1] + '.github.io')}">Source code</a>`;
+}
+</script>
+</body>
+</html>
