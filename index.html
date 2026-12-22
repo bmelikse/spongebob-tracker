@@ -467,6 +467,7 @@ async function loadFromWiki(){
  ]);
  if (sb.length < 500) throw new Error('The SpongeBob list looked incomplete');
  const eps = {sb, pss, kk, spc:[...spc, ...patchy], sh};
+ for (const k in eps) if (!eps[k].length && cache?.eps?.[k]?.length) eps[k] = cache.eps[k];   // a list that failed to read keeps its last good copy
  await addReleases([...sb, ...pss, ...kk].filter(e => !e.d || e.d > TODAY));
  cache = {t: Date.now(), eps, groups:{sh:GROUPS.sh}};
  ls.set('sbt-cache', cache);
@@ -657,6 +658,7 @@ function renderMain(){
  if (!list.length && cache){
   const why = ui.q ? `match “${esc(ui.q)}”` : ui.f === 'fav' ? 'are in your favourites (★) here' : ui.f === 'done' ? "are marked watched here yet" : ui.f === 'todo' ? 'are left to watch here' : 'match';
   const narrowed = ui.q || ui.f !== 'all';
+  if (!(ALL[ui.show] || []).length){ html += `<p class="empty">This show's episode list didn't load. <button class="pill" data-act="reload">Load it from the wiki again</button></p>`; m.innerHTML = html; return }
   html += `<p class="empty">No episodes ${why}.${narrowed ? ' <button class="pill" data-act="showall">Show all episodes</button>' : ''}</p>`;
  }
  const groups = ui.q || ui.season === 'all' || ui.season === 'soon' ? seasonsOf(list) : [null];
@@ -962,6 +964,7 @@ document.addEventListener('click', ev => {
  else if (a === 'play'){ if ($('ep').open) $('ep').close(); playShort(k) }
  else if (a === 'vclose') closeVid();
  else if (a === 'vwatch'){ if (!isW(k)) toggle(k); drawVid(k) }
+ else if (a === 'reload') refresh(true);
  else if (a === 'showall'){ ui.f = 'all'; ui.q = ''; $('q').value = ''; saveUi(); renderSeasons(); renderMain() }
  else if (a === 'order'){ ui.desc = !ui.desc; saveUi(); renderSeasons(); renderMain() }
  else if (a === 'sview'){ ui.sview = t.dataset.v; saveUi(); renderStats() }
@@ -1159,7 +1162,8 @@ build();
 if (cache){ checkNew(); if (ui.season == null) ui.season = defaultSeason() }
 render();
 updatedNote();
-if (!cache || Date.now() - cache.t > 6 * 3600e3) refresh(false);
+const emptyShow = cache && ['pss','kk'].some(s => KINDS.includes(s) && !(cache.eps?.[s]?.length));
+if (!cache || emptyShow || Date.now() - cache.t > 6 * 3600e3) refresh(false);
 if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
 pull();
 if (!savedShows && !Object.keys(state.e).length){ $('pickW').innerHTML = pickHtml(PICKABLE); $('welcome').showModal() }
