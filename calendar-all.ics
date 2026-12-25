@@ -1688,6 +1688,17 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/A_Friendly_Game
 END:VEVENT
 BEGIN:VEVENT
+UID:dd11e41f8b89a031c4cb@spongebob-tracker
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+TRANSP:TRANSPARENT
+SUMMARY:A SquarePants Family Vacation premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/A_SquarePants_Family_Vacation
+URL:https://spongebob.fandom.com/wiki/A_SquarePants_Family_Vacation
+END:VEVENT
+BEGIN:VEVENT
 UID:23b1f8156ae14cc995e1@spongebob-tracker
 DTSTAMP:20261223T000000Z
 DTSTART;VALUE=DATE:20261223
@@ -1809,6 +1820,17 @@ DESCRIPTION:The Patrick Star Show. Premieres in Germany\, Austria.\nhttps:
 URL:https://spongebob.fandom.com/wiki/This_Old_Coffee_Pot
 END:VEVENT
 BEGIN:VEVENT
+UID:bb68f21ff65aff59ff5d@spongebob-tracker
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+TRANSP:TRANSPARENT
+SUMMARY:Are You Happy Now? premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Are_You_Happy_Now%3F
+URL:https://spongebob.fandom.com/wiki/Are_You_Happy_Now%3F
+END:VEVENT
+BEGIN:VEVENT
 UID:aac0293c1c4716114968@spongebob-tracker
 DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20261224
@@ -1840,6 +1862,17 @@ SUMMARY:GrandPat: The Documentary premiere (Germany\, Austria)
 DESCRIPTION:The Patrick Star Show. Premieres in Germany\, Austria.\nhttps:
  //spongebob.fandom.com/wiki/GrandPat%3A_The_Documentary
 URL:https://spongebob.fandom.com/wiki/GrandPat%3A_The_Documentary
+END:VEVENT
+BEGIN:VEVENT
+UID:b579f6bdaf536245b7b7@spongebob-tracker
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+TRANSP:TRANSPARENT
+SUMMARY:House Sittin' for Sandy premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/House_Sittin%27_for_Sandy
+URL:https://spongebob.fandom.com/wiki/House_Sittin%27_for_Sandy
 END:VEVENT
 BEGIN:VEVENT
 UID:aa842ec9c85ad1463f3b@spongebob-tracker
@@ -1919,6 +1952,17 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/Plankton%27s_Good_Eye
 END:VEVENT
 BEGIN:VEVENT
+UID:101e94c84073c4c4ef6c@spongebob-tracker
+DTSTAMP:20261224T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+TRANSP:TRANSPARENT
+SUMMARY:Smoothe Jazz at Bikini Bottom premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Smoothe_Jazz_at_Bikini_Bottom
+URL:https://spongebob.fandom.com/wiki/Smoothe_Jazz_at_Bikini_Bottom
+END:VEVENT
+BEGIN:VEVENT
 UID:05fa2e714a01ba7d87e7@spongebob-tracker
 DTSTAMP:20261224T000000Z
 DTSTART;VALUE=DATE:20261224
@@ -1928,6 +1972,117 @@ SUMMARY:Walking the Plankton premiere (Indonesia)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
  bob.fandom.com/wiki/Walking_the_Plankton
 URL:https://spongebob.fandom.com/wiki/Walking_the_Plankton
+END:VEVENT
+BEGIN:VEVENT
+UID:083a583ef9b1e5284fcf@spongebob-tracker
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+TRANSP:TRANSPARENT
+SUMMARY:Bubble Buddy Returns premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Bubble_Buddy_Returns
+URL:https://spongebob.fandom.com/wiki/Bubble_Buddy_Returns
+END:VEVENT
+BEGIN:VEVENT
+UID:a677d97a0fe8d10a1c6f@spongebob-tracker
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+TRANSP:TRANSPARENT
+SUMMARY:Bubble Troubles premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Bubble_Troubles
+URL:https://spongebob.fandom.com/wiki/Bubble_Troubles
+END:VEVENT
+BEGIN:VEVENT
+UID:532453e63e350aad5337@spongebob-tracker
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+TRANSP:TRANSPARENT
+SUMMARY:Fiasco! premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Fiasco%21
+URL:https://spongebob.fandom.com/wiki/Fiasco%21
+END:VEVENT
+BEGIN:VEVENT
+UID:507d38aec4664a111bea@spongebob-tracker
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+TRANSP:TRANSPARENT
+SUMMARY:Free Samples premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Free_Samples
+URL:https://spongebob.fandom.com/wiki/Free_Samples
+END:VEVENT
+BEGIN:VEVENT
+UID:5ee17e2656d9d8e1d060@spongebob-tracker
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+TRANSP:TRANSPARENT
+SUMMARY:Home Sweet Rubble premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Home_Sweet_Rubble
+URL:https://spongebob.fandom.com/wiki/Home_Sweet_Rubble
+END:VEVENT
+BEGIN:VEVENT
+UID:176937d6ed288b62e54f@spongebob-tracker
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+TRANSP:TRANSPARENT
+SUMMARY:It's a SpongeBob Christmas! premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/It%27s_a_SpongeBob_Christmas%21
+URL:https://spongebob.fandom.com/wiki/It%27s_a_SpongeBob_Christmas%21
+END:VEVENT
+BEGIN:VEVENT
+UID:98ba6512747bcaa078c9@spongebob-tracker
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+TRANSP:TRANSPARENT
+SUMMARY:Planet of the Jellyfish premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Planet_of_the_Jellyfish
+URL:https://spongebob.fandom.com/wiki/Planet_of_the_Jellyfish
+END:VEVENT
+BEGIN:VEVENT
+UID:036facb04abd2c70f96a@spongebob-tracker
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+TRANSP:TRANSPARENT
+SUMMARY:Restraining SpongeBob premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Restraining_SpongeBob
+URL:https://spongebob.fandom.com/wiki/Restraining_SpongeBob
+END:VEVENT
+BEGIN:VEVENT
+UID:c8eb3a3d452e9956aae7@spongebob-tracker
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+TRANSP:TRANSPARENT
+SUMMARY:The Krabby Patty That Ate Bikini Bottom premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Krabby_Patty_That_Ate_Bikini_Bottom
+URL:https://spongebob.fandom.com/wiki/The_Krabby_Patty_That_Ate_Bikini_Bot
+ tom
+END:VEVENT
+BEGIN:VEVENT
+UID:291c654b3c57c692170d@spongebob-tracker
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+TRANSP:TRANSPARENT
+SUMMARY:The Way of the Sponge premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Way_of_the_Sponge
+URL:https://spongebob.fandom.com/wiki/The_Way_of_the_Sponge
 END:VEVENT
 BEGIN:VEVENT
 UID:220990ab4946438b7cb4@spongebob-tracker
