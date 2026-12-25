@@ -22,9 +22,9 @@ I originally built this just for myself. I like tracking things, and I'd been lo
 
 ## Premiere calendar
 
-The Calendar tab shows every premiere the wiki lists, in the US and abroad. Pick a country and time to see when it airs in your own time zone, then add it to Google Calendar or download an `.ics` file. US premiere times come from the episode pages.
+The Calendar tab shows every premiere the wiki lists, in the US and abroad. Pick a country and time to see when it airs in your own time zone, then add it to Google Calendar or download an `.ics` file. US premiere times come from the episode pages. You can also enter a date and time yourself, for air dates announced before the wiki has them.
 
-`calendar.ics` holds every upcoming premiere as a calendar you can subscribe to. A GitHub Action (`.github/workflows/calendar.yml`) rebuilds it from the wiki every 6 hours with `scripts/build_calendar.py`, so new air dates show up in subscribed calendars by themselves.
+`calendar.ics` holds upcoming US premieres (timed when the wiki lists a US time) and `calendar-all.ics` every country's, as calendars you can subscribe to. A GitHub Action (`.github/workflows/calendar.yml`) rebuilds it from the wiki every 6 hours with `scripts/build_calendar.py`, so new air dates show up in subscribed calendars by themselves.
 
 Optional: add a repository secret named `DISCORD_WEBHOOK` (a webhook URL for a channel in a server you manage) and the Action also posts newly listed air dates there.
 

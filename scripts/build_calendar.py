@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build calendar.ics: every upcoming SpongeBob, Patrick Star Show and Kamp Koral premiere listed on the wiki.
+"""Build calendar.ics (US premieres) and calendar-all.ics (every country) from the SpongeBob wiki.
 
 Runs once a day from GitHub Actions (see .github/workflows/calendar.yml). People subscribe to the
 published calendar.ics in Google Calendar, Apple Calendar or Outlook, so new air dates show up by themselves.
@@ -11,7 +11,9 @@ from zoneinfo import ZoneInfo
 
 API = 'https://spongebob.fandom.com/api.php'
 UA = 'SpongeBobTrackerCalendar/1.0 (daily calendar build)'
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'calendar.ics')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+OUT_US = os.path.join(ROOT, 'calendar.ics')
+OUT_ALL = os.path.join(ROOT, 'calendar-all.ics')
 SHOWS = {'Category:Episodes': 'SpongeBob SquarePants',
          'Category:The Patrick Star Show episodes': 'The Patrick Star Show',
          "Category:Kamp Koral: SpongeBob's Under Years episodes": "Kamp Koral: SpongeBob's Under Years"}
@@ -97,6 +99,35 @@ def fold(line):
         out.append(line[:cut]); line = ' ' + line[cut:]
     return '\r\n'.join(out + [line])
 
+def write(path, events, name, desc_cal):
+    """Write one calendar file; return the newly listed upcoming events, or None if nothing changed."""
+    lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SpongeBob tracker//Premieres//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+             'X-WR-CALNAME:' + name, 'X-WR-CALDESC:' + desc_cal,
+             'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H']
+    for e in events:
+        summary = f"{e['title']} premiere" + ('' if e['where'] == 'US' else f" ({e['where']})")
+        desc = f"{e['show']}. Premieres in {e['where']}" + (f" on {e['via']}" if e['via'] else '') + f".\n{e['url']}"
+        stamp = e['d'].strftime('%Y%m%dT000000Z')   # fixed, so the file only changes when the schedule does
+        lines += ['BEGIN:VEVENT', 'UID:' + e['uid'], 'DTSTAMP:' + stamp]
+        if e['start']:
+            lines += ['DTSTART:' + e['start'].strftime('%Y%m%dT%H%M%SZ'), 'DTEND:' + (e['start'] + dt.timedelta(minutes=30)).strftime('%Y%m%dT%H%M%SZ')]
+        else:
+            lines += ['DTSTART;VALUE=DATE:' + e['d'].strftime('%Y%m%d'), 'DTEND;VALUE=DATE:' + (e['d'] + dt.timedelta(days=1)).strftime('%Y%m%d'),
+                      'TRANSP:TRANSPARENT']
+        lines += ['SUMMARY:' + ics_text(summary), 'DESCRIPTION:' + ics_text(desc), 'URL:' + e['url'], 'END:VEVENT']
+    lines.append('END:VCALENDAR')
+    new = '\r\n'.join(fold(l) for l in lines) + '\r\n'
+    old = ''
+    if os.path.exists(path):
+        with open(path, encoding='utf-8', newline='') as f: old = f.read()
+    if new == old:
+        print(os.path.basename(path) + ': no changes'); return None
+    old_uids = set(re.findall(r'^UID:(\S+)', old, re.M))
+    fresh = [e for e in events if e['uid'] not in old_uids and e['d'] >= TODAY] if old else []
+    with open(path, 'w', encoding='utf-8', newline='') as f: f.write(new)
+    print(f'{os.path.basename(path)}: {len(events)} events, {len(fresh)} new')
+    return fresh
+
 def main():
     events, seen = [], set()
     for cat, show in SHOWS.items():
@@ -116,34 +147,13 @@ def main():
                     ev.update(start=start.astimezone(dt.timezone.utc), via=via or r['via'])
                 events.append(ev)
     events.sort(key=lambda e: (e['d'], e['title']))
-    lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SpongeBob tracker//Premieres//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-             'X-WR-CALNAME:SpongeBob premieres', 'X-WR-CALDESC:Upcoming SpongeBob\\, Patrick Star Show and Kamp Koral premieres from the SpongeBob wiki',
-             'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H']
-    for e in events:
-        where = 'US' if e['where'] == 'US' else e['where']
-        summary = f"{e['title']} premiere" + ('' if where == 'US' else f" ({where})")
-        desc = f"{e['show']}. Premieres in {e['where']}" + (f" on {e['via']}" if e['via'] else '') + f".\n{e['url']}"
-        stamp = e['d'].strftime('%Y%m%dT000000Z')   # fixed, so the file only changes when the schedule does
-        lines += ['BEGIN:VEVENT', 'UID:' + e['uid'], 'DTSTAMP:' + stamp]
-        if e['start']:
-            lines += ['DTSTART:' + e['start'].strftime('%Y%m%dT%H%M%SZ'), 'DTEND:' + (e['start'] + dt.timedelta(minutes=30)).strftime('%Y%m%dT%H%M%SZ')]
-        else:
-            lines += ['DTSTART;VALUE=DATE:' + e['d'].strftime('%Y%m%d'), 'DTEND;VALUE=DATE:' + (e['d'] + dt.timedelta(days=1)).strftime('%Y%m%d'),
-                      'TRANSP:TRANSPARENT']
-        lines += ['SUMMARY:' + ics_text(summary), 'DESCRIPTION:' + ics_text(desc), 'URL:' + e['url'], 'END:VEVENT']
-    lines.append('END:VCALENDAR')
-    new = '\r\n'.join(fold(l) for l in lines) + '\r\n'
-
-    old = open(OUT, encoding='utf-8', newline='').read() if os.path.exists(OUT) else ''
-    if new == old:
-        print('No changes'); return
-    old_uids = set(re.findall(r'^UID:(\S+)', old, re.M))
-    fresh = [e for e in events if e['uid'] not in old_uids and e['d'] >= TODAY]
-    with open(OUT, 'w', encoding='utf-8', newline='') as f: f.write(new)
-    print(f'Wrote {len(events)} events, {len(fresh)} new')
+    us = [e for e in events if 'US' in e['where'].split(', ')]
+    write(OUT_US, us, 'SpongeBob US premieres', 'Upcoming US premieres of SpongeBob\\, The Patrick Star Show and Kamp Koral\\, from the SpongeBob wiki')
+    fresh = write(OUT_ALL, events, 'SpongeBob premieres (all countries)', 'Upcoming SpongeBob\\, Patrick Star Show and Kamp Koral premieres in every country\\, from the SpongeBob wiki')
+    if fresh is None: return
 
     hook = os.environ.get('DISCORD_WEBHOOK')
-    if hook and old and fresh:
+    if hook and fresh:
         msg = 'New SpongeBob air dates:\n' + '\n'.join(
             f"• **{e['title']}** ({e['show']}) — {e['where']}, {e['d'].strftime('%b %-d, %Y')}" for e in fresh[:20])
         req = urllib.request.Request(hook, data=json.dumps({'content': msg[:1900]}).encode(),

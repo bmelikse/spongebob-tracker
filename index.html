@@ -192,6 +192,8 @@ dialog::backdrop{background:rgba(4,16,28,.65)}
 .agenda b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .agenda .small{display:block}
 .sub-box{background:var(--card);border-radius:14px;padding:14px;margin:16px 0;display:grid;gap:8px}
+.feedopt{border-top:1px solid var(--line);padding-top:8px}
+.feedopt .small{display:block}
 .sub-box input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--ink)}
 .airsel{display:grid;gap:10px;margin:12px 0}
 .airsel label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
@@ -835,9 +837,11 @@ function renderCal(){
  const dayList = sel ? (byDay[sel] || []) : [];
  const upcoming = FIRST.filter(f => f.d >= TODAY).slice(0, 40);
  const stillComing = FIRST.filter(f => f.d < TODAY && CAL.some(a => a.e.k === f.e.k && a.d >= TODAY));
- const feed = new URL('calendar.ics', location.href).href;
+ const feed = new URL('calendar.ics', location.href).href, feedAll = new URL('calendar-all.ics', location.href).href;
+ const sub = u => 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(u.replace(/^https?:/, 'webcal:'));
  $('main').innerHTML = newBanner + `
   <div class="calhead"><button data-act="calm" data-v="-1" aria-label="Previous month">‹</button><h2>${esc(title)}</h2><button data-act="calm" data-v="1" aria-label="Next month">›</button><button data-act="calm" data-v="0">Today</button></div>
+  <div class="acts" style="margin:0 0 10px"><button class="pill alt" data-act="pickep">＋ Add an air date yourself</button></div>
   <div class="calg">${wd.map(w => `<div class="wd">${esc(w)}</div>`).join('')}${cells}</div>
   <p class="small">Each episode sits on the day it premieres first, anywhere in the world, with that country's flag. Tap a day to see what premieres that day.</p>
   <h3>Coming up</h3>
@@ -845,10 +849,12 @@ function renderCal(){
   ${stillComing.length ? `<h3>Out somewhere, still coming to other countries</h3><ul class="agenda">${stillComing.map(row).join('')}</ul>` : ''}
   <div class="sub-box" id="feedBox" hidden>
    <b>Optional: have new air dates appear in your calendar by themselves</b>
-   <span class="small">This adds a separate, read-only calendar called “SpongeBob premieres” to your calendar app. It's a file this site updates from the wiki every few hours; your calendar app re-checks it about once a day, so new air dates show up without you doing anything.</span>
-   <span class="small">It can't see or change anything else in your calendar, and you can remove it any time (in Google Calendar: Settings → SpongeBob premieres → Unsubscribe). <a href="${esc(feed)}" target="_blank" rel="noopener">See exactly what's in it</a>.</span>
-   <div class="acts" style="margin:0"><a class="pill" style="text-decoration:none" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(feed.replace(/^https?:/, 'webcal:'))}" target="_blank" rel="noopener">Subscribe in Google Calendar</a><a class="pill alt" style="text-decoration:none" href="${esc(feed.replace(/^https?:/, 'webcal:'))}">Apple / Outlook</a></div>
-   <label class="small">Or paste this link into any calendar app's “subscribe by URL”<input readonly value="${esc(feed)}" onclick="this.select()"></label>
+   <span class="small">Subscribing adds a separate, read-only calendar to your calendar app. It's a file this site rebuilds from the wiki every 6 hours, and your calendar app re-checks it about once a day. It can't see or change anything else in your calendar, and you can remove it any time (Google Calendar: Settings → the calendar's name → Unsubscribe).</span>
+   <div class="feedopt"><b>US premieres only</b> <span class="small">One event per US premiere. When the wiki lists a US time (like 10:04 AM ET), the event is at that time and shows in your time zone; otherwise it's all-day. <a href="${esc(feed)}" target="_blank" rel="noopener">See exactly what's in it</a></span>
+    <div class="acts" style="margin:6px 0 0"><a class="pill" style="text-decoration:none" href="${esc(sub(feed))}" target="_blank" rel="noopener">Subscribe in Google Calendar</a><a class="pill alt" style="text-decoration:none" href="${esc(feed.replace(/^https?:/, 'webcal:'))}">Apple / Outlook</a></div></div>
+   <div class="feedopt"><b>Every country</b> <span class="small">Also adds every premiere abroad as an all-day event. That's a lot of events. <a href="${esc(feedAll)}" target="_blank" rel="noopener">See what's in it</a></span>
+    <div class="acts" style="margin:6px 0 0"><a class="pill alt" style="text-decoration:none" href="${esc(sub(feedAll))}" target="_blank" rel="noopener">Subscribe in Google Calendar</a></div></div>
+   <span class="small">Heard about an air date before the wiki has it? Use <b>＋ Add an air date yourself</b> at the top of this page.</span>
   </div>`;
  fetch(feed, {method:'HEAD'}).then(r => { if (r.ok && $('feedBox')) $('feedBox').hidden = false }).catch(() => {});
 }
@@ -882,6 +888,19 @@ function openDay(d){
  if (!$('day').open) $('day').showModal();
 }
 $('day').addEventListener('click', ev => { if (ev.target === $('day')) $('day').close() });
+function openPicker(q = ''){
+ const list = KINDS.filter(s => SERIES.includes(s)).flatMap(s => ALL[s] || []).filter(e => !airedUS(e))
+  .sort((a, b) => (a.d || '9999').localeCompare(b.d || '9999') || a.t.localeCompare(b.t));
+ const nq = norm(q), shown = nq ? list.filter(e => norm(e.t).includes(nq)) : list;
+ const item = e => { const im = imgOf(e); return `<button class="dcard" data-act="airkey" data-k="${esc(e.k)}"><span class="dimg"><img referrerpolicy="no-referrer" alt="" data-p="${esc(e.p)}" ${im ? `src="${esc(im)}"` : 'hidden'}></span><span class="dtxt"><b>${esc(e.t)}</b><span class="small">${esc(SHOWS.find(x => x.id === e.s).name)}${e.se ? ' · ' + esc(glab(e.s, e.se)) : ''} · US: ${esc(e.d ? fmtDate(e.d) : 'TBA')}</span></span></button>` };
+ $('day').innerHTML = `<div class="db"><div class="dayhead"><div><h3>Add an air date yourself</h3><span class="small">Pick an episode that hasn't aired in the US yet.</span></div><button class="x" data-act="dayclose" aria-label="Close">×</button></div>
+  <input id="pickQ" type="search" placeholder="Search" value="${esc(q)}" style="width:100%;margin-bottom:10px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:16px;color:var(--ink)">
+  ${shown.length ? `<div class="dgrid">${shown.slice(0, 60).map(item).join('')}</div>` : '<p class="small">No matching upcoming episodes.</p>'}</div>`;
+ wantThumbs(shown.slice(0, 60));
+ if (!$('day').open) $('day').showModal();
+ const inp = $('pickQ'); inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length);
+ inp.oninput = () => openPicker(inp.value);
+}
 
 // --- time zones
 function tzOffset(zone, ms){
@@ -899,17 +918,22 @@ const fmtIn = (date, zone) => new Intl.DateTimeFormat(undefined, {timeZone:zone,
 const zoneName = z => z.split('/').pop().replace(/_/g, ' ');
 // --- one premiere: pick a country and a time, see it in your time, add it to a calendar
 let AIR = null;   // {k, opts:[{country, d, via, zone}], o, time}
-function openAir(i){
- const a = CAL[i]; if (!a) return;
+function openAir(i, key, custom){
+ const a = CAL[i], k = a ? a.e.k : key; if (!k || !BYKEY[k]) return;
  const opts = [];
-  for (const b of CAL.filter(x => x.e.k === a.e.k)) for (const c of (b.where || 'US').split(', ')) opts.push({country:c, d:b.d, via:b.via, zone:ZONES[c] || null, pick: b === a});
+ for (const b of CAL.filter(x => x.e.k === k)) for (const c of (b.where || 'US').split(', ')) opts.push({country:c, d:b.d, via:b.via, zone:ZONES[c] || null, pick: b === a});
  opts.sort((x, y) => x.d.localeCompare(y.d) || (x.country === 'US' ? -1 : y.country === 'US' ? 1 : 0));
  const saved = (ls.get('sbt-airtimes', {}) || {});
- AIR = {k:a.e.k, opts, o: Math.max(0, opts.findIndex(o => o.pick)), time: ''};
- AIR.time = saved[AIR.k + '|' + opts[AIR.o].country] || wikiTime(a.e, opts[AIR.o].country);
+ const mine = (ls.get('sbt-myairs', {}) || {})[k];
+ const us = opts.find(o => o.country === 'US');
+ AIR = {k, opts, o: Math.max(0, opts.findIndex(o => o.pick)), time: '',
+        custom: !!custom || !opts.length,
+        my: mine || {d: us?.d || BYKEY[k].d || '', t: (us && wikiTime(BYKEY[k], 'US')) || '', z: 'America/New_York'}};
+ if (opts.length) AIR.time = saved[k + '|' + opts[AIR.o].country] || wikiTime(BYKEY[k], opts[AIR.o].country);
  drawAir();
  if (!$('air').open) $('air').showModal();
 }
+const saveMine = () => { const m = ls.get('sbt-myairs', {}) || {}; m[AIR.k] = AIR.my; ls.set('sbt-myairs', m) };
 // The wiki gives US premiere times in Eastern time; prefer the TV airing over streaming
 function wikiTime(e, country){
  if (country !== 'US' || !(e.ust || []).length) return '';
@@ -919,6 +943,12 @@ function airEvent(){
  const e = BYKEY[AIR.k], o = AIR.opts[AIR.o];
  const show = SHOWS.find(x => x.id === e.s).long;
  const title = `${e.t} (${show})`;
+ if (AIR.custom){
+  const m = AIR.my, details = `Premiere (date and time you entered).\n${linkOf(e)}`;
+  if (!m.d) return {title, details, day: null};
+  if (m.t){ const start = zonedToUtc(m.d, m.t, m.z); return {title, details, start, end: new Date(start.getTime() + (mins(e) <= 11 ? 15 : 30) * 60000)} }
+  return {title, details, day: m.d};
+ }
  const details = `Premiere in ${o.country}${o.via ? ' on ' + o.via : ''}.\n${linkOf(e)}`;
  if (AIR.time && o.zone){ const start = zonedToUtc(o.d, AIR.time, o.zone); return {title, details, start, end: new Date(start.getTime() + (mins(e) <= 11 ? 15 : 30) * 60000)} }
  return {title, details, day: o.d};
@@ -927,14 +957,15 @@ const fmtClock = t => { const [h, m] = t.split(':').map(Number); return new Date
 const icsDate = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 const dayPlus = (d, n) => { const [y,m,dd] = d.split('-').map(Number); const t = new Date(Date.UTC(y, m-1, dd + n)); return t.toISOString().slice(0,10) };
 function drawAir(){
- const e = BYKEY[AIR.k], o = AIR.opts[AIR.o], ev = airEvent();
+ const e = BYKEY[AIR.k], o = AIR.opts[AIR.o] || {}, ev = airEvent();
+ if (AIR.custom) return drawAirCustom(e, ev);
  const gdates = ev.start ? icsDate(ev.start) + '/' + icsDate(ev.end) : ev.day.replace(/-/g,'') + '/' + dayPlus(ev.day, 1).replace(/-/g,'');
  const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.title) + '&dates=' + gdates + '&details=' + encodeURIComponent(ev.details) + (ev.start ? '&ctz=' + encodeURIComponent(MY_ZONE) : '');
  const there = ev.start ? fmtIn(ev.start, o.zone) : null, mine = ev.start ? fmtIn(ev.start, MY_ZONE) : null;
  $('air').innerHTML = `<div class="db"><h3>${esc(e.t)}</h3>
   <div class="info">${esc(SHOWS.find(x => x.id === e.s).long)}${e.se ? ' · ' + esc(glab(e.s, e.se)) : ''} · ${esc(e.c)}</div>
   <div class="airsel">
-   <div class="plist" role="radiogroup" aria-label="Where it premieres">${AIR.opts.map((x, i) => `<button class="prow ${i === AIR.o ? 'on' : ''}" role="radio" aria-checked="${i === AIR.o}" data-act="aircountry" data-v="${i}">${flag(x.country)}<b>${esc(x.country)}</b><span>${esc(fmtDate(x.d))}${x.via ? ' · ' + esc(x.via) : ''}</span>${x.d === AIR.opts[0].d ? '<em>First</em>' : x.d < TODAY ? '<em class="past">Out</em>' : ''}</button>`).join('')}</div>
+   <div class="plist" role="radiogroup" aria-label="Where it premieres"><button class="prow mine-row" data-act="aircustom">✏️<b>Enter a date and time yourself</b><span>e.g. from an announcement</span></button>${AIR.opts.map((x, i) => `<button class="prow ${i === AIR.o ? 'on' : ''}" role="radio" aria-checked="${i === AIR.o}" data-act="aircountry" data-v="${i}">${flag(x.country)}<b>${esc(x.country)}</b><span>${esc(fmtDate(x.d))}${x.via ? ' · ' + esc(x.via) : ''}</span>${x.d === AIR.opts[0].d ? '<em>First</em>' : x.d < TODAY ? '<em class="past">Out</em>' : ''}</button>`).join('')}</div>
    <label>Time it airs there (optional)<input id="airT" type="time" value="${esc(AIR.time)}" ${o.zone ? '' : 'disabled'}></label>
    ${o.country === 'US' && (e.ust || []).length ? `<div class="small">From the wiki (Eastern time): ${e.ust.map(x => `<button class="chip" data-act="airtime" data-v="${esc(x.time)}" aria-pressed="${x.time === AIR.time}">${esc(fmtClock(x.time))}${x.via ? ' · ' + esc(x.via) : ''}</button>`).join(' ')}</div>` : ''}
   </div>
@@ -945,8 +976,37 @@ function drawAir(){
   <div class="acts"><a class="pill" style="text-decoration:none" href="${esc(g)}" target="_blank" rel="noopener">Add to Google Calendar</a><button class="pill alt" data-act="airics">Download .ics</button><button class="pill alt" data-act="open" data-k="${esc(AIR.k)}">Episode details</button><button class="pill alt" data-act="airclose">Close</button></div>
  </div>`;
 }
+const ZONE_CHOICES = () => {
+ const l = [['America/New_York', 'US Eastern (ET)'], ['America/Los_Angeles', 'US Pacific (PT)'], [MY_ZONE, 'Your time (' + zoneName(MY_ZONE) + ')']];
+ for (const [c, z] of Object.entries(ZONES)) if (!l.some(x => x[0] === z)) l.push([z, c + ' (' + zoneName(z) + ')']);
+ return l;
+};
+function airLinks(ev){
+ if (!ev.start && !ev.day) return '<p class="small">Pick a date first.</p>';
+ const gdates = ev.start ? icsDate(ev.start) + '/' + icsDate(ev.end) : ev.day.replace(/-/g,'') + '/' + dayPlus(ev.day, 1).replace(/-/g,'');
+ const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.title) + '&dates=' + gdates + '&details=' + encodeURIComponent(ev.details) + (ev.start ? '&ctz=' + encodeURIComponent(MY_ZONE) : '');
+ return `<a class="pill" style="text-decoration:none" href="${esc(g)}" target="_blank" rel="noopener">Add to Google Calendar</a><button class="pill alt" data-act="airics">Download .ics</button>`;
+}
+function drawAirCustom(e, ev){
+ const m = AIR.my;
+ $('air').innerHTML = `<div class="db"><h3>${esc(e.t)}</h3>
+  <div class="info">${esc(SHOWS.find(x => x.id === e.s).long)}${e.se ? ' · ' + esc(glab(e.s, e.se)) : ''} · ${esc(e.c)}</div>
+  ${AIR.opts.length ? `<button class="chip" data-act="airlist">← Back to the wiki's dates</button>` : ''}
+  <p class="small">Type in the date and time from wherever you heard it, like an announcement in Discord. For a US airing, leave the time zone on US Eastern; the site works out your time.</p>
+  <div class="airsel">
+   <label>Date<input id="myD" type="date" value="${esc(m.d)}"></label>
+   <label>Time (optional)<input id="myT" type="time" value="${esc(m.t)}"></label>
+   <label>That time is in<select id="myZ">${ZONE_CHOICES().map(([z, l]) => `<option value="${esc(z)}" ${z === m.z ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+  </div>
+  <div class="times">${ev.start
+   ? `<span>There: <b>${esc(fmtIn(ev.start, m.z))}</b></span><span>For you: <b>${esc(fmtIn(ev.start, MY_ZONE))}</b> <span class="small">(${esc(zoneName(MY_ZONE))})</span></span>`
+   : ev.day ? `<span><b>${esc(new Date(ev.day + 'T12:00').toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric', year:'numeric'}))}</b></span><span class="small">No time, so it goes in as an all-day event.</span>` : '<span class="small">No date yet.</span>'}</div>
+  <div class="acts">${airLinks(ev)}<button class="pill alt" data-act="open" data-k="${esc(AIR.k)}">Episode details</button><button class="pill alt" data-act="airclose">Close</button></div>
+ </div>`;
+}
 function downloadIcs(){
- const ev = airEvent(), o = AIR.opts[AIR.o];
+ const ev = airEvent(), o = AIR.custom ? {country:'mine', d: AIR.my.d} : AIR.opts[AIR.o];
+ if (!ev.start && !ev.day) return;
  const esc2 = t => t.replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SpongeBob tracker//EN','BEGIN:VEVENT',
   'UID:' + (AIR.k + '-' + o.country + '-' + o.d).replace(/[^a-z0-9-]/gi, '') + '@spongebob-tracker',
@@ -957,6 +1017,7 @@ function downloadIcs(){
  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = BYKEY[AIR.k].t.replace(/[^\w ]+/g, '').trim() + '.ics'; document.body.append(a); a.click(); a.remove();
 }
 $('air').addEventListener('change', ev => {
+ if (['myD','myT','myZ'].includes(ev.target.id)){ AIR.my = {...AIR.my, [ev.target.id.slice(2).toLowerCase()]: ev.target.value}; saveMine(); drawAir(); return }
  if (ev.target.id === 'airC'){ AIR.o = +ev.target.value; AIR.time = (ls.get('sbt-airtimes', {}) || {})[AIR.k + '|' + AIR.opts[AIR.o].country] || wikiTime(BYKEY[AIR.k], AIR.opts[AIR.o].country); drawAir() }
  if (ev.target.id === 'airT'){ AIR.time = ev.target.value; const s = ls.get('sbt-airtimes', {}) || {}; const key = AIR.k + '|' + AIR.opts[AIR.o].country; if (AIR.time) s[key] = AIR.time; else delete s[key]; ls.set('sbt-airtimes', s); drawAir() }
 });
@@ -1266,6 +1327,10 @@ document.addEventListener('click', ev => {
  else if (a === 'air'){ ev.stopPropagation(); if ($('day').open) $('day').close(); openAir(+t.dataset.i) }
  else if (a === 'airics') downloadIcs();
  else if (a === 'airtime'){ AIR.time = t.dataset.v; drawAir() }
+ else if (a === 'aircustom'){ AIR.custom = true; drawAir() }
+ else if (a === 'airlist'){ AIR.custom = false; drawAir() }
+ else if (a === 'airkey'){ if ($('day').open) $('day').close(); CAL = airings(); openAir(-1, k, true) }
+ else if (a === 'pickep'){ openPicker() }
  else if (a === 'aircountry'){ AIR.o = +t.dataset.v; AIR.time = (ls.get('sbt-airtimes', {}) || {})[AIR.k + '|' + AIR.opts[AIR.o].country] || wikiTime(BYKEY[AIR.k], AIR.opts[AIR.o].country); drawAir() }
  else if (a === 'airclose') $('air').close();
  else if (a === 'airfor'){ CAL = airings(); const i = CAL.findIndex(x => x.e.k === k && x.d >= TODAY); if ($('ep').open) $('ep').close(); openAir(i >= 0 ? i : CAL.findIndex(x => x.e.k === k)) }
