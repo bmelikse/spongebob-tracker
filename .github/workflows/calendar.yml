@@ -1,0 +1,33 @@
+name: Update premiere calendar
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'   # every 6 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calendar
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build calendar.ics from the wiki
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: python3 scripts/build_calendar.py
+      - name: Commit if the schedule changed
+        run: |
+          if [ -n "$(git status --porcelain calendar.ics)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+            git add calendar.ics
+            git commit -m "Update premiere calendar"
+            git push
+          fi

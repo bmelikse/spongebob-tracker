@@ -20,6 +20,14 @@ I originally built this just for myself. I like tracking things, and I'd been lo
 - Backup file export and import, plus a CSV download
 - Optional sync between devices through a secret GitHub gist
 
+## Premiere calendar
+
+The Calendar tab shows every premiere the wiki lists, in the US and abroad. Pick a country and time to see when it airs in your own time zone, then add it to Google Calendar or download an `.ics` file. US premiere times come from the episode pages.
+
+`calendar.ics` holds every upcoming premiere as a calendar you can subscribe to. A GitHub Action (`.github/workflows/calendar.yml`) rebuilds it from the wiki every 6 hours with `scripts/build_calendar.py`, so new air dates show up in subscribed calendars by themselves.
+
+Optional: add a repository secret named `DISCORD_WEBHOOK` (a webhook URL for a channel in a server you manage) and the Action also posts newly listed air dates there.
+
 ## Where your data lives
 
 Your progress is saved in your own browser's local storage. There's no account, and nothing is sent anywhere unless you turn on sync. Each browser keeps its own copy, so use **Settings → Download backup file** now and then. Clearing your browser's site data deletes your progress.
