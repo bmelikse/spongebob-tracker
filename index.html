@@ -146,11 +146,13 @@ dialog::backdrop{background:rgba(4,16,28,.65)}
 .calhead button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:38px;min-width:40px;padding:0 12px;font-weight:800}
 .calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .calg .wd{font-size:12px;font-weight:800;color:var(--mute);text-align:center;padding:2px 0}
-.cd{min-height:96px;background:var(--card);border:2px solid transparent;border-radius:10px;padding:4px 5px;font-size:12px;text-align:left;display:flex;flex-direction:column;gap:3px;align-items:stretch}
+.cd{cursor:pointer;min-height:96px;background:var(--card);border:2px solid transparent;border-radius:10px;padding:4px 5px;font-size:12px;text-align:left;display:flex;flex-direction:column;gap:3px;align-items:stretch}
 .cd.out{opacity:.38}
 .cd.today{border-color:var(--sun)}
 .cd.sel{border-color:var(--sea2)}
 .cd .n{font-weight:800}
+.cd:hover{border-color:var(--line)}
+.cd.sel,.cd.sel:hover{border-color:var(--sea2)}
 .ev{display:block;border:0;border-radius:6px;padding:2px 5px;font-size:11px;font-weight:700;color:#fff;background:var(--sea2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .ev.pss{background:#c94f73}.ev.kk{background:#23855c}.ev.spc,.ev.sh,.ev.mov{background:#7a5bc4}
 .ev .fl{margin-right:4px}
@@ -810,7 +812,7 @@ function renderCal(){
  const wd = Array.from({length:7}, (_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(undefined, {weekday:'short'}));
  const title = first.toLocaleDateString(undefined, {month:'long', year:'numeric'});
  const sel = ui.calDay && ui.calDay.slice(0,7) === ui.calM ? ui.calDay : null;
- const chip = f => `<button class="ev ${f.e.s}" data-act="air" data-i="${f.i}" title="${esc(f.e.t + ' · first in ' + f.countries.join(', '))}"><span class="fl">${flags(f.countries, 2)}</span>${esc(f.e.t)}</button>`;
+ const chip = f => `<span class="ev ${f.e.s}"><span class="fl">${flags(f.countries, 2)}</span>${esc(f.e.t)}</span>`;
  const cells = days.map(d => { const l = byDay[d] || []; return `<div class="cd ${d.slice(0,7) !== ui.calM ? 'out' : ''} ${d === TODAY ? 'today' : ''} ${d === sel ? 'sel' : ''}" data-act="calday" data-v="${d}" role="button" tabindex="0" aria-label="${esc(fmtDate(d))}, ${l.length} premiere${l.length === 1 ? '' : 's'}"><span class="n">${+d.slice(8)}</span>${l.slice(0,3).map(chip).join('')}${l.length > 3 ? `<span class="small">+${l.length - 3} more</span>` : ''}<span class="dots">${l.slice(0,4).map(f => `<i class="${f.e.s}"></i>`).join('')}</span></div>` }).join('');
  const usLine = f => !f.us ? '' : f.us.d === f.d ? '' : ` · <span class="nowrap">${flag('US')} ${esc(fmtDate(f.us.d).replace(/,? \d{4}$/, ''))}</span>`;
  const row = f => `<li><button data-act="air" data-i="${f.i}"><span class="dt">${esc(fmtDate(f.d).replace(/,? \d{4}$/, ''))}</span><span><b>${esc(f.e.t)}</b><span class="small"><span class="fl">${flags(f.countries, 4)}</span> ${esc(f.countries.length === 1 ? f.countries[0] : f.countries.length + ' countries')} first${f.total > f.countries.length ? ` · ${f.total - f.countries.length} more later` : ''}${usLine(f)}</span><span class="small">${esc(SHOWS.find(x => x.id === f.e.s).name)}</span></span></button></li>`;
@@ -821,8 +823,8 @@ function renderCal(){
  $('main').innerHTML = newBanner + `
   <div class="calhead"><button data-act="calm" data-v="-1" aria-label="Previous month">‹</button><h2>${esc(title)}</h2><button data-act="calm" data-v="1" aria-label="Next month">›</button><button data-act="calm" data-v="0">Today</button></div>
   <div class="calg">${wd.map(w => `<div class="wd">${esc(w)}</div>`).join('')}${cells}</div>
-  <p class="small">Each episode sits on the day it premieres first, anywhere in the world, with that country's flag. Tap it to see every country's date and add one to your calendar.</p>
-  ${sel ? `<h3>${esc(fmtDate(sel))}</h3>${dayList.length ? `<ul class="agenda">${dayList.map(row).join('')}</ul>` : '<p class="small">No premieres on this day.</p>'}` : ''}
+  <p class="small">Each episode sits on the day it premieres first, anywhere in the world, with that country's flag. Tap a day to see its episodes, then tap an episode for every country's date and to add it to your calendar.</p>
+  ${sel ? `<h3 id="dayList">${esc(new Date(sel + 'T12:00').toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric', year:'numeric'}))}</h3>${dayList.length ? `<ul class="agenda">${dayList.map(row).join('')}</ul>` : '<p class="small">No premieres on this day.</p>'}` : ''}
   <h3>Coming up</h3>
   ${upcoming.length ? `<ul class="agenda">${upcoming.map(row).join('')}</ul>` : `<p class="small">No brand-new episodes have a first air date yet.${stillComing.length ? ' The ones below are already out somewhere and still premiering in other countries.' : ''}</p>`}
   ${stillComing.length ? `<h3>Out somewhere, still coming to other countries</h3><ul class="agenda">${stillComing.map(row).join('')}</ul>` : ''}
@@ -913,6 +915,8 @@ $('air').addEventListener('change', ev => {
  if (ev.target.id === 'airT'){ AIR.time = ev.target.value; const s = ls.get('sbt-airtimes', {}) || {}; const key = AIR.k + '|' + AIR.opts[AIR.o].country; if (AIR.time) s[key] = AIR.time; else delete s[key]; ls.set('sbt-airtimes', s); drawAir() }
 });
 $('air').addEventListener('click', ev => { if (ev.target === $('air')) $('air').close() });
+// calendar days work with the keyboard too
+document.addEventListener('keydown', ev => { const d = ev.target.closest?.('[data-act=calday]'); if (d && (ev.key === 'Enter' || ev.key === ' ')){ ev.preventDefault(); d.click() } });
 
 function renderStats(){
  const shows = KINDS;
@@ -1220,7 +1224,7 @@ document.addEventListener('click', ev => {
  else if (a === 'airclose') $('air').close();
  else if (a === 'airfor'){ CAL = airings(); const i = CAL.findIndex(x => x.e.k === k && x.d >= TODAY); if ($('ep').open) $('ep').close(); openAir(i >= 0 ? i : CAL.findIndex(x => x.e.k === k)) }
  else if (a === 'calm'){ const v = +t.dataset.v; if (!v) { ui.calM = TODAY.slice(0,7); ui.calDay = TODAY } else { const [y,m] = ui.calM.split('-').map(Number); const dt = new Date(y, m-1+v, 1); ui.calM = dt.getFullYear() + '-' + pad(dt.getMonth()+1) } renderCal() }
- else if (a === 'calday'){ ui.calDay = ui.calDay === t.dataset.v ? null : t.dataset.v; renderCal() }
+ else if (a === 'calday'){ ui.calDay = t.dataset.v; ui.calM = t.dataset.v.slice(0,7); renderCal(); $('dayList')?.scrollIntoView({behavior:'smooth', block:'nearest'}) }
  else if (a === 'rate'){ const v = +t.dataset.v; setRec(k, {r: rec(k).r === v ? 0 : v}); afterChange(k) }
  else if (a === 'showall'){ ui.f = 'all'; ui.q = ''; $('q').value = ''; saveUi(); renderSeasons(); renderMain() }
  else if (a === 'order'){ ui.desc = !ui.desc; saveUi(); renderSeasons(); renderMain() }
