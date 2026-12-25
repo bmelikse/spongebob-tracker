@@ -141,6 +141,17 @@ dialog::backdrop{background:rgba(4,16,28,.65)}
 .db .info{color:var(--mute);font-size:14px}
 .db p{margin:10px 0}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.mine{background:var(--bg);border-radius:12px;padding:12px 14px;margin:10px 0;display:grid;gap:10px}
+.mine h4{margin:0;font-size:15px}
+.mine label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.mine input,.mine textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-size:16px;color:var(--ink);font-weight:500}
+.mine textarea{min-height:64px;resize:vertical}
+.stars{display:flex;gap:2px;align-items:center}
+.stars button{border:0;background:none;font-size:28px;line-height:1;padding:2px;color:var(--line)}
+.stars button.on{color:var(--sun)}
+.stars .small{margin-left:6px}
+.mylink{position:absolute;right:6px;bottom:6px;border:0;border-radius:99px;background:rgba(6,25,43,.8);color:#fff;font-size:12px;font-weight:800;padding:4px 9px;text-decoration:none}
+.card .rt{color:var(--sun);font-size:12px;letter-spacing:-1px;margin-left:4px}
 .acts .pill.alt{background:var(--line);color:var(--ink)}
 .acts .pill.on{background:var(--kelp);color:#fff}
 .shots{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
@@ -261,6 +272,11 @@ footer{padding:20px 16px 40px;color:var(--mute);font-size:13px;text-align:center
   <p class="small" id="syncMsg"></p><p class="small" id="syncWho"></p>
   <h4>Shows to track</h4>
   <div class="picks" id="pickS"></div>
+  <h4>Add your links in bulk</h4>
+  <p class="small">Paste one episode per line, with its title and a link anywhere on the line, e.g. <code>Help Wanted - https://…</code>. Episode numbers and dates on the line are ignored. Links stay private, like the rest of your progress.</p>
+  <label class="field"><textarea id="linksIn" rows="5" placeholder="Help Wanted - https://…&#10;Reef Blower - https://…"></textarea></label>
+  <div class="acts"><button class="pill" id="linksGo">Add links</button></div>
+  <p class="small" id="linksMsg"></p>
   <h4>Backup</h4>
   <p class="small">Save a backup file now and then, or move your progress to another device or browser.</p>
   <div class="acts">
@@ -331,7 +347,9 @@ const isF = k => !!rec(k).f;
 function setRec(k, patch){
  const r = {...rec(k), ...patch, t: Date.now()};
  if (patch.w === 1 && !r.d) r.d = TODAY;
- if (patch.w === 0) delete r.d;
+ if (patch.w === 0) { delete r.d; delete r.dr }
+ if (patch.d) r.dr = [patch.d, patch.d];   // a date you set yourself is exact
+ for (const f of ['r','n','u']) if (f in patch && !patch[f]) delete r[f];
  state.e[k] = r; saveState();
 }
 
@@ -639,8 +657,8 @@ function card(e){
   <div class="tw"><button class="thumb" data-act="open" data-k="${esc(e.k)}" aria-label="Details for ${esc(e.t)}">
    <img referrerpolicy="no-referrer" loading="lazy" alt="" data-p="${esc(e.file ? 'File:' + e.file : e.p)}" ${im ? `src="${esc(im)}"` : 'hidden'}>
    <span class="code">${esc(SERIES.includes(e.s) ? '#' + e.n + ' · ' + e.c : e.c)}</span>${outAbroad(e) ? `<span class="soon out">Out in ${esc(outAbroad(e).where || 'other countries')}</span>` : a ? '' : `<span class="soon">${e.d ? fmtDate(e.d) : 'TBA'}</span>`}
-  </button>${e.s === 'sh' && a ? `<button class="play" data-act="play" data-k="${esc(e.k)}" title="Play this short" aria-label="Play ${esc(e.t)}">${PLAY}</button>` : ''}</div>
-  <div class="meta"><div class="t"><b data-act="open" data-k="${esc(e.k)}">${esc(e.t)}${isF(e.k) ? '<span class="fav">★</span>' : ''}</b><span>${SERIES.includes(e.s) ? 'S' + e.se + ' · ' : ''}${e.d || !e.dl ? fmtDate(e.d) : esc(e.dl)} · <a class="wl" href="${esc(linkOf(e))}" target="_blank" rel="noopener" title="Open on the wiki" aria-label="Open ${esc(e.t)} on the wiki"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></div>
+  </button>${rec(e.k).u ? `<a class="mylink" href="${esc(rec(e.k).u)}" target="_blank" rel="noopener" title="Open your link">My link ↗</a>` : ''}${e.s === 'sh' && a ? `<button class="play" data-act="play" data-k="${esc(e.k)}" title="Play this short" aria-label="Play ${esc(e.t)}">${PLAY}</button>` : ''}</div>
+  <div class="meta"><div class="t"><b data-act="open" data-k="${esc(e.k)}">${esc(e.t)}${isF(e.k) ? '<span class="fav">★</span>' : ''}${rec(e.k).r ? `<span class="rt" aria-label="Rated ${rec(e.k).r} of 5">${'★'.repeat(rec(e.k).r)}</span>` : ''}</b><span>${SERIES.includes(e.s) ? 'S' + e.se + ' · ' : ''}${e.d || !e.dl ? fmtDate(e.d) : esc(e.dl)} · <a class="wl" href="${esc(linkOf(e))}" target="_blank" rel="noopener" title="Open on the wiki" aria-label="Open ${esc(e.t)} on the wiki"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></div>
   <button class="chk" data-act="toggle" data-k="${esc(e.k)}" aria-pressed="${w}" aria-label="${w ? 'Watched' : 'Not watched'}: ${esc(e.t)}">✓</button></div></div>`;
 }
 function filtered(){
@@ -903,7 +921,16 @@ async function openEp(k){
    <div class="acts"><button class="pill ${w ? 'on' : ''}" data-act="toggle" data-k="${esc(k)}">${w ? '✓ Watched' : 'Mark watched'}</button>
     <button class="pill alt" data-act="fav" data-k="${esc(k)}">${f ? '★ Favourite' : '☆ Add to favourites'}</button>
     ${e.s === 'sh' && aired(e) ? `<button class="pill alt" data-act="play" data-k="${esc(k)}">▶ Play short</button>` : ''}
+    ${rec(k).u ? `<a class="pill" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(rec(k).u)}" target="_blank" rel="noopener">Open my link ↗</a>` : ''}
     <a class="pill alt" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(linkOf(e))}" target="_blank" rel="noopener">Open on the wiki ↗</a></div>
+   <div class="mine">
+    <h4>Your notes</h4>
+    <div class="stars" role="group" aria-label="Your rating">${[1,2,3,4,5].map(i => `<button data-act="rate" data-k="${esc(k)}" data-v="${i}" class="${(rec(k).r || 0) >= i ? 'on' : ''}" aria-label="${i} star${i > 1 ? 's' : ''}" aria-pressed="${rec(k).r === i}">★</button>`).join('')}<span class="small">${rec(k).r ? 'Tap the same star to clear' : 'Not rated'}</span></div>
+    <label>Date watched<input type="date" data-field="d" data-k="${esc(k)}" value="${esc(rec(k).d || '')}" max="${TODAY}"></label>
+    <label>Note<textarea data-field="n" data-k="${esc(k)}" maxlength="1000" placeholder="Anything you want to remember">${esc(rec(k).n || '')}</textarea></label>
+    <label>Your link<input type="url" data-field="u" data-k="${esc(k)}" value="${esc(rec(k).u || '')}" placeholder="https://… wherever you watch it"></label>
+    <span class="small">Only you see these. They're saved on this device and synced with the rest of your progress.</span>
+   </div>
    ${(dc.rel || e.rel || []).length ? `<div class="rel"><b>${outAbroad({...e, rel: dc.rel || e.rel}) ? 'Already out outside the US' : 'Release history'}</b><ul>${(dc.rel || e.rel).map(r => `<li class="${r.d > TODAY ? 'fut' : ''}">${esc(relText(r))}${r.d > TODAY ? ' (upcoming)' : ''}</li>`).join('')}</ul></div>` : ''}
    <p>${esc(dc.desc || e.ds || (dc.loading ? 'Loading summary…' : ''))}</p>
    ${dc.shots?.length ? `<div class="shots">${dc.shots.map(s => `<img referrerpolicy="no-referrer" loading="lazy" src="${esc(s)}" alt="Screenshot">`).join('')}</div><p class="small"><a href="${esc(wikiUrl(e.p + '/gallery'))}" target="_blank" rel="noopener">See the full gallery on the wiki ↗</a></p>` : dc.loading ? '<p class="small">Loading screenshots…</p>' : ''}
@@ -970,6 +997,7 @@ document.addEventListener('click', ev => {
  else if (a === 'vclose') closeVid();
  else if (a === 'vwatch'){ if (!isW(k)) toggle(k); drawVid(k) }
  else if (a === 'reload') refresh(true);
+ else if (a === 'rate'){ const v = +t.dataset.v; setRec(k, {r: rec(k).r === v ? 0 : v}); afterChange(k) }
  else if (a === 'showall'){ ui.f = 'all'; ui.q = ''; $('q').value = ''; saveUi(); renderSeasons(); renderMain() }
  else if (a === 'order'){ ui.desc = !ui.desc; saveUi(); renderSeasons(); renderMain() }
  else if (a === 'sview'){ ui.sview = t.dataset.v; saveUi(); renderStats() }
@@ -982,6 +1010,16 @@ document.addEventListener('click', ev => {
  else if (a === 'dismiss'){ newBanner = ''; renderMain() }
 });
 $('ep').addEventListener('click', ev => { if (ev.target === $('ep')) $('ep').close() });
+// Your notes: save when a field is left or changed
+$('ep').addEventListener('change', ev => {
+ const el = ev.target.closest('[data-field]'); if (!el) return;
+ const k = el.dataset.k, f = el.dataset.field; let v = el.value.trim();
+ if (f === 'u' && v && !/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v;
+ if (f === 'u' && v && /^(javascript|data|vbscript):/i.test(v)) { el.value = ''; return }
+ if (f === 'd'){ if (v) setRec(k, {w:1, d:v}); else { const r = {...rec(k)}; delete r.d; delete r.dr; r.t = Date.now(); state.e[k] = r; saveState() } }
+ else setRec(k, {[f]: v});
+ afterChange(k);
+});
 $('vid').addEventListener('click', ev => { if (ev.target === $('vid')) closeVid() });
 $('vid').addEventListener('close', () => { $('vid').innerHTML = '' });
 $('theme').addEventListener('click', () => {
@@ -1107,10 +1145,27 @@ $('syncSave').addEventListener('click', async () => {
  $('syncMsg').textContent = 'Syncing…'; await pull(); renderSyncNote();
 });
 $('syncOff').addEventListener('click', () => { sync = null; try{ localStorage.removeItem('sbt-sync') }catch{} $('tok').value = ''; $('syncMsg').textContent = 'Sync is off on this device.'; renderSyncNote() });
+$('linksGo').addEventListener('click', () => {
+ const byTitle = {};
+ for (const s of KINDS) for (const e of ALL[s] || []){ const n = norm(e.t); if (n && !byTitle[n]) byTitle[n] = e }
+ let added = 0; const missed = [];
+ for (const line of $('linksIn').value.split(/\n/)){
+  const m = line.match(/https?:\/\/\S+/); if (!m) continue;
+  let title = line.replace(m[0], ' ')
+   .replace(/\([^)]*\d{4}[^)]*\)/g, ' ')            // (February 19, 2007)
+   .replace(/^[\s#]*(\d+[a-z]?\.?\s*[\/|·-]?\s*)+/i, ' ')   // 20b. / 80b.
+   .replace(/[\s\-–—:|]+$/, '').trim();
+  const e = byTitle[norm(title)];
+  if (e){ setRec(e.k, {u: m[0].replace(/[)>.,]+$/, '')}); added++ } else missed.push(title || line.trim());
+ }
+ render();
+ $('linksMsg').textContent = `Added ${added} link${added === 1 ? '' : 's'}.` + (missed.length ? ` Couldn't match ${missed.length}: ${missed.slice(0, 8).join('; ')}${missed.length > 8 ? '…' : ''}` : '');
+ if (added && !missed.length) $('linksIn').value = '';
+});
 $('csv').addEventListener('click', () => {
  const q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
- const rows = [['Show','#','Code','Season','Title','US air date','Watched','Watched on','Favourite','Wiki']];
- for (const s of KINDS) for (const e of ALL[s] || []) rows.push([SHOWS.find(x=>x.id===s).long, e.n, e.c, glab(s, e.se), e.t, e.d || e.dl || 'TBA', isW(e.k) ? 'yes' : 'no', rec(e.k).d || '', isF(e.k) ? 'yes' : '', linkOf(e)]);
+ const rows = [['Show','#','Code','Season','Title','US air date','Watched','Watched on','Favourite','Rating','Note','Your link','Wiki']];
+ for (const s of KINDS) for (const e of ALL[s] || []) rows.push([SHOWS.find(x=>x.id===s).long, e.n, e.c, glab(s, e.se), e.t, e.d || e.dl || 'TBA', isW(e.k) ? 'yes' : 'no', rec(e.k).d || '', isF(e.k) ? 'yes' : '', rec(e.k).r || '', rec(e.k).n || '', rec(e.k).u || '', linkOf(e)]);
  const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\n')], {type:'text/csv'});
  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'episode-log-' + TODAY + '.csv'; document.body.append(a); a.click(); a.remove();
 });
