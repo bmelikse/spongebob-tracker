@@ -160,6 +160,21 @@ dialog::backdrop{background:rgba(4,16,28,.65)}
 .flag.rg{box-shadow:none;width:auto;height:auto;font-size:13px;line-height:1}
 .more{font-size:11px;font-weight:800;margin-left:2px}
 .nowrap{white-space:nowrap}
+.dayhead{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.dayhead > div{flex:1}
+.dayhead h3{margin:0 0 2px}
+.dayhead .x{position:static;flex:none}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.dcard{display:flex;flex-direction:column;text-align:left;border:2px solid transparent;background:var(--bg);border-radius:14px;overflow:hidden;padding:0}
+.dcard.w{border-color:var(--kelp)}
+.dcard:hover{border-color:var(--sea2)}
+.dimg{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#0e64a8,#0b4f86)}
+.dimg img{width:100%;height:100%;object-fit:cover;display:block}
+.dimg em{position:absolute;left:6px;top:6px;font-style:normal;font-size:11px;font-weight:800;background:var(--sun);color:#10283d;border-radius:99px;padding:2px 8px}
+.dimg .wk{position:absolute;right:6px;top:6px;font-style:normal;background:var(--kelp);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:900}
+.dtxt{display:grid;gap:2px;padding:8px 10px 10px}
+.dtxt b{font-size:15px;line-height:1.25}
+@media(max-width:520px){.dgrid{grid-template-columns:minmax(0,1fr)}}
 .plist{display:grid;gap:6px;max-height:42vh;overflow:auto;padding:2px}
 .prow{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px}
 .prow .flag{width:22px;height:16px}
@@ -299,6 +314,7 @@ footer{padding:20px 16px 40px;color:var(--mute);font-size:13px;text-align:center
 <dialog id="ep"></dialog>
 <dialog id="vid"></dialog>
 <dialog id="air"></dialog>
+<dialog id="day"></dialog>
 <dialog id="settings">
  <div class="db">
   <h3>Settings</h3>
@@ -783,7 +799,7 @@ function airings(){
 const isAbroad = a => !/\bUS\b/.test(a.where);
 const shortWhere = w => w.split(', ').map(x => x === 'United Kingdom' ? 'UK' : x).slice(0, 2).join(', ') + (w.split(', ').length > 2 ? ' +' + (w.split(', ').length - 2) : '');
 // Flags: small images (emoji flags don't show on Windows); regions get a globe
-const ISO = {US:'us', UK:'gb', Ireland:'ie', Australia:'au', Canada:'ca', 'New Zealand':'nz', Germany:'de', Austria:'at', Switzerland:'ch', Belgium:'be', France:'fr', Italy:'it', Spain:'es', Poland:'pl', Netherlands:'nl', Brazil:'br', Mexico:'mx', Japan:'jp', Korea:'kr', Israel:'il', Russia:'ru', Sweden:'se', Norway:'no', Denmark:'dk', Finland:'fi', Portugal:'pt', Turkey:'tr', Greece:'gr', Hungary:'hu', Czechia:'cz', Romania:'ro', Argentina:'ar', India:'in', Philippines:'ph', 'South Africa':'za', Indonesia:'id', Kazakhstan:'kz', Malaysia:'my', Thailand:'th', Vietnam:'vn', China:'cn'};
+const ISO = {US:'us', UK:'gb', Ireland:'ie', Australia:'au', Canada:'ca', 'New Zealand':'nz', Germany:'de', Austria:'at', Switzerland:'ch', Belgium:'be', France:'fr', Italy:'it', Spain:'es', Poland:'pl', Netherlands:'nl', Brazil:'br', Mexico:'mx', Japan:'jp', Korea:'kr', Israel:'il', Russia:'ru', Sweden:'se', Norway:'no', Denmark:'dk', Finland:'fi', Portugal:'pt', Turkey:'tr', Greece:'gr', Hungary:'hu', Czechia:'cz', Romania:'ro', Argentina:'ar', India:'in', Philippines:'ph', 'South Africa':'za', Indonesia:'id', Kazakhstan:'kz', KZ:'kz', Malaysia:'my', Thailand:'th', Vietnam:'vn', China:'cn'};
 const flag = c => ISO[c] ? `<img class="flag" src="https://flagcdn.com/w40/${ISO[c]}.png" alt="${esc(c)}" title="${esc(c)}" referrerpolicy="no-referrer">` : `<span class="flag rg" title="${esc(c)}">🌐</span>`;
 const flags = (list, max = 3) => list.slice(0, max).map(flag).join('') + (list.length > max ? `<span class="more">+${list.length - max}</span>` : '');
 // One entry per episode, placed on its first premiere anywhere in the world
@@ -823,8 +839,7 @@ function renderCal(){
  $('main').innerHTML = newBanner + `
   <div class="calhead"><button data-act="calm" data-v="-1" aria-label="Previous month">‹</button><h2>${esc(title)}</h2><button data-act="calm" data-v="1" aria-label="Next month">›</button><button data-act="calm" data-v="0">Today</button></div>
   <div class="calg">${wd.map(w => `<div class="wd">${esc(w)}</div>`).join('')}${cells}</div>
-  <p class="small">Each episode sits on the day it premieres first, anywhere in the world, with that country's flag. Tap a day to see its episodes, then tap an episode for every country's date and to add it to your calendar.</p>
-  ${sel ? `<h3 id="dayList">${esc(new Date(sel + 'T12:00').toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric', year:'numeric'}))}</h3>${dayList.length ? `<ul class="agenda">${dayList.map(row).join('')}</ul>` : '<p class="small">No premieres on this day.</p>'}` : ''}
+  <p class="small">Each episode sits on the day it premieres first, anywhere in the world, with that country's flag. Tap a day to see what premieres that day.</p>
   <h3>Coming up</h3>
   ${upcoming.length ? `<ul class="agenda">${upcoming.map(row).join('')}</ul>` : `<p class="small">No brand-new episodes have a first air date yet.${stillComing.length ? ' The ones below are already out somewhere and still premiering in other countries.' : ''}</p>`}
   ${stillComing.length ? `<h3>Out somewhere, still coming to other countries</h3><ul class="agenda">${stillComing.map(row).join('')}</ul>` : ''}
@@ -837,6 +852,37 @@ function renderCal(){
   </div>`;
  fetch(feed, {method:'HEAD'}).then(r => { if (r.ok && $('feedBox')) $('feedBox').hidden = false }).catch(() => {});
 }
+// --- a day's pop-up: every episode premiering that day, with its title card
+function openDay(d){
+ const here = CAL.map((a, i) => ({a, i})).filter(x => x.a.d === d);
+ const by = {};
+ for (const x of here) (by[x.a.e.k] ||= []).push(x);
+ const eps = Object.values(by).map(xs => {
+  const e = xs[0].a.e;
+  const all = CAL.filter(a => a.e.k === e.k);
+  const firstD = all[0].d;
+  const countries = [...new Set(xs.flatMap(x => (x.a.where || 'US').split(', ')))];
+  const via = [...new Set(xs.flatMap(x => x.a.via.split(', ')).map(v => v.trim().replace(/^unnanounced$/i, 'unannounced')).filter(Boolean))].join(', ');
+  return {e, i: xs[0].i, countries, via, first: firstD === d, firstD, firstWhere: [...new Set(all.filter(a => a.d === firstD).flatMap(a => a.where.split(', ')))]};
+ }).sort((a, b) => (b.first - a.first) || a.e.t.localeCompare(b.e.t));
+ const long = new Date(d + 'T12:00').toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+ const when = d > TODAY ? 'Premiering' : d === TODAY ? 'Premiering today' : 'Premiered';
+ const card = x => { const im = imgOf(x.e), w = isW(x.e.k); return `<button class="dcard ${w ? 'w' : ''}" data-act="air" data-i="${x.i}">
+   <span class="dimg"><img referrerpolicy="no-referrer" alt="" data-p="${esc(x.e.file ? 'File:' + x.e.file : x.e.p)}" ${im ? `src="${esc(im)}"` : 'hidden'}>${x.first ? '<em>World premiere</em>' : ''}${w ? '<i class="wk">✓</i>' : ''}</span>
+   <span class="dtxt"><b>${esc(x.e.t)}</b>
+    <span class="small">${esc(SHOWS.find(s => s.id === x.e.s).name)}${x.e.se ? ' · ' + esc(glab(x.e.s, x.e.se)) : ''}</span>
+    <span class="small"><span class="fl">${flags(x.countries, 5)}</span> ${esc(x.countries.length > 3 ? x.countries.length + ' countries' : x.countries.join(', '))}${x.via ? ' · ' + esc(x.via) : ''}</span>
+    ${x.first ? '' : `<span class="small">First out ${esc(fmtDate(x.firstD))} in ${flags(x.firstWhere, 3)}</span>`}
+    ${x.countries.includes('US') && wikiTime(x.e, 'US') ? `<span class="small">US ${esc(fmtClock(wikiTime(x.e, 'US')))} ET · ${esc(fmtIn(zonedToUtc(d, wikiTime(x.e, 'US'), ZONES.US), MY_ZONE))} your time</span>` : ''}
+   </span></button>` };
+ $('day').innerHTML = `<div class="db"><div class="dayhead"><div><h3>${esc(long)}</h3><span class="small">${eps.length ? `${when}: ${eps.length} episode${eps.length === 1 ? '' : 's'}` : 'Nothing premieres on this day.'}</span></div><button class="x" data-act="dayclose" aria-label="Close">×</button></div>
+  ${eps.length ? `<div class="dgrid">${eps.map(card).join('')}</div><p class="small">Tap an episode to pick a country, see the time in your time zone and add it to your calendar.</p>` : ''}
+ </div>`;
+ wantThumbs(eps.map(x => x.e));
+ if (!$('day').open) $('day').showModal();
+}
+$('day').addEventListener('click', ev => { if (ev.target === $('day')) $('day').close() });
+
 // --- time zones
 function tzOffset(zone, ms){
  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone:zone, hourCycle:'h23', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit'}).formatToParts(new Date(ms)).map(x => [x.type, x.value]));
@@ -1217,14 +1263,15 @@ document.addEventListener('click', ev => {
  else if (a === 'vclose') closeVid();
  else if (a === 'vwatch'){ if (!isW(k)) toggle(k); drawVid(k) }
  else if (a === 'reload') refresh(true);
- else if (a === 'air'){ ev.stopPropagation(); openAir(+t.dataset.i) }
+ else if (a === 'air'){ ev.stopPropagation(); if ($('day').open) $('day').close(); openAir(+t.dataset.i) }
  else if (a === 'airics') downloadIcs();
  else if (a === 'airtime'){ AIR.time = t.dataset.v; drawAir() }
  else if (a === 'aircountry'){ AIR.o = +t.dataset.v; AIR.time = (ls.get('sbt-airtimes', {}) || {})[AIR.k + '|' + AIR.opts[AIR.o].country] || wikiTime(BYKEY[AIR.k], AIR.opts[AIR.o].country); drawAir() }
  else if (a === 'airclose') $('air').close();
  else if (a === 'airfor'){ CAL = airings(); const i = CAL.findIndex(x => x.e.k === k && x.d >= TODAY); if ($('ep').open) $('ep').close(); openAir(i >= 0 ? i : CAL.findIndex(x => x.e.k === k)) }
  else if (a === 'calm'){ const v = +t.dataset.v; if (!v) { ui.calM = TODAY.slice(0,7); ui.calDay = TODAY } else { const [y,m] = ui.calM.split('-').map(Number); const dt = new Date(y, m-1+v, 1); ui.calM = dt.getFullYear() + '-' + pad(dt.getMonth()+1) } renderCal() }
- else if (a === 'calday'){ ui.calDay = t.dataset.v; ui.calM = t.dataset.v.slice(0,7); renderCal(); $('dayList')?.scrollIntoView({behavior:'smooth', block:'nearest'}) }
+ else if (a === 'calday'){ const v = t.dataset.v; if (v.slice(0,7) !== ui.calM){ ui.calM = v.slice(0,7) } ui.calDay = v; renderCal(); openDay(v) }
+ else if (a === 'dayclose') $('day').close();
  else if (a === 'rate'){ const v = +t.dataset.v; setRec(k, {r: rec(k).r === v ? 0 : v}); afterChange(k) }
  else if (a === 'showall'){ ui.f = 'all'; ui.q = ''; $('q').value = ''; saveUi(); renderSeasons(); renderMain() }
  else if (a === 'order'){ ui.desc = !ui.desc; saveUi(); renderSeasons(); renderMain() }
