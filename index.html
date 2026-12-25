@@ -185,6 +185,10 @@ dialog::backdrop{background:rgba(4,16,28,.65)}
 .dots{display:none;gap:3px;flex-wrap:wrap}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--sea2)}
 .dots i.pss{background:#c94f73}.dots i.kk{background:#23855c}
+.dots i.ring{background:transparent!important;box-shadow:inset 0 0 0 2px var(--sea2)}
+.dots i.ring.pss{box-shadow:inset 0 0 0 2px #c94f73}.dots i.ring.kk{box-shadow:inset 0 0 0 2px #23855c}
+.later{font-size:11px;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){.cd .later{display:none}}
 @media(max-width:620px){.cd{min-height:52px;align-items:center;padding:4px 2px}.cd .ev{display:none}.dots{display:flex;justify-content:center}}
 .agenda{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
 .agenda button{width:100%;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px}
@@ -827,11 +831,14 @@ function renderCal(){
  for (let i = 0; i < 42; i++){ const dt = new Date(y, m-1, 1 - startDow + i); days.push(dt.getFullYear() + '-' + pad(dt.getMonth()+1) + '-' + pad(dt.getDate())) }
  while (days.length > 35 && days.slice(-7).every(d => d.slice(0,7) !== ui.calM)) days.splice(-7);
  const byDay = {}; FIRST.forEach(f => (byDay[f.d] ||= []).push(f));
+ const firstSet = new Set(FIRST.map(f => f.e.k + '|' + f.d));
+ const laterByDay = {};
+ for (const a of CAL) if (!firstSet.has(a.e.k + '|' + a.d)){ const l = (laterByDay[a.d] ||= []); if (!l.some(x => x.e.k === a.e.k)) l.push(a) }
  const wd = Array.from({length:7}, (_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(undefined, {weekday:'short'}));
  const title = first.toLocaleDateString(undefined, {month:'long', year:'numeric'});
  const sel = ui.calDay && ui.calDay.slice(0,7) === ui.calM ? ui.calDay : null;
  const chip = f => `<span class="ev ${f.e.s}"><span class="fl">${flags(f.countries, 2)}</span>${esc(f.e.t)}</span>`;
- const cells = days.map(d => { const l = byDay[d] || []; return `<div class="cd ${d.slice(0,7) !== ui.calM ? 'out' : ''} ${d === TODAY ? 'today' : ''} ${d === sel ? 'sel' : ''}" data-act="calday" data-v="${d}" role="button" tabindex="0" aria-label="${esc(fmtDate(d))}, ${l.length} premiere${l.length === 1 ? '' : 's'}"><span class="n">${+d.slice(8)}</span>${l.slice(0,3).map(chip).join('')}${l.length > 3 ? `<span class="small">+${l.length - 3} more</span>` : ''}<span class="dots">${l.slice(0,4).map(f => `<i class="${f.e.s}"></i>`).join('')}</span></div>` }).join('');
+ const cells = days.map(d => { const l = byDay[d] || []; return `<div class="cd ${d.slice(0,7) !== ui.calM ? 'out' : ''} ${d === TODAY ? 'today' : ''} ${d === sel ? 'sel' : ''}" data-act="calday" data-v="${d}" role="button" tabindex="0" aria-label="${esc(fmtDate(d))}, ${l.length} premiere${l.length === 1 ? '' : 's'}"><span class="n">${+d.slice(8)}</span>${l.slice(0,3).map(chip).join('')}${l.length > 3 ? `<span class="small">+${l.length - 3} more</span>` : ''}${(laterByDay[d] || []).length ? `<span class="later">${(laterByDay[d].some(a => /\bUS\b/.test(a.where)) ? flag('US') : '')}+${laterByDay[d].length} also airing</span>` : ''}<span class="dots">${l.slice(0,4).map(f => `<i class="${f.e.s}"></i>`).join('')}${(laterByDay[d] || []).slice(0, 4 - Math.min(4, l.length)).map(a => `<i class="${a.e.s} ring"></i>`).join('')}</span></div>` }).join('');
  const usLine = f => !f.us ? '' : f.us.d === f.d ? '' : ` · <span class="nowrap">${flag('US')} ${esc(fmtDate(f.us.d).replace(/,? \d{4}$/, ''))}</span>`;
  const row = f => `<li><button data-act="air" data-i="${f.i}"><span class="dt">${esc(fmtDate(f.d).replace(/,? \d{4}$/, ''))}</span><span><b>${esc(f.e.t)}</b><span class="small"><span class="fl">${flags(f.countries, 4)}</span> ${esc(f.countries.length === 1 ? f.countries[0] : f.countries.length + ' countries')} first${f.total > f.countries.length ? ` · ${f.total - f.countries.length} more later` : ''}${usLine(f)}</span><span class="small">${esc(SHOWS.find(x => x.id === f.e.s).name)}</span></span></button></li>`;
  const dayList = sel ? (byDay[sel] || []) : [];
@@ -843,7 +850,7 @@ function renderCal(){
   <div class="calhead"><button data-act="calm" data-v="-1" aria-label="Previous month">‹</button><h2>${esc(title)}</h2><button data-act="calm" data-v="1" aria-label="Next month">›</button><button data-act="calm" data-v="0">Today</button></div>
   <div class="acts" style="margin:0 0 10px"><button class="pill alt" data-act="pickep">＋ Add an air date yourself</button></div>
   <div class="calg">${wd.map(w => `<div class="wd">${esc(w)}</div>`).join('')}${cells}</div>
-  <p class="small">Each episode sits on the day it premieres first, anywhere in the world, with that country's flag. Tap a day to see what premieres that day.</p>
+  <p class="small">Each episode is shown on the day it first premieres anywhere, with that country's flag. “Also airing” (a hollow dot on phones) means an episode that's already out somewhere premieres in another country that day, like a US premiere. Tap any day to see what's on.</p>
   <h3>Coming up</h3>
   ${upcoming.length ? `<ul class="agenda">${upcoming.map(row).join('')}</ul>` : `<p class="small">No brand-new episodes have a first air date yet.${stillComing.length ? ' The ones below are already out somewhere and still premiering in other countries.' : ''}</p>`}
   ${stillComing.length ? `<h3>Out somewhere, still coming to other countries</h3><ul class="agenda">${stillComing.map(row).join('')}</ul>` : ''}
