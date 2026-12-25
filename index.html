@@ -141,6 +141,35 @@ dialog::backdrop{background:rgba(4,16,28,.65)}
 .db .info{color:var(--mute);font-size:14px}
 .db p{margin:10px 0}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.calhead{display:flex;align-items:center;gap:8px;margin:14px 0 10px;flex-wrap:wrap}
+.calhead h2{margin:0;flex:1;min-width:150px}
+.calhead button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:38px;min-width:40px;padding:0 12px;font-weight:800}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calg .wd{font-size:12px;font-weight:800;color:var(--mute);text-align:center;padding:2px 0}
+.cd{min-height:96px;background:var(--card);border:2px solid transparent;border-radius:10px;padding:4px 5px;font-size:12px;text-align:left;display:flex;flex-direction:column;gap:3px;align-items:stretch}
+.cd.out{opacity:.38}
+.cd.today{border-color:var(--sun)}
+.cd.sel{border-color:var(--sea2)}
+.cd .n{font-weight:800}
+.ev{display:block;border:0;border-radius:6px;padding:2px 5px;font-size:11px;font-weight:700;color:#fff;background:var(--sea2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.ev.pss{background:#c94f73}.ev.kk{background:#23855c}.ev.spc,.ev.sh,.ev.mov{background:#7a5bc4}
+.ev.abroad{box-shadow:inset 3px 0 0 var(--sun)}
+.dots{display:none;gap:3px;flex-wrap:wrap}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--sea2)}
+.dots i.pss{background:#c94f73}.dots i.kk{background:#23855c}
+@media(max-width:620px){.cd{min-height:52px;align-items:center;padding:4px 2px}.cd .ev{display:none}.dots{display:flex;justify-content:center}}
+.agenda{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.agenda button{width:100%;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px}
+.agenda .dt{font-weight:800;font-size:13px;color:var(--mute)}
+.agenda b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agenda .small{display:block}
+.sub-box{background:var(--card);border-radius:14px;padding:14px;margin:16px 0;display:grid;gap:8px}
+.sub-box input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--ink)}
+.airsel{display:grid;gap:10px;margin:12px 0}
+.airsel label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.airsel select,.airsel input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:16px;color:var(--ink)}
+.times{background:var(--bg);border-radius:12px;padding:10px 14px;display:grid;gap:4px;font-size:15px}
+.times b{font-weight:800}
 .mine{background:var(--bg);border-radius:12px;padding:12px 14px;margin:10px 0;display:grid;gap:10px}
 .mine h4{margin:0;font-size:15px}
 .mine label{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
@@ -256,6 +285,7 @@ footer{padding:20px 16px 40px;color:var(--mute);font-size:13px;text-align:center
 <input type="file" id="impF" accept=".json,application/json" hidden>
 <dialog id="ep"></dialog>
 <dialog id="vid"></dialog>
+<dialog id="air"></dialog>
 <dialog id="settings">
  <div class="db">
   <h3>Settings</h3>
@@ -304,8 +334,11 @@ const SHOWS = [
  {id:'mov', name:'Movies', long:'Movies'},
  {id:'spc', name:'Specials', long:'Specials', page:'List_of_stand-alone_specials'},
  {id:'sh', name:'Shorts', long:'Shorts', page:'List_of_shorts'},
- {id:'stats', name:'Stats'}
+ {id:'stats', name:'Stats'},
+ {id:'cal', name:'Calendar'}
 ];
+const PAGES = ['stats','cal'];   // tabs that aren't shows
+const isPage = s => PAGES.includes(s);
 const SERIES = ['sb','pss','kk'];            // shows with seasons
 const PICKABLE = ['sb','pss','kk','mov','spc','sh'];   // what you can choose to track
 let KINDS = [...PICKABLE];                           // what this device tracks
@@ -577,16 +610,16 @@ async function fetchThumbs(){
   }catch(err){ console.warn(err) }
  }
  ls.set('sbt-thumbs', thumbs);
- if (ui.show !== 'stats') renderHero();
+ if (!isPage(ui.show)) renderHero();
 }
 
 // ---------- releases outside the US (from each episode's infobox) ----------
-const FLAGS = {USA:'US', US:'US', UK:'UK', IRL:'Ireland', AUS:'Australia', CAN:'Canada', NZ:'New Zealand', GER:'Germany', DEU:'Germany', FRA:'France', ITA:'Italy', ESP:'Spain', POL:'Poland', NLD:'Netherlands', NED:'Netherlands', BRA:'Brazil', MEX:'Mexico', LA:'Latin America', JPN:'Japan', KOR:'Korea', ISR:'Israel', RUS:'Russia', SWE:'Sweden', NOR:'Norway', DEN:'Denmark', FIN:'Finland', POR:'Portugal', PRT:'Portugal', TUR:'Turkey', GRE:'Greece', HUN:'Hungary', CZE:'Czechia', ROU:'Romania', ARG:'Argentina', IND:'India', PHI:'Philippines', SA:'South Africa', ZAF:'South Africa'};
+const FLAGS = {USA:'US', US:'US', UK:'UK', IRL:'Ireland', AUS:'Australia', CAN:'Canada', NZ:'New Zealand', GER:'Germany', DEU:'Germany', FRA:'France', ITA:'Italy', ESP:'Spain', POL:'Poland', NLD:'Netherlands', NED:'Netherlands', BRA:'Brazil', MEX:'Mexico', LA:'Latin America', JPN:'Japan', KOR:'Korea', ISR:'Israel', RUS:'Russia', SWE:'Sweden', NOR:'Norway', DEN:'Denmark', FIN:'Finland', POR:'Portugal', PRT:'Portugal', TUR:'Turkey', GRE:'Greece', HUN:'Hungary', CZE:'Czechia', ROU:'Romania', ARG:'Argentina', IND:'India', PHI:'Philippines', SA:'South Africa', ZAF:'South Africa', AUT:'Austria', CHE:'Switzerland', SUI:'Switzerland', BEL:'Belgium', LAM:'Latin America', AFR:'Africa', ARL:'Arab world', MENA:'Middle East'};
 const ICONS = {'P+':'Paramount+', ITN:'iTunes', AMZ:'Amazon', YT:'YouTube', NETFLIX:'Netflix'};
 function parseReleases(w){
  const m = String(w || '').match(/\|\s*airdate\s*=\s*([^\n]*)/i);
  if (!m) return [];
- return m[1].replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>/g,'').split(/<br\s*\/?>/i).map(part => {
+ return m[1].replace(/<ref[^>]*\/>|<ref[^>]*>[\s\S]*?<\/ref>/g,'').split(/<br\s*\/?>|\{\{SeeMore\}\}/i).map(part => {
   const where = [...part.matchAll(/\{\{Flag\|([^}|]+)/g)].map(x => FLAGS[x[1].trim().toUpperCase()] || x[1].trim());
   const via = [...part.matchAll(/\{\{Icon\|([^}|]+)/g)].map(x => ICONS[x[1].trim().toUpperCase()] || ICONS[x[1].trim()] || '').filter(Boolean);
   const note = (part.match(/\(([^)]+)\)\s*$/) || [])[1] || '';
@@ -608,6 +641,26 @@ async function addReleases(eps){
    }
   }catch(err){ console.warn(err) }
  }
+ // The US premiere time (ET) only shows up on the finished episode page, so read it from there
+ const soon = pages.filter(p => byPage[p].some(e => !e.d || e.d >= TODAY || (e.rel || []).some(r => r.d >= TODAY))).slice(0, 40);
+ await Promise.all(soon.map(async p => {
+  try{
+   const j = await api({action:'parse', page:p, prop:'text', section:'0', redirects:'1'});
+   const ust = parseUsTime(j.parse.text);
+   if (ust.length) for (const e of byPage[p]) e.ust = ust;
+  }catch{}
+ }));
+}
+function parseUsTime(html){
+ const m = String(html).match(/U\.S\. premiere time[^<]*<\/h3>\s*<div[^>]*>([\s\S]*?)<\/div>/i);
+ if (!m) return [];
+ return m[1].split(/<br\s*\/?>/i).map(part => {
+  const txt = part.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+  const t = txt.match(/(\d{1,2}):(\d{2})\s*([ap])\.?\s*m/i);
+  if (!t) return null;
+  let h = +t[1] % 12; if (/p/i.test(t[3])) h += 12;
+  return {time: pad(h) + ':' + t[2], via: (txt.match(/\(([^)]+)\)/) || [])[1] || ''};
+ }).filter(Boolean);
 }
 const relText = r => (r.where || 'Somewhere') + (r.via ? ' (' + r.via + ')' : '') + ' · ' + fmtDate(r.d);
 
@@ -615,11 +668,11 @@ const relText = r => (r.where || 'Somewhere') + (r.via ? ' (' + r.via + ')' : ''
 const $ = id => document.getElementById(id);
 function upNext(list){ return list.find(e => aired(e) && !isW(e.k)) }
 function renderTabs(){
- $('tabs').innerHTML = SHOWS.filter(s => s.id === 'stats' || KINDS.includes(s.id)).map(s => `<button role="tab" data-s="${s.id}" aria-selected="${ui.show===s.id}">${esc(s.name)}</button>`).join('');
+ $('tabs').innerHTML = SHOWS.filter(s => isPage(s.id) || KINDS.includes(s.id)).map(s => `<button role="tab" data-s="${s.id}" aria-selected="${ui.show===s.id}">${esc(s.name)}</button>`).join('');
 }
 function renderHero(){
  const h = $('hero');
- if (ui.show === 'stats'){
+ if (isPage(ui.show)){
   const st = showStats(KINDS.flatMap(s => ALL[s] || []));
   h.innerHTML = `<div><div class="big">${pctTxt(st.pct)}<small>of everything</small></div><div class="sub">${st.w} of ${st.total} aired watched across the shows you track</div><div class="bar"><i style="width:${st.pct}%"></i></div></div><div></div>`;
   return;
@@ -639,7 +692,7 @@ function renderHero(){
 function seasonsOf(list){ return [...new Set(list.map(e => e.se))].sort((a,b) => a-b) }
 function renderSeasons(){
  const c = $('controls');
- if (ui.show === 'stats'){ c.hidden = true; return }
+ if (isPage(ui.show)){ c.hidden = true; return }
  c.hidden = false;
  const list = ALL[ui.show] || [];
  const ss = ui.desc ? seasonsOf(list).reverse() : seasonsOf(list);
@@ -675,6 +728,7 @@ let newBanner = '';
 function renderMain(){
  const m = $('main');
  if (ui.show === 'stats') return renderStats();
+ if (ui.show === 'cal') return renderCal();
  const list = filtered();
  let html = newBanner;
  if (!cache) html += '<p class="status">Loading the episode list from the wiki…</p>';
@@ -699,6 +753,134 @@ function renderMain(){
  m.innerHTML = html;
  wantThumbs(list);
 }
+// ---------- calendar of premieres ----------
+// Rough time zone for each country the wiki lists (the biggest city's, for countries with several)
+const ZONES = {US:'America/New_York', UK:'Europe/London', Ireland:'Europe/Dublin', Australia:'Australia/Sydney', Canada:'America/Toronto', 'New Zealand':'Pacific/Auckland', Germany:'Europe/Berlin', Austria:'Europe/Vienna', Switzerland:'Europe/Zurich', Belgium:'Europe/Brussels', France:'Europe/Paris', Italy:'Europe/Rome', Spain:'Europe/Madrid', Poland:'Europe/Warsaw', Netherlands:'Europe/Amsterdam', Brazil:'America/Sao_Paulo', Mexico:'America/Mexico_City', 'Latin America':'America/Mexico_City', Japan:'Asia/Tokyo', Korea:'Asia/Seoul', Israel:'Asia/Jerusalem', Russia:'Europe/Moscow', Sweden:'Europe/Stockholm', Norway:'Europe/Oslo', Denmark:'Europe/Copenhagen', Finland:'Europe/Helsinki', Portugal:'Europe/Lisbon', Turkey:'Europe/Istanbul', Greece:'Europe/Athens', Hungary:'Europe/Budapest', Czechia:'Europe/Prague', Romania:'Europe/Bucharest', Argentina:'America/Argentina/Buenos_Aires', India:'Asia/Kolkata', Philippines:'Asia/Manila', 'South Africa':'Africa/Johannesburg', Africa:'Africa/Johannesburg', 'Arab world':'Asia/Dubai', 'Middle East':'Asia/Dubai'};
+const MY_ZONE = (() => { try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' }catch{ return 'UTC' } })();
+let CAL = [];                       // every premiere we know of: {e, d, where, via}
+function airings(){
+ const out = [];
+ for (const s of KINDS) for (const e of ALL[s] || []){
+  const rel = e.rel || [];
+  for (const r of rel) out.push({e, d:r.d, where:r.where || '', via:r.via || ''});
+  if (e.d && !rel.some(r => r.d === e.d && /\bUS\b/.test(r.where))) out.push({e, d:e.d, where:'US', via:''});
+ }
+ return out.sort((a,b) => a.d.localeCompare(b.d) || a.e.t.localeCompare(b.e.t));
+}
+const isAbroad = a => !/\bUS\b/.test(a.where);
+const shortWhere = w => w.split(', ').map(x => x === 'United Kingdom' ? 'UK' : x).slice(0, 2).join(', ') + (w.split(', ').length > 2 ? ' +' + (w.split(', ').length - 2) : '');
+function renderCal(){
+ CAL = airings();
+ const now = TODAY.slice(0,7);
+ ui.calM ||= now;
+ const [y, m] = ui.calM.split('-').map(Number);
+ const first = new Date(y, m-1, 1), startDow = (first.getDay() + 6) % 7;   // weeks start on Monday
+ const days = [];
+ for (let i = 0; i < 42; i++){ const dt = new Date(y, m-1, 1 - startDow + i); days.push(dt.getFullYear() + '-' + pad(dt.getMonth()+1) + '-' + pad(dt.getDate())) }
+ while (days.length > 35 && days.slice(-7).every(d => d.slice(0,7) !== ui.calM)) days.splice(-7);
+ const byDay = {}; CAL.forEach((a, i) => (byDay[a.d] ||= []).push(i));
+ const wd = Array.from({length:7}, (_, i) => new Date(2024, 0, 1 + i).toLocaleDateString(undefined, {weekday:'short'}));
+ const title = first.toLocaleDateString(undefined, {month:'long', year:'numeric'});
+ const sel = ui.calDay && ui.calDay.slice(0,7) === ui.calM ? ui.calDay : null;
+ const evBtn = i => { const a = CAL[i]; return `<button class="ev ${a.e.s} ${isAbroad(a) ? 'abroad' : ''}" data-act="air" data-i="${i}" title="${esc(a.e.t + ' · ' + a.where)}">${esc(shortWhere(a.where))} · ${esc(a.e.t)}</button>` };
+ const cells = days.map(d => { const l = byDay[d] || []; return `<div class="cd ${d.slice(0,7) !== ui.calM ? 'out' : ''} ${d === TODAY ? 'today' : ''} ${d === sel ? 'sel' : ''}" data-act="calday" data-v="${d}" role="button" tabindex="0" aria-label="${esc(fmtDate(d))}, ${l.length} premiere${l.length === 1 ? '' : 's'}"><span class="n">${+d.slice(8)}</span>${l.slice(0,3).map(evBtn).join('')}${l.length > 3 ? `<span class="small">+${l.length - 3} more</span>` : ''}<span class="dots">${l.slice(0,4).map(i => `<i class="${CAL[i].e.s}"></i>`).join('')}</span></div>` }).join('');
+ const row = i => { const a = CAL[i]; return `<li><button data-act="air" data-i="${i}"><span class="dt">${esc(fmtDate(a.d).replace(/,? \d{4}$/, ''))}</span><span><b>${esc(a.e.t)}</b><span class="small">${esc(SHOWS.find(x => x.id === a.e.s).name)} · ${esc(a.where)}${a.via ? ' (' + esc(a.via) + ')' : ''}${a.where === 'US' && wikiTime(a.e, 'US') ? ' · ' + esc(fmtIn(zonedToUtc(a.d, wikiTime(a.e, 'US'), ZONES.US), MY_ZONE)) + ' your time' : ''}</span></span></button></li>` };
+ const dayList = sel ? (byDay[sel] || []) : [];
+ const upcoming = CAL.map((a, i) => i).filter(i => CAL[i].d >= TODAY).slice(0, 40);
+ const feed = new URL('calendar.ics', location.href).href;
+ $('main').innerHTML = newBanner + `
+  <div class="calhead"><button data-act="calm" data-v="-1" aria-label="Previous month">‹</button><h2>${esc(title)}</h2><button data-act="calm" data-v="1" aria-label="Next month">›</button><button data-act="calm" data-v="0">Today</button></div>
+  <div class="calg">${wd.map(w => `<div class="wd">${esc(w)}</div>`).join('')}${cells}</div>
+  <p class="small">Colours: SpongeBob blue, Patrick Star Show pink, Kamp Koral green. A yellow edge means the premiere is outside the US. Tap a premiere for times and to add it to your calendar.</p>
+  ${sel ? `<h3>${esc(fmtDate(sel))}</h3>${dayList.length ? `<ul class="agenda">${dayList.map(row).join('')}</ul>` : '<p class="small">No premieres on this day.</p>'}` : ''}
+  <h3>Coming up</h3>
+  ${upcoming.length ? `<ul class="agenda">${upcoming.map(row).join('')}</ul>` : '<p class="small">No upcoming premieres are listed on the wiki right now.</p>'}
+  <div class="sub-box" id="feedBox" hidden>
+   <b>Get every new air date in your calendar automatically</b>
+   <span class="small">Subscribe once and new premieres show up by themselves as soon as the wiki lists them (your calendar app checks for changes about once a day).</span>
+   <div class="acts" style="margin:0"><a class="pill" style="text-decoration:none" href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(feed.replace(/^https?:/, 'webcal:'))}" target="_blank" rel="noopener">Subscribe in Google Calendar</a><a class="pill alt" style="text-decoration:none" href="${esc(feed.replace(/^https?:/, 'webcal:'))}">Apple / Outlook</a></div>
+   <label class="small">Or copy this link into any calendar app<input readonly value="${esc(feed)}" onclick="this.select()"></label>
+  </div>`;
+ fetch(feed, {method:'HEAD'}).then(r => { if (r.ok && $('feedBox')) $('feedBox').hidden = false }).catch(() => {});
+}
+// --- time zones
+function tzOffset(zone, ms){
+ const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone:zone, hourCycle:'h23', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit'}).formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+ return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - Math.floor(ms / 1000) * 1000;
+}
+function zonedToUtc(d, t, zone){
+ const [y, m, dd] = d.split('-').map(Number), [h, mi] = t.split(':').map(Number);
+ const guess = Date.UTC(y, m - 1, dd, h, mi);
+ let utc = guess - tzOffset(zone, guess);
+ const off2 = tzOffset(zone, utc); if (guess - off2 !== utc) utc = guess - off2;
+ return new Date(utc);
+}
+const fmtIn = (date, zone) => new Intl.DateTimeFormat(undefined, {timeZone:zone, weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'}).format(date);
+const zoneName = z => z.split('/').pop().replace(/_/g, ' ');
+// --- one premiere: pick a country and a time, see it in your time, add it to a calendar
+let AIR = null;   // {k, opts:[{country, d, via, zone}], o, time}
+function openAir(i){
+ const a = CAL[i]; if (!a) return;
+ const opts = [];
+ for (const b of CAL.filter(x => x.e.k === a.e.k)) for (const c of (b.where || 'US').split(', ')) opts.push({country:c, d:b.d, via:b.via, zone:ZONES[c] || null, pick: b === a});
+ const saved = (ls.get('sbt-airtimes', {}) || {});
+ AIR = {k:a.e.k, opts, o: Math.max(0, opts.findIndex(o => o.pick)), time: ''};
+ AIR.time = saved[AIR.k + '|' + opts[AIR.o].country] || wikiTime(a.e, opts[AIR.o].country);
+ drawAir();
+ if (!$('air').open) $('air').showModal();
+}
+// The wiki gives US premiere times in Eastern time; prefer the TV airing over streaming
+function wikiTime(e, country){
+ if (country !== 'US' || !(e.ust || []).length) return '';
+ return (e.ust.find(x => /nick/i.test(x.via)) || e.ust[0]).time;
+}
+function airEvent(){
+ const e = BYKEY[AIR.k], o = AIR.opts[AIR.o];
+ const show = SHOWS.find(x => x.id === e.s).long;
+ const title = `${e.t} (${show})`;
+ const details = `Premiere in ${o.country}${o.via ? ' on ' + o.via : ''}.\n${linkOf(e)}`;
+ if (AIR.time && o.zone){ const start = zonedToUtc(o.d, AIR.time, o.zone); return {title, details, start, end: new Date(start.getTime() + (mins(e) <= 11 ? 15 : 30) * 60000)} }
+ return {title, details, day: o.d};
+}
+const fmtClock = t => { const [h, m] = t.split(':').map(Number); return new Date(2000, 0, 1, h, m).toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'}) };
+const icsDate = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const dayPlus = (d, n) => { const [y,m,dd] = d.split('-').map(Number); const t = new Date(Date.UTC(y, m-1, dd + n)); return t.toISOString().slice(0,10) };
+function drawAir(){
+ const e = BYKEY[AIR.k], o = AIR.opts[AIR.o], ev = airEvent();
+ const gdates = ev.start ? icsDate(ev.start) + '/' + icsDate(ev.end) : ev.day.replace(/-/g,'') + '/' + dayPlus(ev.day, 1).replace(/-/g,'');
+ const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.title) + '&dates=' + gdates + '&details=' + encodeURIComponent(ev.details) + (ev.start ? '&ctz=' + encodeURIComponent(MY_ZONE) : '');
+ const there = ev.start ? fmtIn(ev.start, o.zone) : null, mine = ev.start ? fmtIn(ev.start, MY_ZONE) : null;
+ $('air').innerHTML = `<div class="db"><h3>${esc(e.t)}</h3>
+  <div class="info">${esc(SHOWS.find(x => x.id === e.s).long)}${e.se ? ' · ' + esc(glab(e.s, e.se)) : ''} · ${esc(e.c)}</div>
+  <div class="airsel">
+   <label>Country<select id="airC">${AIR.opts.map((x, i) => `<option value="${i}" ${i === AIR.o ? 'selected' : ''}>${esc(x.country)} · ${esc(fmtDate(x.d))}${x.via ? ' · ' + esc(x.via) : ''}</option>`).join('')}</select></label>
+   <label>Time it airs there (optional)<input id="airT" type="time" value="${esc(AIR.time)}" ${o.zone ? '' : 'disabled'}></label>
+   ${o.country === 'US' && (e.ust || []).length ? `<div class="small">From the wiki (Eastern time): ${e.ust.map(x => `<button class="chip" data-act="airtime" data-v="${esc(x.time)}" aria-pressed="${x.time === AIR.time}">${esc(fmtClock(x.time))}${x.via ? ' · ' + esc(x.via) : ''}</button>`).join(' ')}</div>` : ''}
+  </div>
+  <div class="times">${ev.start
+   ? `<span>In ${esc(o.country)}: <b>${esc(there)}</b></span><span>For you: <b>${esc(mine)}</b> <span class="small">(${esc(zoneName(MY_ZONE))})</span></span>`
+   : `<span>${esc(o.country)}: <b>${esc(new Date(o.d + 'T12:00').toLocaleDateString(undefined, {weekday:'long', month:'long', day:'numeric', year:'numeric'}))}</b></span><span class="small">${o.zone ? "The wiki doesn't list air times. Enter the time it airs in " + esc(o.country) + ' to see it in your time zone; otherwise it goes in your calendar as an all-day event.' : "No time zone known for this region, so it'll be an all-day event."}</span>`}
+   ${o.zone && ev.start && o.zone !== MY_ZONE ? `<span class="small">${esc(o.country)} time is taken as ${esc(zoneName(o.zone))}.</span>` : ''}</div>
+  <div class="acts"><a class="pill" style="text-decoration:none" href="${esc(g)}" target="_blank" rel="noopener">Add to Google Calendar</a><button class="pill alt" data-act="airics">Download .ics</button><button class="pill alt" data-act="open" data-k="${esc(AIR.k)}">Episode details</button><button class="pill alt" data-act="airclose">Close</button></div>
+ </div>`;
+}
+function downloadIcs(){
+ const ev = airEvent(), o = AIR.opts[AIR.o];
+ const esc2 = t => t.replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+ const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//SpongeBob tracker//EN','BEGIN:VEVENT',
+  'UID:' + (AIR.k + '-' + o.country + '-' + o.d).replace(/[^a-z0-9-]/gi, '') + '@spongebob-tracker',
+  'DTSTAMP:' + icsDate(new Date()),
+  ...(ev.start ? ['DTSTART:' + icsDate(ev.start), 'DTEND:' + icsDate(ev.end)] : ['DTSTART;VALUE=DATE:' + ev.day.replace(/-/g,''), 'DTEND;VALUE=DATE:' + dayPlus(ev.day, 1).replace(/-/g,'')]),
+  'SUMMARY:' + esc2(ev.title), 'DESCRIPTION:' + esc2(ev.details), 'END:VEVENT','END:VCALENDAR'];
+ const blob = new Blob([lines.join('\r\n')], {type:'text/calendar'});
+ const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = BYKEY[AIR.k].t.replace(/[^\w ]+/g, '').trim() + '.ics'; document.body.append(a); a.click(); a.remove();
+}
+$('air').addEventListener('change', ev => {
+ if (ev.target.id === 'airC'){ AIR.o = +ev.target.value; AIR.time = (ls.get('sbt-airtimes', {}) || {})[AIR.k + '|' + AIR.opts[AIR.o].country] || wikiTime(BYKEY[AIR.k], AIR.opts[AIR.o].country); drawAir() }
+ if (ev.target.id === 'airT'){ AIR.time = ev.target.value; const s = ls.get('sbt-airtimes', {}) || {}; const key = AIR.k + '|' + AIR.opts[AIR.o].country; if (AIR.time) s[key] = AIR.time; else delete s[key]; ls.set('sbt-airtimes', s); drawAir() }
+});
+$('air').addEventListener('click', ev => { if (ev.target === $('air')) $('air').close() });
+
 function renderStats(){
  const shows = KINDS;
  const all = shows.flatMap(s => ALL[s] || []);
@@ -921,6 +1103,7 @@ async function openEp(k){
    <div class="acts"><button class="pill ${w ? 'on' : ''}" data-act="toggle" data-k="${esc(k)}">${w ? '✓ Watched' : 'Mark watched'}</button>
     <button class="pill alt" data-act="fav" data-k="${esc(k)}">${f ? '★ Favourite' : '☆ Add to favourites'}</button>
     ${e.s === 'sh' && aired(e) ? `<button class="pill alt" data-act="play" data-k="${esc(k)}">▶ Play short</button>` : ''}
+    ${(e.rel || []).some(r => r.d >= TODAY) || (e.d && e.d >= TODAY) ? `<button class="pill alt" data-act="airfor" data-k="${esc(k)}">📅 Air dates &amp; calendar</button>` : ''}
     ${rec(k).u ? `<a class="pill" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(rec(k).u)}" target="_blank" rel="noopener">Open my link ↗</a>` : ''}
     <a class="pill alt" style="text-decoration:none;display:inline-flex;align-items:center" href="${esc(linkOf(e))}" target="_blank" rel="noopener">Open on the wiki ↗</a></div>
    <div class="mine">
@@ -997,6 +1180,13 @@ document.addEventListener('click', ev => {
  else if (a === 'vclose') closeVid();
  else if (a === 'vwatch'){ if (!isW(k)) toggle(k); drawVid(k) }
  else if (a === 'reload') refresh(true);
+ else if (a === 'air'){ ev.stopPropagation(); openAir(+t.dataset.i) }
+ else if (a === 'airics') downloadIcs();
+ else if (a === 'airtime'){ AIR.time = t.dataset.v; drawAir() }
+ else if (a === 'airclose') $('air').close();
+ else if (a === 'airfor'){ CAL = airings(); const i = CAL.findIndex(x => x.e.k === k && x.d >= TODAY); if ($('ep').open) $('ep').close(); openAir(i >= 0 ? i : CAL.findIndex(x => x.e.k === k)) }
+ else if (a === 'calm'){ const v = +t.dataset.v; if (!v) { ui.calM = TODAY.slice(0,7); ui.calDay = TODAY } else { const [y,m] = ui.calM.split('-').map(Number); const dt = new Date(y, m-1+v, 1); ui.calM = dt.getFullYear() + '-' + pad(dt.getMonth()+1) } renderCal() }
+ else if (a === 'calday'){ ui.calDay = ui.calDay === t.dataset.v ? null : t.dataset.v; renderCal() }
  else if (a === 'rate'){ const v = +t.dataset.v; setRec(k, {r: rec(k).r === v ? 0 : v}); afterChange(k) }
  else if (a === 'showall'){ ui.f = 'all'; ui.q = ''; $('q').value = ''; saveUi(); renderSeasons(); renderMain() }
  else if (a === 'order'){ ui.desc = !ui.desc; saveUi(); renderSeasons(); renderMain() }
@@ -1176,7 +1366,7 @@ const picked = el => [...el.querySelectorAll('input:checked')].map(i => i.value)
 function applyShows(list){
  KINDS = PICKABLE.filter(x => list.includes(x)); if (!KINDS.length) KINDS = [...PICKABLE];
  ls.set('sbt-shows', KINDS);
- if (ui.show !== 'stats' && !KINDS.includes(ui.show)){ ui.show = KINDS[0]; ui.season = defaultSeason(); saveUi() }
+ if (!isPage(ui.show) && !KINDS.includes(ui.show)){ ui.show = KINDS[0]; ui.season = defaultSeason(); saveUi() }
  render();
 }
 $('pickS').addEventListener('change', () => { const l = picked($('pickS')); if (!l.length){ $('pickS').querySelector('input').checked = true; return } applyShows(l) });
@@ -1217,7 +1407,7 @@ $('reseed').addEventListener('click', ev => {
 });
 
 // ---------- boot ----------
-if (ui.show !== 'stats' && !KINDS.includes(ui.show)) ui.show = KINDS[0];
+if (!isPage(ui.show) && !KINDS.includes(ui.show)) ui.show = KINDS[0];
 build();
 if (cache){ checkNew(); if (ui.season == null) ui.season = defaultSeason() }
 render();
