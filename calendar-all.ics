@@ -9,175 +9,6 @@ X-WR-CALDESC:Upcoming SpongeBob\, Patrick Star Show and Kamp Koral premier
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:59420ed697b18b670b6d@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Bubble Bass's Tab premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Bubble_Bass%27s_Tab
-URL:https://spongebob.fandom.com/wiki/Bubble_Bass%27s_Tab
-END:VEVENT
-BEGIN:VEVENT
-UID:57a2f687c245c70c6dca@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Clicking with a Clique premiere (Arab world\, Africa\, Latin Ameri
- ca\, Switzerland\, Denmark\, Norway\, Sweden\, EU\, Poland\, Turkey\, Spa
- in\, Portugal\, France\, BEN\, CIS\, Kazakhstan\, Southeast Asia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Arab world\, Africa\, Lati
- n America\, Switzerland\, Denmark\, Norway\, Sweden\, EU\, Poland\, Turke
- y\, Spain\, Portugal\, France\, BEN\, CIS\, Kazakhstan\, Southeast Asia.\
- nhttps://spongebob.fandom.com/wiki/Clicking_with_a_Clique
-URL:https://spongebob.fandom.com/wiki/Clicking_with_a_Clique
-END:VEVENT
-BEGIN:VEVENT
-UID:e19595875e8c746998bd@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Code Yellow premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Code_Yellow
-URL:https://spongebob.fandom.com/wiki/Code_Yellow
-END:VEVENT
-BEGIN:VEVENT
-UID:51147fed0113c2952106@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Dream Hoppers premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Dream_Hoppers
-URL:https://spongebob.fandom.com/wiki/Dream_Hoppers
-END:VEVENT
-BEGIN:VEVENT
-UID:4ae97ff704606817db2f@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Kooky Cooks premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Kooky_Cooks
-URL:https://spongebob.fandom.com/wiki/Kooky_Cooks
-END:VEVENT
-BEGIN:VEVENT
-UID:3ef7b9b1ef5bd802220a@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Krusty Koncessionaires premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Krusty_Koncessionaires
-URL:https://spongebob.fandom.com/wiki/Krusty_Koncessionaires
-END:VEVENT
-BEGIN:VEVENT
-UID:bbb218c949009441e935@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Larry the Floor Manager premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Larry_the_Floor_Manager
-URL:https://spongebob.fandom.com/wiki/Larry_the_Floor_Manager
-END:VEVENT
-BEGIN:VEVENT
-UID:b9e97a0e918dd45cb857@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Mermaid Pants premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Mermaid_Pants
-URL:https://spongebob.fandom.com/wiki/Mermaid_Pants
-END:VEVENT
-BEGIN:VEVENT
-UID:d929ef0e5f001e3838ce@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Rock Bottom Games premiere (Italy)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Italy.\nhttps://spongebob.
- fandom.com/wiki/Rock_Bottom_Games
-URL:https://spongebob.fandom.com/wiki/Rock_Bottom_Games
-END:VEVENT
-BEGIN:VEVENT
-UID:e49de9e933b84391ebba@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Scary Tales premiere (Israel)
-DESCRIPTION:The Patrick Star Show. Premieres in Israel.\nhttps://spongebob
- .fandom.com/wiki/Scary_Tales
-URL:https://spongebob.fandom.com/wiki/Scary_Tales
-END:VEVENT
-BEGIN:VEVENT
-UID:a7e2bbbdc3d3e29430bb@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Spot Returns premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Spot_Returns
-URL:https://spongebob.fandom.com/wiki/Spot_Returns
-END:VEVENT
-BEGIN:VEVENT
-UID:c6da3bb7a2ca8fb2a4d4@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Stuck on the Roof premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Stuck_on_the_Roof
-URL:https://spongebob.fandom.com/wiki/Stuck_on_the_Roof
-END:VEVENT
-BEGIN:VEVENT
-UID:20d53338f6f37e49b702@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:The Check-Up premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/The_Check-Up
-URL:https://spongebob.fandom.com/wiki/The_Check-Up
-END:VEVENT
-BEGIN:VEVENT
-UID:68e7d9f6921ef7f1d3c8@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:There's a Sponge in My Soup premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/There%27s_a_Sponge_in_My_Soup
-URL:https://spongebob.fandom.com/wiki/There%27s_a_Sponge_in_My_Soup
-END:VEVENT
-BEGIN:VEVENT
-UID:b49dfcef47f332a91ca8@spongebob-tracker
-DTSTAMP:20261211T000000Z
-DTSTART;VALUE=DATE:20261211
-DTEND;VALUE=DATE:20261212
-TRANSP:TRANSPARENT
-SUMMARY:Yoga Yahoos premiere (Germany\, Austria)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Germany\, Austria.\nhttps:
- //spongebob.fandom.com/wiki/Yoga_Yahoos
-URL:https://spongebob.fandom.com/wiki/Yoga_Yahoos
-END:VEVENT
-BEGIN:VEVENT
 UID:fe1ca6699863574d4795@spongebob-tracker
 DTSTAMP:20261212T000000Z
 DTSTART;VALUE=DATE:20261212
@@ -915,6 +746,17 @@ SUMMARY:Gary's New Toy premiere (Indonesia)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
  bob.fandom.com/wiki/Gary%27s_New_Toy
 URL:https://spongebob.fandom.com/wiki/Gary%27s_New_Toy
+END:VEVENT
+BEGIN:VEVENT
+UID:8965faf25336ab75f65c@spongebob-tracker
+DTSTAMP:20261217T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+TRANSP:TRANSPARENT
+SUMMARY:License to Milkshake premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/License_to_Milkshake
+URL:https://spongebob.fandom.com/wiki/License_to_Milkshake
 END:VEVENT
 BEGIN:VEVENT
 UID:7f42031f5925eb037ef3@spongebob-tracker
@@ -2201,6 +2043,17 @@ SUMMARY:Upturn's Bunch premiere (Italy)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Italy.\nhttps://spongebob.
  fandom.com/wiki/Upturn%27s_Bunch
 URL:https://spongebob.fandom.com/wiki/Upturn%27s_Bunch
+END:VEVENT
+BEGIN:VEVENT
+UID:61c5b4e40af618670fcb@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:Merry Christmas\, Mr. Plankton premiere (Israel)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Israel.\nhttps://spongebob
+ .fandom.com/wiki/Merry_Christmas%2C_Mr._Plankton
+URL:https://spongebob.fandom.com/wiki/Merry_Christmas%2C_Mr._Plankton
 END:VEVENT
 BEGIN:VEVENT
 UID:140b71cf4bd0fa352976@spongebob-tracker
