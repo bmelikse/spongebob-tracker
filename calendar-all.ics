@@ -1880,6 +1880,84 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Italy.\nhttps://spongebob.
 URL:https://spongebob.fandom.com/wiki/Upturn%27s_Bunch
 END:VEVENT
 BEGIN:VEVENT
+UID:c97c0ea8b788523146b6@spongebob-tracker
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:Chum Fricassee premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Chum_Fricassee
+URL:https://spongebob.fandom.com/wiki/Chum_Fricassee
+END:VEVENT
+BEGIN:VEVENT
+UID:429d37bb46a09ed04dcc@spongebob-tracker
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:Hello Bikini Bottom! premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Hello_Bikini_Bottom%21
+URL:https://spongebob.fandom.com/wiki/Hello_Bikini_Bottom%21
+END:VEVENT
+BEGIN:VEVENT
+UID:6fdf451e3e7eede9bcca@spongebob-tracker
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:I ♥ Dancing premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/I_%E2%99%A5_Dancing
+URL:https://spongebob.fandom.com/wiki/I_%E2%99%A5_Dancing
+END:VEVENT
+BEGIN:VEVENT
+UID:d6b974948dc98d6478fc@spongebob-tracker
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:Move It or Lose It premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Move_It_or_Lose_It
+URL:https://spongebob.fandom.com/wiki/Move_It_or_Lose_It
+END:VEVENT
+BEGIN:VEVENT
+UID:695ac1771386439b6b23@spongebob-tracker
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:Super Evil Aquatic Villain Team Up is Go! premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Super_Evil_Aquatic_Villain_Team_Up_is_Go%21
+URL:https://spongebob.fandom.com/wiki/Super_Evil_Aquatic_Villain_Team_Up_i
+ s_Go%21
+END:VEVENT
+BEGIN:VEVENT
+UID:be91e8d73226adf82009@spongebob-tracker
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:Tentacle-Vision premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Tentacle-Vision
+URL:https://spongebob.fandom.com/wiki/Tentacle-Vision
+END:VEVENT
+BEGIN:VEVENT
+UID:e1ec50aa3fb6a3fe7cfb@spongebob-tracker
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:The Good Krabby Name premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Good_Krabby_Name
+URL:https://spongebob.fandom.com/wiki/The_Good_Krabby_Name
+END:VEVENT
+BEGIN:VEVENT
 UID:61c5b4e40af618670fcb@spongebob-tracker
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
