@@ -9,259 +9,6 @@ X-WR-CALDESC:Upcoming SpongeBob\, Patrick Star Show and Kamp Koral premier
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:fe1ca6699863574d4795@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Bunny Hunt premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Bunny_Hunt
-URL:https://spongebob.fandom.com/wiki/Bunny_Hunt
-END:VEVENT
-BEGIN:VEVENT
-UID:893af6096949a066f73b@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Burst Your Bubble premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Burst_Your_Bubble
-URL:https://spongebob.fandom.com/wiki/Burst_Your_Bubble
-END:VEVENT
-BEGIN:VEVENT
-UID:b3d907ad0a4387eba25d@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Chatterbox Gary premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Chatterbox_Gary
-URL:https://spongebob.fandom.com/wiki/Chatterbox_Gary
-END:VEVENT
-BEGIN:VEVENT
-UID:598cf655e327cfdfd503@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Cuddle E. Hugs premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia on RTV.\nhttps:/
- /spongebob.fandom.com/wiki/Cuddle_E._Hugs
-URL:https://spongebob.fandom.com/wiki/Cuddle_E._Hugs
-END:VEVENT
-BEGIN:VEVENT
-UID:24625e5d8cf7ed9a8b43@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:GrandPat: The Documentary premiere (Italy)
-DESCRIPTION:The Patrick Star Show. Premieres in Italy.\nhttps://spongebob.
- fandom.com/wiki/GrandPat%3A_The_Documentary
-URL:https://spongebob.fandom.com/wiki/GrandPat%3A_The_Documentary
-END:VEVENT
-BEGIN:VEVENT
-UID:244a0468766298d60238@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:House Worming premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/House_Worming
-URL:https://spongebob.fandom.com/wiki/House_Worming
-END:VEVENT
-BEGIN:VEVENT
-UID:331faddcbed9ec04fe86@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Krabby Patty Creature Feature premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Krabby_Patty_Creature_Feature
-URL:https://spongebob.fandom.com/wiki/Krabby_Patty_Creature_Feature
-END:VEVENT
-BEGIN:VEVENT
-UID:e4bddb0bd5e49a7bf372@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Krusty Katering premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Krusty_Katering
-URL:https://spongebob.fandom.com/wiki/Krusty_Katering
-END:VEVENT
-BEGIN:VEVENT
-UID:8ae644e109bd45c01331@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Litter Jitters premiere (Italy)
-DESCRIPTION:The Patrick Star Show. Premieres in Italy.\nhttps://spongebob.
- fandom.com/wiki/Litter_Jitters
-URL:https://spongebob.fandom.com/wiki/Litter_Jitters
-END:VEVENT
-BEGIN:VEVENT
-UID:75b17b97d5ca15c00868@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Mimic Madness premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Mimic_Madness
-URL:https://spongebob.fandom.com/wiki/Mimic_Madness
-END:VEVENT
-BEGIN:VEVENT
-UID:c18af1580ebb98dfbf7a@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Pat the Horse premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia on RTV.\nhttps:/
- /spongebob.fandom.com/wiki/Pat_the_Horse
-URL:https://spongebob.fandom.com/wiki/Pat_the_Horse
-END:VEVENT
-BEGIN:VEVENT
-UID:d3d3a20c2318b6ab66fe@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Pigskin Pearl premiere (Australia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Australia on Nickelodeon.\
- nhttps://spongebob.fandom.com/wiki/Pigskin_Pearl
-URL:https://spongebob.fandom.com/wiki/Pigskin_Pearl
-END:VEVENT
-BEGIN:VEVENT
-UID:d0b32c9f9fc403991944@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Plankton Gets the Boot premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Plankton_Gets_the_Boot
-URL:https://spongebob.fandom.com/wiki/Plankton_Gets_the_Boot
-END:VEVENT
-BEGIN:VEVENT
-UID:6742000f8c260e960323@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Plankton Retires premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Plankton_Retires
-URL:https://spongebob.fandom.com/wiki/Plankton_Retires
-END:VEVENT
-BEGIN:VEVENT
-UID:c51ccbf9ec257734ca87@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Sanitation Insanity premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Sanitation_Insanity
-URL:https://spongebob.fandom.com/wiki/Sanitation_Insanity
-END:VEVENT
-BEGIN:VEVENT
-UID:360250dee4cf3d541215@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Scavenger Pants premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Scavenger_Pants
-URL:https://spongebob.fandom.com/wiki/Scavenger_Pants
-END:VEVENT
-BEGIN:VEVENT
-UID:53a3648e9bd9dd5004da@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Snooze You Lose premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Snooze_You_Lose
-URL:https://spongebob.fandom.com/wiki/Snooze_You_Lose
-END:VEVENT
-BEGIN:VEVENT
-UID:11b46ca9811417c4a513@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Snow Yellow premiere (Japan)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Japan.\nhttps://spongebob.
- fandom.com/wiki/Snow_Yellow
-URL:https://spongebob.fandom.com/wiki/Snow_Yellow
-END:VEVENT
-BEGIN:VEVENT
-UID:2c0dfb7ddc9d25eff9d6@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Sounds Like Trouble premiere (Germany\, Austria)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Germany\, Austria.\nhttps:
- //spongebob.fandom.com/wiki/Sounds_Like_Trouble
-URL:https://spongebob.fandom.com/wiki/Sounds_Like_Trouble
-END:VEVENT
-BEGIN:VEVENT
-UID:c25449042dc6321ac7b5@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:SpongeBob's Place premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/SpongeBob%27s_Place
-URL:https://spongebob.fandom.com/wiki/SpongeBob%27s_Place
-END:VEVENT
-BEGIN:VEVENT
-UID:6eca27a935d5d68cf06e@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Squid Noir premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Squid_Noir
-URL:https://spongebob.fandom.com/wiki/Squid_Noir
-END:VEVENT
-BEGIN:VEVENT
-UID:91bee9a576993f6de23d@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Teacher's Pests premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Teacher%27s_Pests
-URL:https://spongebob.fandom.com/wiki/Teacher%27s_Pests
-END:VEVENT
-BEGIN:VEVENT
-UID:08a350a528777207cd15@spongebob-tracker
-DTSTAMP:20261212T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-TRANSP:TRANSPARENT
-SUMMARY:Trident Trouble premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Trident_Trouble
-URL:https://spongebob.fandom.com/wiki/Trident_Trouble
-END:VEVENT
-BEGIN:VEVENT
 UID:b21db4bd4c739d2ffe3b@spongebob-tracker
 DTSTAMP:20261213T000000Z
 DTSTART;VALUE=DATE:20261213
@@ -1927,6 +1674,39 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/The_Way_of_the_Sponge
 END:VEVENT
 BEGIN:VEVENT
+UID:828f8fe26d1d95cf2191@spongebob-tracker
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+TRANSP:TRANSPARENT
+SUMMARY:Demolition Doofus premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Demolition_Doofus
+URL:https://spongebob.fandom.com/wiki/Demolition_Doofus
+END:VEVENT
+BEGIN:VEVENT
+UID:6f65fe3ef6959929a2b7@spongebob-tracker
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+TRANSP:TRANSPARENT
+SUMMARY:Face Freeze! premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Face_Freeze%21
+URL:https://spongebob.fandom.com/wiki/Face_Freeze%21
+END:VEVENT
+BEGIN:VEVENT
+UID:26db952ff06651217d24@spongebob-tracker
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+TRANSP:TRANSPARENT
+SUMMARY:For Here or to Go premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/For_Here_or_to_Go
+URL:https://spongebob.fandom.com/wiki/For_Here_or_to_Go
+END:VEVENT
+BEGIN:VEVENT
 UID:220990ab4946438b7cb4@spongebob-tracker
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261226
@@ -1949,6 +1729,17 @@ SUMMARY:Free with Every Meal premiere (Italy)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Italy.\nhttps://spongebob.
  fandom.com/wiki/Free_with_Every_Meal
 URL:https://spongebob.fandom.com/wiki/Free_with_Every_Meal
+END:VEVENT
+BEGIN:VEVENT
+UID:27128639b55859cce3ac@spongebob-tracker
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+TRANSP:TRANSPARENT
+SUMMARY:Glove World R.I.P. premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Glove_World_R.I.P.
+URL:https://spongebob.fandom.com/wiki/Glove_World_R.I.P.
 END:VEVENT
 BEGIN:VEVENT
 UID:e2457f5b2e2cda65faa1@spongebob-tracker
@@ -1975,6 +1766,28 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Italy on unnanounced.\nhtt
 URL:https://spongebob.fandom.com/wiki/Imagine_That%21
 END:VEVENT
 BEGIN:VEVENT
+UID:2fd6a349d7ff86099ce5@spongebob-tracker
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+TRANSP:TRANSPARENT
+SUMMARY:InSPONGEiac premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/InSPONGEiac
+URL:https://spongebob.fandom.com/wiki/InSPONGEiac
+END:VEVENT
+BEGIN:VEVENT
+UID:e954600a4d5a56edb4a3@spongebob-tracker
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+TRANSP:TRANSPARENT
+SUMMARY:Karen 2.0 premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Karen_2.0
+URL:https://spongebob.fandom.com/wiki/Karen_2.0
+END:VEVENT
+BEGIN:VEVENT
 UID:230c4b2ae420dd7f776e@spongebob-tracker
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261226
@@ -1984,6 +1797,17 @@ SUMMARY:Sheldon SquarePants premiere (Japan)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Japan.\nhttps://spongebob.
  fandom.com/wiki/Sheldon_SquarePants
 URL:https://spongebob.fandom.com/wiki/Sheldon_SquarePants
+END:VEVENT
+BEGIN:VEVENT
+UID:bc1db259e6b30724ea4b@spongebob-tracker
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+TRANSP:TRANSPARENT
+SUMMARY:Squiditis premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Squiditis
+URL:https://spongebob.fandom.com/wiki/Squiditis
 END:VEVENT
 BEGIN:VEVENT
 UID:8e026c5812f67724675a@spongebob-tracker
@@ -2019,6 +1843,17 @@ SUMMARY:The Family Worm premiere (Italy)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Italy on unannounced.\nhtt
  ps://spongebob.fandom.com/wiki/The_Family_Worm
 URL:https://spongebob.fandom.com/wiki/The_Family_Worm
+END:VEVENT
+BEGIN:VEVENT
+UID:d00afda5ea92d3c6c9af@spongebob-tracker
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+TRANSP:TRANSPARENT
+SUMMARY:Treats! premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Treats%21
+URL:https://spongebob.fandom.com/wiki/Treats%21
 END:VEVENT
 BEGIN:VEVENT
 UID:1c8459b0ad747437005b@spongebob-tracker
