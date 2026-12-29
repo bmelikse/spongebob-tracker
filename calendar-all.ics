@@ -1834,6 +1834,127 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/Yours%2C_Mine_and_Mine
 END:VEVENT
 BEGIN:VEVENT
+UID:ea71a44496f042da5665@spongebob-tracker
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+TRANSP:TRANSPARENT
+SUMMARY:A Day Without Tears premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/A_Day_Without_Tears
+URL:https://spongebob.fandom.com/wiki/A_Day_Without_Tears
+END:VEVENT
+BEGIN:VEVENT
+UID:1aabbf369af77a070489@spongebob-tracker
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+TRANSP:TRANSPARENT
+SUMMARY:Back to the Past premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Back_to_the_Past
+URL:https://spongebob.fandom.com/wiki/Back_to_the_Past
+END:VEVENT
+BEGIN:VEVENT
+UID:742d99b867d235dc1556@spongebob-tracker
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+TRANSP:TRANSPARENT
+SUMMARY:Gary in Love premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Gary_in_Love
+URL:https://spongebob.fandom.com/wiki/Gary_in_Love
+END:VEVENT
+BEGIN:VEVENT
+UID:65d956a74413c7303bbe@spongebob-tracker
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+TRANSP:TRANSPARENT
+SUMMARY:Gramma's Secret Recipe premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Gramma%27s_Secret_Recipe
+URL:https://spongebob.fandom.com/wiki/Gramma%27s_Secret_Recipe
+END:VEVENT
+BEGIN:VEVENT
+UID:4aa4f5303a2754fe811d@spongebob-tracker
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+TRANSP:TRANSPARENT
+SUMMARY:One Coarse Meal premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/One_Coarse_Meal
+URL:https://spongebob.fandom.com/wiki/One_Coarse_Meal
+END:VEVENT
+BEGIN:VEVENT
+UID:7c977dcb80acebbc0859@spongebob-tracker
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+TRANSP:TRANSPARENT
+SUMMARY:Rodeo Daze premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Rodeo_Daze
+URL:https://spongebob.fandom.com/wiki/Rodeo_Daze
+END:VEVENT
+BEGIN:VEVENT
+UID:61774de1abf0e343d7d7@spongebob-tracker
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+TRANSP:TRANSPARENT
+SUMMARY:SpongeBob's Last Stand premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/SpongeBob%27s_Last_Stand
+URL:https://spongebob.fandom.com/wiki/SpongeBob%27s_Last_Stand
+END:VEVENT
+BEGIN:VEVENT
+UID:b5a84c4bc7fe085c6f73@spongebob-tracker
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+TRANSP:TRANSPARENT
+SUMMARY:Summer Job premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Summer_Job
+URL:https://spongebob.fandom.com/wiki/Summer_Job
+END:VEVENT
+BEGIN:VEVENT
+UID:2e024af3050c4b125e4b@spongebob-tracker
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+TRANSP:TRANSPARENT
+SUMMARY:The Bad Guy Club for Villains premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Bad_Guy_Club_for_Villains
+URL:https://spongebob.fandom.com/wiki/The_Bad_Guy_Club_for_Villains
+END:VEVENT
+BEGIN:VEVENT
+UID:39137c0256d6be934a7c@spongebob-tracker
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+TRANSP:TRANSPARENT
+SUMMARY:The Cent of Money premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Cent_of_Money
+URL:https://spongebob.fandom.com/wiki/The_Cent_of_Money
+END:VEVENT
+BEGIN:VEVENT
+UID:c68857ee42324a81f854@spongebob-tracker
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+TRANSP:TRANSPARENT
+SUMMARY:The Play's the Thing premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Play%27s_the_Thing
+URL:https://spongebob.fandom.com/wiki/The_Play%27s_the_Thing
+END:VEVENT
+BEGIN:VEVENT
 UID:61c5b4e40af618670fcb@spongebob-tracker
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
@@ -1874,6 +1995,28 @@ SUMMARY:Banks a Lot premiere
 DESCRIPTION:SpongeBob SquarePants. Premieres in US.\nhttps://spongebob.fan
  dom.com/wiki/Banks_a_Lot
 URL:https://spongebob.fandom.com/wiki/Banks_a_Lot
+END:VEVENT
+BEGIN:VEVENT
+UID:aaf0bd483e7a8a3fce46@spongebob-tracker
+DTSTAMP:20270109T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+TRANSP:TRANSPARENT
+SUMMARY:Big League Bob premiere (Japan)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Japan.\nhttps://spongebob.
+ fandom.com/wiki/Big_League_Bob
+URL:https://spongebob.fandom.com/wiki/Big_League_Bob
+END:VEVENT
+BEGIN:VEVENT
+UID:1f08983631cff9af693a@spongebob-tracker
+DTSTAMP:20270109T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+TRANSP:TRANSPARENT
+SUMMARY:Sammy Suckerfish premiere (Japan)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Japan.\nhttps://spongebob.
+ fandom.com/wiki/Sammy_Suckerfish
+URL:https://spongebob.fandom.com/wiki/Sammy_Suckerfish
 END:VEVENT
 BEGIN:VEVENT
 UID:cd05899eab634afe6fc9@spongebob-tracker
