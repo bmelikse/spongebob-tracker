@@ -9,109 +9,6 @@ X-WR-CALDESC:Upcoming SpongeBob\, Patrick Star Show and Kamp Koral premier
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:a52b851a605d341d4f4a@spongebob-tracker
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:Backyard Bickering premiere (Arab world\, Africa\, Latin America\,
-  Switzerland\, Denmark\, Norway\, Sweden\, EU\, Poland\, Turkey\, Spain\,
-  Portugal\, France\, BEN\, CIS\, Kazakhstan\, Southeast Asia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Arab world\, Africa\, Lati
- n America\, Switzerland\, Denmark\, Norway\, Sweden\, EU\, Poland\, Turke
- y\, Spain\, Portugal\, France\, BEN\, CIS\, Kazakhstan\, Southeast Asia.\
- nhttps://spongebob.fandom.com/wiki/Backyard_Bickering
-URL:https://spongebob.fandom.com/wiki/Backyard_Bickering
-END:VEVENT
-BEGIN:VEVENT
-UID:beb224a4491423c3a3a6@spongebob-tracker
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:Bottle Burglars premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Bottle_Burglars
-URL:https://spongebob.fandom.com/wiki/Bottle_Burglars
-END:VEVENT
-BEGIN:VEVENT
-UID:b6f2c41c2c4adf0c230a@spongebob-tracker
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:Clicking with a Clique premiere (Italy)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Italy.\nhttps://spongebob.
- fandom.com/wiki/Clicking_with_a_Clique
-URL:https://spongebob.fandom.com/wiki/Clicking_with_a_Clique
-END:VEVENT
-BEGIN:VEVENT
-UID:f8cb64acf471488eee32@spongebob-tracker
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:Gone Bootin' premiere (Germany\, Austria)
-DESCRIPTION:The Patrick Star Show. Premieres in Germany\, Austria.\nhttps:
- //spongebob.fandom.com/wiki/Gone_Bootin%27
-URL:https://spongebob.fandom.com/wiki/Gone_Bootin%27
-END:VEVENT
-BEGIN:VEVENT
-UID:383693f3907d8f6f2d98@spongebob-tracker
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:Ink Lemonade premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Ink_Lemonade
-URL:https://spongebob.fandom.com/wiki/Ink_Lemonade
-END:VEVENT
-BEGIN:VEVENT
-UID:8cb240ed0a986d5000ae@spongebob-tracker
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:Krusty Kleaners premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Krusty_Kleaners
-URL:https://spongebob.fandom.com/wiki/Krusty_Kleaners
-END:VEVENT
-BEGIN:VEVENT
-UID:7c9081e4641302e9824d@spongebob-tracker
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:My Leg! premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/My_Leg%21
-URL:https://spongebob.fandom.com/wiki/My_Leg%21
-END:VEVENT
-BEGIN:VEVENT
-UID:16539d4bd38c5f50be69@spongebob-tracker
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:Roller Bunny premiere (Germany\, Austria)
-DESCRIPTION:The Patrick Star Show. Premieres in Germany\, Austria.\nhttps:
- //spongebob.fandom.com/wiki/Roller_Bunny
-URL:https://spongebob.fandom.com/wiki/Roller_Bunny
-END:VEVENT
-BEGIN:VEVENT
-UID:49e1a287abafd1740db5@spongebob-tracker
-DTSTAMP:20261214T000000Z
-DTSTART;VALUE=DATE:20261214
-DTEND;VALUE=DATE:20261215
-TRANSP:TRANSPARENT
-SUMMARY:Shopping List premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Shopping_List
-URL:https://spongebob.fandom.com/wiki/Shopping_List
-END:VEVENT
-BEGIN:VEVENT
 UID:830694f0b470231e06c6@spongebob-tracker
 DTSTAMP:20261215T000000Z
 DTSTART;VALUE=DATE:20261215
@@ -747,6 +644,17 @@ SUMMARY:Pull Up a Barrel premiere (Indonesia)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
  bob.fandom.com/wiki/Pull_Up_a_Barrel
 URL:https://spongebob.fandom.com/wiki/Pull_Up_a_Barrel
+END:VEVENT
+BEGIN:VEVENT
+UID:c0fde89f7424fe5428f6@spongebob-tracker
+DTSTAMP:20261220T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+TRANSP:TRANSPARENT
+SUMMARY:Sanctuary! premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Sanctuary%21
+URL:https://spongebob.fandom.com/wiki/Sanctuary%21
 END:VEVENT
 BEGIN:VEVENT
 UID:11ba27466d5ba9932820@spongebob-tracker
