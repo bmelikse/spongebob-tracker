@@ -1895,6 +1895,129 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/The_Play%27s_the_Thing
 END:VEVENT
 BEGIN:VEVENT
+UID:ed9f088bb0e7b40bdd7d@spongebob-tracker
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:Buried in Time premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Buried_in_Time
+URL:https://spongebob.fandom.com/wiki/Buried_in_Time
+END:VEVENT
+BEGIN:VEVENT
+UID:851944e97f66453a525c@spongebob-tracker
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:Enchanted Tiki Dreams premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Enchanted_Tiki_Dreams
+URL:https://spongebob.fandom.com/wiki/Enchanted_Tiki_Dreams
+END:VEVENT
+BEGIN:VEVENT
+UID:382c3d9f87ae8fe5692f@spongebob-tracker
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:Karate Star premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Karate_Star
+URL:https://spongebob.fandom.com/wiki/Karate_Star
+END:VEVENT
+BEGIN:VEVENT
+UID:169acf5118fc85983b5f@spongebob-tracker
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:Sponge-Cano! premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Sponge-Cano%21
+URL:https://spongebob.fandom.com/wiki/Sponge-Cano%21
+END:VEVENT
+BEGIN:VEVENT
+UID:1f863cb2e33f03cf24eb@spongebob-tracker
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:That Sinking Feeling premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/That_Sinking_Feeling
+URL:https://spongebob.fandom.com/wiki/That_Sinking_Feeling
+END:VEVENT
+BEGIN:VEVENT
+UID:a03444e1543fa727226a@spongebob-tracker
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:The Curse of the Hex premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Curse_of_the_Hex
+URL:https://spongebob.fandom.com/wiki/The_Curse_of_the_Hex
+END:VEVENT
+BEGIN:VEVENT
+UID:5c10b7b1b384e18ae6d8@spongebob-tracker
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:The Great Patty Caper premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Great_Patty_Caper
+URL:https://spongebob.fandom.com/wiki/The_Great_Patty_Caper
+END:VEVENT
+BEGIN:VEVENT
+UID:c18cd254950f5323584c@spongebob-tracker
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:The Main Drain premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Main_Drain
+URL:https://spongebob.fandom.com/wiki/The_Main_Drain
+END:VEVENT
+BEGIN:VEVENT
+UID:0bf0dd436d2852493024@spongebob-tracker
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:The Monster Who Came to Bikini Bottom premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Monster_Who_Came_to_Bikini_Bottom
+URL:https://spongebob.fandom.com/wiki/The_Monster_Who_Came_to_Bikini_Botto
+ m
+END:VEVENT
+BEGIN:VEVENT
+UID:ab2ff39a1a1441699f5f@spongebob-tracker
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:Trenchbillies premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Trenchbillies
+URL:https://spongebob.fandom.com/wiki/Trenchbillies
+END:VEVENT
+BEGIN:VEVENT
+UID:0064579d9a821d123c10@spongebob-tracker
+DTSTAMP:20261230T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+TRANSP:TRANSPARENT
+SUMMARY:Welcome to the Bikini Bottom Triangle premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Welcome_to_the_Bikini_Bottom_Triangle
+URL:https://spongebob.fandom.com/wiki/Welcome_to_the_Bikini_Bottom_Triangl
+ e
+END:VEVENT
+BEGIN:VEVENT
 UID:61c5b4e40af618670fcb@spongebob-tracker
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
