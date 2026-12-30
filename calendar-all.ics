@@ -9,66 +9,6 @@ X-WR-CALDESC:Upcoming SpongeBob\, Patrick Star Show and Kamp Koral premier
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:830694f0b470231e06c6@spongebob-tracker
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-TRANSP:TRANSPARENT
-SUMMARY:A Hair Grows on Patrick premiere (Arab world\, Africa\, Latin Amer
- ica\, Switzerland\, Italy\, Denmark\, Norway\, Sweden\, EU\, Poland\, Tur
- key\, Spain\, Portugal\, France\, BEN\, CIS\, Kazakhstan\, Southeast Asia
- )
-DESCRIPTION:SpongeBob SquarePants. Premieres in Arab world\, Africa\, Lati
- n America\, Switzerland\, Italy\, Denmark\, Norway\, Sweden\, EU\, Poland
- \, Turkey\, Spain\, Portugal\, France\, BEN\, CIS\, Kazakhstan\, Southeas
- t Asia.\nhttps://spongebob.fandom.com/wiki/A_Hair_Grows_on_Patrick
-URL:https://spongebob.fandom.com/wiki/A_Hair_Grows_on_Patrick
-END:VEVENT
-BEGIN:VEVENT
-UID:d960a30efd4589d035c4@spongebob-tracker
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-TRANSP:TRANSPARENT
-SUMMARY:Backyard Bickering premiere (Italy)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Italy.\nhttps://spongebob.
- fandom.com/wiki/Backyard_Bickering
-URL:https://spongebob.fandom.com/wiki/Backyard_Bickering
-END:VEVENT
-BEGIN:VEVENT
-UID:cfec7b42845b3e1cbd40@spongebob-tracker
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-TRANSP:TRANSPARENT
-SUMMARY:Don't Friend the Reaper premiere (Germany\, Austria)
-DESCRIPTION:The Patrick Star Show. Premieres in Germany\, Austria.\nhttps:
- //spongebob.fandom.com/wiki/Don%27t_Friend_the_Reaper
-URL:https://spongebob.fandom.com/wiki/Don%27t_Friend_the_Reaper
-END:VEVENT
-BEGIN:VEVENT
-UID:dc6280b3146d56930663@spongebob-tracker
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-TRANSP:TRANSPARENT
-SUMMARY:Library Cards premiere (Somewhere)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Somewhere.\nhttps://sponge
- bob.fandom.com/wiki/Library_Cards
-URL:https://spongebob.fandom.com/wiki/Library_Cards
-END:VEVENT
-BEGIN:VEVENT
-UID:c78130a7a511ade83e8e@spongebob-tracker
-DTSTAMP:20261215T000000Z
-DTSTART;VALUE=DATE:20261215
-DTEND;VALUE=DATE:20261216
-TRANSP:TRANSPARENT
-SUMMARY:Squ-AD-ina premiere (Germany\, Austria)
-DESCRIPTION:The Patrick Star Show. Premieres in Germany\, Austria.\nhttps:
- //spongebob.fandom.com/wiki/Squ-AD-ina
-URL:https://spongebob.fandom.com/wiki/Squ-AD-ina
-END:VEVENT
-BEGIN:VEVENT
 UID:3c19944db20da786e528@spongebob-tracker
 DTSTAMP:20261216T000000Z
 DTSTART;VALUE=DATE:20261216
