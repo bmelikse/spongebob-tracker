@@ -1893,6 +1893,138 @@ URL:https://spongebob.fandom.com/wiki/Welcome_to_the_Bikini_Bottom_Triangl
  e
 END:VEVENT
 BEGIN:VEVENT
+UID:08a365e1107cd33ccf20@spongebob-tracker
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:Earworm premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Earworm
+URL:https://spongebob.fandom.com/wiki/Earworm
+END:VEVENT
+BEGIN:VEVENT
+UID:562e5b8bde313285dc75@spongebob-tracker
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:Hide and Then What Happens? premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Hide_and_Then_What_Happens%3F
+URL:https://spongebob.fandom.com/wiki/Hide_and_Then_What_Happens%3F
+END:VEVENT
+BEGIN:VEVENT
+UID:4285700d6b1233dd0508@spongebob-tracker
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:Krusty Dogs premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Krusty_Dogs
+URL:https://spongebob.fandom.com/wiki/Krusty_Dogs
+END:VEVENT
+BEGIN:VEVENT
+UID:dfc0cc9009b3d8ba4f32@spongebob-tracker
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:Love That Squid premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Love_That_Squid
+URL:https://spongebob.fandom.com/wiki/Love_That_Squid
+END:VEVENT
+BEGIN:VEVENT
+UID:67b751e729c4a7bc2545@spongebob-tracker
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:New Fish in Town premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/New_Fish_in_Town
+URL:https://spongebob.fandom.com/wiki/New_Fish_in_Town
+END:VEVENT
+BEGIN:VEVENT
+UID:e68a0330bfa122ff9f5f@spongebob-tracker
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:Shellback Shenanigans premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Shellback_Shenanigans
+URL:https://spongebob.fandom.com/wiki/Shellback_Shenanigans
+END:VEVENT
+BEGIN:VEVENT
+UID:e2c27a0d4d190e127b48@spongebob-tracker
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:The Abrasive Side premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Abrasive_Side
+URL:https://spongebob.fandom.com/wiki/The_Abrasive_Side
+END:VEVENT
+BEGIN:VEVENT
+UID:b8c3956528d5aeabec9b@spongebob-tracker
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:The Masterpiece premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Masterpiece
+URL:https://spongebob.fandom.com/wiki/The_Masterpiece
+END:VEVENT
+BEGIN:VEVENT
+UID:35ff0a660aa3aaa8c176@spongebob-tracker
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:The Wreck of the Mauna Loa premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Wreck_of_the_Mauna_Loa
+URL:https://spongebob.fandom.com/wiki/The_Wreck_of_the_Mauna_Loa
+END:VEVENT
+BEGIN:VEVENT
+UID:8b1516e99fcba203e515@spongebob-tracker
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:Tunnel of Glove premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Tunnel_of_Glove
+URL:https://spongebob.fandom.com/wiki/Tunnel_of_Glove
+END:VEVENT
+BEGIN:VEVENT
+UID:f1601498a0df8ec1b3df@spongebob-tracker
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:Whelk Attack premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Whelk_Attack
+URL:https://spongebob.fandom.com/wiki/Whelk_Attack
+END:VEVENT
+BEGIN:VEVENT
+UID:367c049f5f682214c634@spongebob-tracker
+DTSTAMP:20261231T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+TRANSP:TRANSPARENT
+SUMMARY:You Don't Know Sponge premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/You_Don%27t_Know_Sponge
+URL:https://spongebob.fandom.com/wiki/You_Don%27t_Know_Sponge
+END:VEVENT
+BEGIN:VEVENT
 UID:61c5b4e40af618670fcb@spongebob-tracker
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
