@@ -1922,6 +1922,50 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/You_Don%27t_Know_Sponge
 END:VEVENT
 BEGIN:VEVENT
+UID:1a9b0f024455d9342850@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:Big Sister Sam premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Big_Sister_Sam
+URL:https://spongebob.fandom.com/wiki/Big_Sister_Sam
+END:VEVENT
+BEGIN:VEVENT
+UID:79f7bd22ddefae8b7897@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:Gone premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Gone
+URL:https://spongebob.fandom.com/wiki/Gone
+END:VEVENT
+BEGIN:VEVENT
+UID:3c74dbb8c51aa883fb0f@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:House Fancy premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/House_Fancy
+URL:https://spongebob.fandom.com/wiki/House_Fancy
+END:VEVENT
+BEGIN:VEVENT
+UID:23aa90f9ae05d4a33233@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:Krabby Road premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Krabby_Road
+URL:https://spongebob.fandom.com/wiki/Krabby_Road
+END:VEVENT
+BEGIN:VEVENT
 UID:61c5b4e40af618670fcb@spongebob-tracker
 DTSTAMP:20270101T000000Z
 DTSTART;VALUE=DATE:20270101
@@ -1931,6 +1975,94 @@ SUMMARY:Merry Christmas\, Mr. Plankton premiere (Israel)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Israel.\nhttps://spongebob
  .fandom.com/wiki/Merry_Christmas%2C_Mr._Plankton
 URL:https://spongebob.fandom.com/wiki/Merry_Christmas%2C_Mr._Plankton
+END:VEVENT
+BEGIN:VEVENT
+UID:e089b96f56ec8743ad00@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:Nautical Novice premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Nautical_Novice
+URL:https://spongebob.fandom.com/wiki/Nautical_Novice
+END:VEVENT
+BEGIN:VEVENT
+UID:c04f4359b57d64694268@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:Not Normal premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Not_Normal
+URL:https://spongebob.fandom.com/wiki/Not_Normal
+END:VEVENT
+BEGIN:VEVENT
+UID:9fe5c8e305f6cb922571@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:Penny Foolish premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Penny_Foolish
+URL:https://spongebob.fandom.com/wiki/Penny_Foolish
+END:VEVENT
+BEGIN:VEVENT
+UID:1c71102c80615fec877a@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:Perfect Chemistry premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Perfect_Chemistry
+URL:https://spongebob.fandom.com/wiki/Perfect_Chemistry
+END:VEVENT
+BEGIN:VEVENT
+UID:155b015acf9a49d1ac1d@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:Slide Whistle Stooges premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Slide_Whistle_Stooges
+URL:https://spongebob.fandom.com/wiki/Slide_Whistle_Stooges
+END:VEVENT
+BEGIN:VEVENT
+UID:17a049669857149a8ec0@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:Spongicus premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Spongicus
+URL:https://spongebob.fandom.com/wiki/Spongicus
+END:VEVENT
+BEGIN:VEVENT
+UID:ce238e3f49fc57e32c19@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:Suction Cup Symphony premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/Suction_Cup_Symphony
+URL:https://spongebob.fandom.com/wiki/Suction_Cup_Symphony
+END:VEVENT
+BEGIN:VEVENT
+UID:8ceb50b147ecb2720bce@spongebob-tracker
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:The Splinter premiere (Indonesia)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
+ bob.fandom.com/wiki/The_Splinter
+URL:https://spongebob.fandom.com/wiki/The_Splinter
 END:VEVENT
 BEGIN:VEVENT
 UID:140b71cf4bd0fa352976@spongebob-tracker
