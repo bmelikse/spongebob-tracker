@@ -9,113 +9,6 @@ X-WR-CALDESC:Upcoming SpongeBob\, Patrick Star Show and Kamp Koral premier
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:413c0a591c5b66a576d8@spongebob-tracker
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-TRANSP:TRANSPARENT
-SUMMARY:Eek\, an Urchin! premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Eek%2C_an_Urchin%21
-URL:https://spongebob.fandom.com/wiki/Eek%2C_an_Urchin%21
-END:VEVENT
-BEGIN:VEVENT
-UID:252676a0815e9284dbe2@spongebob-tracker
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-TRANSP:TRANSPARENT
-SUMMARY:Evil Spatula premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Evil_Spatula
-URL:https://spongebob.fandom.com/wiki/Evil_Spatula
-END:VEVENT
-BEGIN:VEVENT
-UID:855a4083f607e6cc5840@spongebob-tracker
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-TRANSP:TRANSPARENT
-SUMMARY:GrandPat: The Documentary premiere (Africa\, Latin America\, Switz
- erland\, Denmark\, Norway\, Sweden\, EU\, Turkey\, Portugal\, France\, BE
- N\, Arab world\, CIS\, Kazakhstan\, Southeast Asia\, Poland\, Spain)
-DESCRIPTION:The Patrick Star Show. Premieres in Africa\, Latin America\, S
- witzerland\, Denmark\, Norway\, Sweden\, EU\, Turkey\, Portugal\, France\
- , BEN\, Arab world\, CIS\, Kazakhstan\, Southeast Asia\, Poland\, Spain.\
- nhttps://spongebob.fandom.com/wiki/GrandPat%3A_The_Documentary
-URL:https://spongebob.fandom.com/wiki/GrandPat%3A_The_Documentary
-END:VEVENT
-BEGIN:VEVENT
-UID:bd0d0c752201cc2d46c8@spongebob-tracker
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-TRANSP:TRANSPARENT
-SUMMARY:Krabby Patty Creature Feature premiere (UK-SC)
-DESCRIPTION:SpongeBob SquarePants. Premieres in UK-SC on BBC Alba.\nhttps:
- //spongebob.fandom.com/wiki/Krabby_Patty_Creature_Feature
-URL:https://spongebob.fandom.com/wiki/Krabby_Patty_Creature_Feature
-END:VEVENT
-BEGIN:VEVENT
-UID:37336ecbe571fec0aac6@spongebob-tracker
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-TRANSP:TRANSPARENT
-SUMMARY:Litter Jitters premiere (Africa\, Latin America\, Switzerland\, De
- nmark\, Norway\, Sweden\, EU\, Turkey\, Portugal\, France\, BEN\, Arab wo
- rld\, CIS\, Kazakhstan\, Southeast Asia\, Poland\, Spain)
-DESCRIPTION:The Patrick Star Show. Premieres in Africa\, Latin America\, S
- witzerland\, Denmark\, Norway\, Sweden\, EU\, Turkey\, Portugal\, France\
- , BEN\, Arab world\, CIS\, Kazakhstan\, Southeast Asia\, Poland\, Spain.\
- nhttps://spongebob.fandom.com/wiki/Litter_Jitters
-URL:https://spongebob.fandom.com/wiki/Litter_Jitters
-END:VEVENT
-BEGIN:VEVENT
-UID:d8671d9c9b33a5abbf52@spongebob-tracker
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-TRANSP:TRANSPARENT
-SUMMARY:Plankton's Pet premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Plankton%27s_Pet
-URL:https://spongebob.fandom.com/wiki/Plankton%27s_Pet
-END:VEVENT
-BEGIN:VEVENT
-UID:f165cfb3c74838ced6bb@spongebob-tracker
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-TRANSP:TRANSPARENT
-SUMMARY:Sounds Like Trouble premiere (Italy)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Italy.\nhttps://spongebob.
- fandom.com/wiki/Sounds_Like_Trouble
-URL:https://spongebob.fandom.com/wiki/Sounds_Like_Trouble
-END:VEVENT
-BEGIN:VEVENT
-UID:80ebd17099f321c912a5@spongebob-tracker
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-TRANSP:TRANSPARENT
-SUMMARY:Squid Defense premiere (Indonesia)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
- bob.fandom.com/wiki/Squid_Defense
-URL:https://spongebob.fandom.com/wiki/Squid_Defense
-END:VEVENT
-BEGIN:VEVENT
-UID:e14dea2c0c229dcb2505@spongebob-tracker
-DTSTAMP:20261218T000000Z
-DTSTART;VALUE=DATE:20261218
-DTEND;VALUE=DATE:20261219
-TRANSP:TRANSPARENT
-SUMMARY:Toilet Training premiere (Germany\, Austria)
-DESCRIPTION:The Patrick Star Show. Premieres in Germany\, Austria.\nhttps:
- //spongebob.fandom.com/wiki/Toilet_Training
-URL:https://spongebob.fandom.com/wiki/Toilet_Training
-END:VEVENT
-BEGIN:VEVENT
 UID:49e5f1eefa4085ac5e6e@spongebob-tracker
 DTSTAMP:20261219T000000Z
 DTSTART;VALUE=DATE:20261219
@@ -578,6 +471,17 @@ DESCRIPTION:The Patrick Star Show. Premieres in Germany\, Austria.\nhttps:
 URL:https://spongebob.fandom.com/wiki/Vide_OH-NO%21
 END:VEVENT
 BEGIN:VEVENT
+UID:c810c03199af8277488c@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:A Hair Grows on Patrick premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/A_Hair_Grows_on_Patrick
+URL:https://spongebob.fandom.com/wiki/A_Hair_Grows_on_Patrick
+END:VEVENT
+BEGIN:VEVENT
 UID:183aa5ae5a8988a667a9@spongebob-tracker
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -600,6 +504,39 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/Accidents_Will_Happen
 END:VEVENT
 BEGIN:VEVENT
+UID:454057a27ba3e55eb115@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Backyard Bickering premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Backyard_Bickering
+URL:https://spongebob.fandom.com/wiki/Backyard_Bickering
+END:VEVENT
+BEGIN:VEVENT
+UID:f8c0b319bc5f9e64eaed@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Bitter Groans and Gardens premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Bitter_Groans_and_Gardens
+URL:https://spongebob.fandom.com/wiki/Bitter_Groans_and_Gardens
+END:VEVENT
+BEGIN:VEVENT
+UID:0775df75b583c7d2c8ec@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Brainless Brawn premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Brainless_Brawn
+URL:https://spongebob.fandom.com/wiki/Brainless_Brawn
+END:VEVENT
+BEGIN:VEVENT
 UID:49c736791c006a7f89e7@spongebob-tracker
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -609,6 +546,17 @@ SUMMARY:Bulletin Board premiere (Somewhere)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Somewhere.\nhttps://sponge
  bob.fandom.com/wiki/Bulletin_Board
 URL:https://spongebob.fandom.com/wiki/Bulletin_Board
+END:VEVENT
+BEGIN:VEVENT
+UID:6a137edd07ca31aa2dec@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Clicking with a Clique premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Clicking_with_a_Clique
+URL:https://spongebob.fandom.com/wiki/Clicking_with_a_Clique
 END:VEVENT
 BEGIN:VEVENT
 UID:1a154cabcc0dcdf6d434@spongebob-tracker
@@ -622,6 +570,28 @@ DESCRIPTION:The Patrick Star Show. Premieres in Germany\, Austria.\nhttps:
 URL:https://spongebob.fandom.com/wiki/Drive-In_Me_Crazy
 END:VEVENT
 BEGIN:VEVENT
+UID:8cd24434775b418bfa6d@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Duct Tape Dystopia premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Duct_Tape_Dystopia
+URL:https://spongebob.fandom.com/wiki/Duct_Tape_Dystopia
+END:VEVENT
+BEGIN:VEVENT
+UID:328002e7b9d80d321c58@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Farmer's Market Feud premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Farmer%27s_Market_Feud
+URL:https://spongebob.fandom.com/wiki/Farmer%27s_Market_Feud
+END:VEVENT
+BEGIN:VEVENT
 UID:497e2a6fb2683ad42388@spongebob-tracker
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -631,6 +601,17 @@ SUMMARY:Food Con Castaways premiere (Indonesia)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
  bob.fandom.com/wiki/Food_Con_Castaways
 URL:https://spongebob.fandom.com/wiki/Food_Con_Castaways
+END:VEVENT
+BEGIN:VEVENT
+UID:8927509604f589cea72a@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Free with Every Meal premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Free_with_Every_Meal
+URL:https://spongebob.fandom.com/wiki/Free_with_Every_Meal
 END:VEVENT
 BEGIN:VEVENT
 UID:9b0b2f895a848d530887@spongebob-tracker
@@ -644,6 +625,50 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/Goodbye%2C_Krabby_Patty%3F
 END:VEVENT
 BEGIN:VEVENT
+UID:c327bb2d7929abaa3a68@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Home Away from Home premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Home_Away_from_Home
+URL:https://spongebob.fandom.com/wiki/Home_Away_from_Home
+END:VEVENT
+BEGIN:VEVENT
+UID:d962ae2eeb8fdb299ab4@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:How the West Was Dumb premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/How_the_West_Was_Dumb
+URL:https://spongebob.fandom.com/wiki/How_the_West_Was_Dumb
+END:VEVENT
+BEGIN:VEVENT
+UID:450193e6224009fd516b@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:It's About Mime premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/It%27s_About_Mime
+URL:https://spongebob.fandom.com/wiki/It%27s_About_Mime
+END:VEVENT
+BEGIN:VEVENT
+UID:7834055d7f6f124842dc@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Kiss of the Nematode premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Kiss_of_the_Nematode
+URL:https://spongebob.fandom.com/wiki/Kiss_of_the_Nematode
+END:VEVENT
+BEGIN:VEVENT
 UID:e55f65a7c5016bcb445d@spongebob-tracker
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -655,6 +680,39 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/Mutiny_on_the_Krusty
 END:VEVENT
 BEGIN:VEVENT
+UID:8262dceeb8e5c3861a79@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:My Tighty Whiteys premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/My_Tighty_Whiteys
+URL:https://spongebob.fandom.com/wiki/My_Tighty_Whiteys
+END:VEVENT
+BEGIN:VEVENT
+UID:43bbaa22b27396467ee0@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Night School Knuckleheads premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Night_School_Knuckleheads
+URL:https://spongebob.fandom.com/wiki/Night_School_Knuckleheads
+END:VEVENT
+BEGIN:VEVENT
+UID:77c688688b8e13433bda@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Painfully Employed premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Painfully_Employed
+URL:https://spongebob.fandom.com/wiki/Painfully_Employed
+END:VEVENT
+BEGIN:VEVENT
 UID:2b3a806cee655f0c47c7@spongebob-tracker
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -664,6 +722,28 @@ SUMMARY:Pineapple Invasion premiere (Indonesia)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
  bob.fandom.com/wiki/Pineapple_Invasion
 URL:https://spongebob.fandom.com/wiki/Pineapple_Invasion
+END:VEVENT
+BEGIN:VEVENT
+UID:3d0e6baf306c84a68bea@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Plankton's Squeeze Play premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Plankton%27s_Squeeze_Play
+URL:https://spongebob.fandom.com/wiki/Plankton%27s_Squeeze_Play
+END:VEVENT
+BEGIN:VEVENT
+UID:53419903633059e82e17@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Rock Bottom Games premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Rock_Bottom_Games
+URL:https://spongebob.fandom.com/wiki/Rock_Bottom_Games
 END:VEVENT
 BEGIN:VEVENT
 UID:6f5ffc7e81043f395cc0@spongebob-tracker
@@ -699,6 +779,61 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/Snail_Mail
 END:VEVENT
 BEGIN:VEVENT
+UID:c4c1867309acfd263958@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Sounds Like Trouble premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Sounds_Like_Trouble
+URL:https://spongebob.fandom.com/wiki/Sounds_Like_Trouble
+END:VEVENT
+BEGIN:VEVENT
+UID:3dc2be204a5b4e1159fc@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:SpongeBob SpareParts premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/SpongeBob_SpareParts
+URL:https://spongebob.fandom.com/wiki/SpongeBob_SpareParts
+END:VEVENT
+BEGIN:VEVENT
+UID:a4cf621484cb305db461@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:The Fry Cook and the Elves premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/The_Fry_Cook_and_the_Elves
+URL:https://spongebob.fandom.com/wiki/The_Fry_Cook_and_the_Elves
+END:VEVENT
+BEGIN:VEVENT
+UID:5fbe54e6411634878cc1@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:The Lady in the Lighthouse premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/The_Lady_in_the_Lighthouse
+URL:https://spongebob.fandom.com/wiki/The_Lady_in_the_Lighthouse
+END:VEVENT
+BEGIN:VEVENT
+UID:18752a1eb65fbc181fbb@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:The Nerds premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/The_Nerds
+URL:https://spongebob.fandom.com/wiki/The_Nerds
+END:VEVENT
+BEGIN:VEVENT
 UID:f63abc502e0f06407964@spongebob-tracker
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -710,6 +845,17 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/The_Other_Patty
 END:VEVENT
 BEGIN:VEVENT
+UID:7bf8d6c6acf873504b7d@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:The SquarePants Method premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/The_SquarePants_Method
+URL:https://spongebob.fandom.com/wiki/The_SquarePants_Method
+END:VEVENT
+BEGIN:VEVENT
 UID:2bf1c1d3dc3ad36f0531@spongebob-tracker
 DTSTAMP:20261222T000000Z
 DTSTART;VALUE=DATE:20261222
@@ -719,6 +865,39 @@ SUMMARY:The Whole Tooth premiere (Indonesia)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
  bob.fandom.com/wiki/The_Whole_Tooth
 URL:https://spongebob.fandom.com/wiki/The_Whole_Tooth
+END:VEVENT
+BEGIN:VEVENT
+UID:a9c2dc5ae9f278a441a7@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Upturn's Bunch premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Upturn%27s_Bunch
+URL:https://spongebob.fandom.com/wiki/Upturn%27s_Bunch
+END:VEVENT
+BEGIN:VEVENT
+UID:b70739ec4670f94249fa@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:What Ever Happened to Baby Prunes? premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/What_Ever_Happened_to_Baby_Prunes%3F
+URL:https://spongebob.fandom.com/wiki/What_Ever_Happened_to_Baby_Prunes%3F
+END:VEVENT
+BEGIN:VEVENT
+UID:3b0ecb3828ba07c697c2@spongebob-tracker
+DTSTAMP:20261222T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+TRANSP:TRANSPARENT
+SUMMARY:Yoga Yahoos premiere (Canada)
+DESCRIPTION:SpongeBob SquarePants. Premieres in Canada on Paramount+.\nhtt
+ ps://spongebob.fandom.com/wiki/Yoga_Yahoos
+URL:https://spongebob.fandom.com/wiki/Yoga_Yahoos
 END:VEVENT
 BEGIN:VEVENT
 UID:894c822272747a291397@spongebob-tracker
@@ -1162,27 +1341,16 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/For_Here_or_to_Go
 END:VEVENT
 BEGIN:VEVENT
-UID:220990ab4946438b7cb4@spongebob-tracker
+UID:e73d2ec8f06c385efb46@spongebob-tracker
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 TRANSP:TRANSPARENT
 SUMMARY:Free with Every Meal premiere (Arab world\, Africa\, Turkey\, CIS\
- , Kazakhstan\, Southeast Asia)
+ , Kazakhstan\, Southeast Asia\, Italy)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Arab world\, Africa\, Turk
- ey\, CIS\, Kazakhstan\, Southeast Asia on unannounced.\nhttps://spongebob
- .fandom.com/wiki/Free_with_Every_Meal
-URL:https://spongebob.fandom.com/wiki/Free_with_Every_Meal
-END:VEVENT
-BEGIN:VEVENT
-UID:55ee7639a209965a626d@spongebob-tracker
-DTSTAMP:20261226T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-TRANSP:TRANSPARENT
-SUMMARY:Free with Every Meal premiere (Italy)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Italy.\nhttps://spongebob.
- fandom.com/wiki/Free_with_Every_Meal
+ ey\, CIS\, Kazakhstan\, Southeast Asia\, Italy on unannounced.\nhttps://s
+ pongebob.fandom.com/wiki/Free_with_Every_Meal
 URL:https://spongebob.fandom.com/wiki/Free_with_Every_Meal
 END:VEVENT
 BEGIN:VEVENT
@@ -1311,27 +1479,16 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Indonesia.\nhttps://sponge
 URL:https://spongebob.fandom.com/wiki/Treats%21
 END:VEVENT
 BEGIN:VEVENT
-UID:1c8459b0ad747437005b@spongebob-tracker
+UID:71c56160d0d99fb50b01@spongebob-tracker
 DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 TRANSP:TRANSPARENT
 SUMMARY:Upturn's Bunch premiere (Arab world\, Africa\, Turkey\, CIS\, Kaza
- khstan\, Southeast Asia)
+ khstan\, Italy)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Arab world\, Africa\, Turk
- ey\, CIS\, Kazakhstan\, Southeast Asia on unannounced.\nhttps://spongebob
- .fandom.com/wiki/Upturn%27s_Bunch
-URL:https://spongebob.fandom.com/wiki/Upturn%27s_Bunch
-END:VEVENT
-BEGIN:VEVENT
-UID:66c12370cf1cc2220354@spongebob-tracker
-DTSTAMP:20261226T000000Z
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-TRANSP:TRANSPARENT
-SUMMARY:Upturn's Bunch premiere (Italy)
-DESCRIPTION:SpongeBob SquarePants. Premieres in Italy.\nhttps://spongebob.
- fandom.com/wiki/Upturn%27s_Bunch
+ ey\, CIS\, Kazakhstan\, Italy on unannounced.\nhttps://spongebob.fandom.c
+ om/wiki/Upturn%27s_Bunch
 URL:https://spongebob.fandom.com/wiki/Upturn%27s_Bunch
 END:VEVENT
 BEGIN:VEVENT
@@ -2184,16 +2341,16 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Latin America\, Switzerlan
 URL:https://spongebob.fandom.com/wiki/Free_with_Every_Meal
 END:VEVENT
 BEGIN:VEVENT
-UID:4c113bcb52feaac330ab@spongebob-tracker
+UID:a58a4f35b669dfed5eee@spongebob-tracker
 DTSTAMP:20270205T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 TRANSP:TRANSPARENT
 SUMMARY:Free with Every Meal premiere (Arab world\, Africa\, Turkey\, CIS\
- , Kazakhstan\, Southeast Asia)
+ , Kazakhstan\, Southeast Asia\, Italy)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Arab world\, Africa\, Turk
- ey\, CIS\, Kazakhstan\, Southeast Asia.\nhttps://spongebob.fandom.com/wik
- i/Free_with_Every_Meal
+ ey\, CIS\, Kazakhstan\, Southeast Asia\, Italy.\nhttps://spongebob.fandom
+ .com/wiki/Free_with_Every_Meal
 URL:https://spongebob.fandom.com/wiki/Free_with_Every_Meal
 END:VEVENT
 BEGIN:VEVENT
@@ -2210,16 +2367,16 @@ DESCRIPTION:SpongeBob SquarePants. Premieres in Latin America\, Switzerlan
 URL:https://spongebob.fandom.com/wiki/Upturn%27s_Bunch
 END:VEVENT
 BEGIN:VEVENT
-UID:490d2ed66ddc1302d8e1@spongebob-tracker
+UID:605ad3ed3ecf15bd6938@spongebob-tracker
 DTSTAMP:20270205T000000Z
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
 TRANSP:TRANSPARENT
 SUMMARY:Upturn's Bunch premiere (Arab world\, Africa\, Turkey\, CIS\, Kaza
- khstan\, Southeast Asia)
+ khstan\, Southeast Asia\, Italy)
 DESCRIPTION:SpongeBob SquarePants. Premieres in Arab world\, Africa\, Turk
- ey\, CIS\, Kazakhstan\, Southeast Asia.\nhttps://spongebob.fandom.com/wik
- i/Upturn%27s_Bunch
+ ey\, CIS\, Kazakhstan\, Southeast Asia\, Italy.\nhttps://spongebob.fandom
+ .com/wiki/Upturn%27s_Bunch
 URL:https://spongebob.fandom.com/wiki/Upturn%27s_Bunch
 END:VEVENT
 BEGIN:VEVENT
